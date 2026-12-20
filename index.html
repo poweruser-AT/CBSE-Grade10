@@ -3,55 +3,1382 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CBSE-Grade10 — Multi-Subject Study Portal</title>
+<title>CBSE-Grade10 — Mathematics (Fundamentals, Flashcards &amp; Tests)</title>
 <style>
   :root {
-    --bg: #f4f6fb; --surface: #ffffff; --surface-2: #eef2f9;
-    --text: #1a2233; --muted: #5a6782; --border: #d8e0ef; --accent: #2563eb;
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #eef2f9;
+    --text: #1a2233;
+    --muted: #5a6782;
+    --border: #d8e0ef;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #e8f0fe;
+    --success: #16a34a;
+    --success-soft: #e7f8ed;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
   }
-  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 32px 20px; }
-  .wrap { max-width: 900px; margin: 0 auto; }
-  .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 20px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; text-decoration: none; color: inherit; display: block; }
-  .card:hover { border-color: var(--accent); }
-  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #e8f0fe; color: var(--accent); margin-bottom: 10px; }
-  .tag.soon { background: #fef3c7; color: #b45309; }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1b2640;
+    --text: #e6ecf8;
+    --muted: #94a3b8;
+    --border: #263554;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.14);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  button, input { font-family: inherit; }
+  .hidden { display: none !important; }
+
+  #watermark {
+    position: fixed;
+    bottom: 10px;
+    right: 16px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 50;
+    user-select: none;
+  }
+
+  /* License Gate */
+  .gate-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .gate-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    max-width: 480px;
+    width: 100%;
+    padding: 32px;
+  }
+  .gate-badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .gate-card h1 { margin: 0 0 8px; font-size: 24px; }
+  .gate-card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+  .input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .key-input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 15px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--border); }
+  .btn-warn { background: var(--warn); color: #fff; }
+  .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+  .gate-note {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .gate-error {
+    color: var(--danger);
+    font-size: 13px;
+    margin-top: 6px;
+    min-height: 18px;
+  }
+
+  /* App Shell */
+  .app-shell {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 100vh;
+  }
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand h2 { margin: 0; font-size: 16px; }
+  .brand small { color: var(--muted); font-size: 12px; display: block; }
+  .portal-back {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0 6px;
+  }
+  .progress-box {
+    background: var(--surface-2);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+  .progress-bar {
+    height: 7px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .chapter-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .ch-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    font-size: 13px;
+    width: 100%;
+  }
+  .ch-item:hover { background: var(--surface-2); }
+  .ch-item.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .ch-item.locked { color: var(--muted); }
+  .ch-status {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .st-done { background: var(--success-soft); color: var(--success); }
+  .st-pending { background: var(--warn-soft); color: var(--warn); }
+  .st-locked { background: var(--surface-2); color: var(--muted); }
+  .sidebar-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Main Area */
+  .main {
+    padding: 24px 32px 60px;
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .topbar h1 { margin: 0; font-size: 24px; }
+  .topbar .subtitle { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .tab {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Structured Section Cards */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  .section-card h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .b-rules { background: var(--accent-soft); color: var(--accent); }
+  .b-traps { background: var(--danger-soft); color: var(--danger); }
+  .b-work { background: var(--success-soft); color: var(--success); }
+  .section-card ul, .section-card ol { margin: 6px 0 0 18px; padding: 0; }
+  .section-card li { margin-bottom: 8px; font-size: 14.5px; }
+  .work-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 10px;
+  }
+  .work-q { font-weight: 600; font-size: 14.5px; margin-bottom: 6px; }
+  .work-sol { font-size: 14px; color: var(--text); }
+
+  /* Flashcards (3D Flip) */
+  .flashcard-stage {
+    perspective: 1100px;
+    margin-bottom: 16px;
+  }
+  .flashcard {
+    position: relative;
+    width: 100%;
+    min-height: 280px;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(.22,.61,.36,1);
+    cursor: pointer;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+  .card-back { transform: rotateY(180deg); }
+  .card-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .card-front-text { font-size: 20px; font-weight: 600; margin: 18px 0; }
+  .card-back-text { font-size: 15px; margin: 12px 0; color: var(--text); }
+  .card-back-text ul { margin: 8px 0 0 18px; padding: 0; }
+  .card-back-text li { margin-bottom: 6px; }
+  .card-hint { font-size: 12px; color: var(--muted); }
+  .card-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  /* Bridge Box */
+  .bridge-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-top: 16px;
+  }
+  .bridge-box summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 14px;
+  }
+  .bridge-box p { font-size: 14px; margin: 10px 0 0; }
+
+  /* Quiz / Test */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    margin-bottom: 14px;
+  }
+  .quiz-q { font-size: 16.5px; font-weight: 600; margin: 0 0 12px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 14px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-soft); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .opt-exp {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .score-banner {
+    background: var(--success-soft);
+    border: 1px solid var(--success);
+    color: var(--text);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    max-width: 460px;
+    width: 100%;
+    padding: 26px;
+  }
+  .modal h3 { margin: 0 0 10px; font-size: 19px; color: var(--warn); }
+  .modal p { margin: 0 0 12px; font-size: 14px; color: var(--text); }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+
+  @media (max-width: 860px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    .main { padding: 18px 16px 60px; }
+  }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hero">
-      <h1 style="margin:0 0 8px;">CBSE-Grade10 Study Portal</h1>
-      <p style="margin:0;color:var(--muted);">Select a subject below: Mathematics, Science, Social Science, English, or Hindi.</p>
+
+<div id="watermark" class="hidden"></div>
+
+<!-- LICENSE GATE -->
+<section id="licenseGate" class="gate-wrap">
+  <div class="gate-card">
+    <span class="gate-badge">CBSE Grade 10 Maths • English Only</span>
+    <h1>Fundamentals &amp; Flashcards</h1>
+    <p>Enter your 12-character alphanumeric license key to activate this device. Single-device lock applies in the live hosted version.</p>
+    <div class="input-row">
+      <input id="licenseInput" class="key-input" maxlength="14" placeholder="XXXX-XXXX-XXXX" autocomplete="off" />
+      <button id="activateBtn" class="btn btn-primary" type="button">Activate</button>
     </div>
-    <div class="grid">
-      <a class="card" href="./maths/index.html">
-        <span class="tag">Ready</span>
-        <h2 style="margin:0 0 6px;font-size:18px;">Mathematics</h2>
-        <p style="margin:0;color:var(--muted);font-size:14px;">Chapters 1–14, Appendices A1 & A2, flashcards, double-shuffled tests & final test.</p>
-      </a>
-      <a class="card" href="./science/index.html">
-        <span class="tag soon">Starter</span>
-        <h2 style="margin:0 0 6px;font-size:18px;">Science</h2>
-        <p style="margin:0;color:var(--muted);font-size:14px;">Ready for Physics, Chemistry & Biology flashcards and shuffled tests.</p>
-      </a>
-      <a class="card" href="./social-science/index.html">
-        <span class="tag soon">Starter</span>
-        <h2 style="margin:0 0 6px;font-size:18px;">Social Science</h2>
-        <p style="margin:0;color:var(--muted);font-size:14px;">Ready for History, Geography, Political Science & Economics decks.</p>
-      </a>
-      <a class="card" href="./english/index.html">
-        <span class="tag soon">Starter</span>
-        <h2 style="margin:0 0 6px;font-size:18px;">English</h2>
-        <p style="margin:0;color:var(--muted);font-size:14px;">Ready for First Flight, Footprints Without Feet, grammar & comprehension decks.</p>
-      </a>
-      <a class="card" href="./hindi/index.html">
-        <span class="tag soon">Starter</span>
-        <h2 style="margin:0 0 6px;font-size:18px;">Hindi</h2>
-        <p style="margin:0;color:var(--muted);font-size:14px;">Ready for Kshitij, Kritika / Sparsh, Sanchayan, grammar & comprehension decks.</p>
-      </a>
+    <button id="genKeyBtn" class="btn btn-secondary btn-sm" type="button">Generate Demo 12-Char Key</button>
+    <div id="gateError" class="gate-error"></div>
+    <div class="gate-note">
+      <strong>Demo Note:</strong> This static build validates any 12-character alphanumeric key format (<code>XXXX-XXXX-XXXX</code>) in the browser. Real single-device copy protection requires a backend license API.
     </div>
   </div>
+</section>
+
+<!-- MAIN APP -->
+<div id="appShell" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div>
+        <h2>Grade 10 Maths</h2>
+        <small>Ch. 1–14 + Appendices + Final</small>
+      </div>
+      <button id="themeBtn" class="btn btn-secondary btn-sm" type="button">Night</button>
+    </div>
+    <a class="portal-back" href="../index.html">&larr; Back to CBSE-Grade10 Portal</a>
+
+    <div class="progress-box">
+      <div style="display:flex;justify-content:space-between;">
+        <span>Tests Completed</span>
+        <strong id="progressText">0 / 16</strong>
+      </div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    </div>
+
+    <div id="chapterList" class="chapter-list"></div>
+
+    <div class="sidebar-footer">
+      <button id="releaseBtn" class="btn btn-secondary btn-sm" type="button">Release / Deactivate This Device</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="viewTitle">Chapter 1: Real Numbers</h1>
+        <div id="viewSubtitle" class="subtitle">Core Rules, Board Traps, Worked Archetypes, Flashcards &amp; Self-Test</div>
+      </div>
+      <div id="nextBtnWrap"></div>
+    </div>
+
+    <div id="tabsBar" class="tabs">
+      <button class="tab active" data-tab="guide" type="button">Study Guide (Rules, Traps &amp; Examples)</button>
+      <button class="tab" data-tab="flashcards" type="button">Flashcards</button>
+      <button class="tab" data-tab="test" type="button">Self-Test Quiz (Shuffled)</button>
+    </div>
+
+    <!-- STRUCTURED STUDY GUIDE VIEW -->
+    <section id="guideView">
+      <div class="section-card">
+        <h3><span class="badge b-rules">Core Rules &amp; Formulas</span> Definitions &amp; Conditions of Use</h3>
+        <ul id="rulesList"></ul>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="badge b-traps">Board Traps &amp; Edge Cases</span> Common Mistakes to Avoid</h3>
+        <ul id="trapsList"></ul>
+      </div>
+
+      <div class="section-card">
+        <h3><span class="badge b-work">Worked Archetypes</span> Step-by-Step Solved Examples</h3>
+        <div id="workedList"></div>
+      </div>
+
+      <details class="bridge-box">
+        <summary>Light JEE Bridge (Optional Class 11–12 Connection)</summary>
+        <p id="bridgeTextGuide"></p>
+      </details>
+    </section>
+
+    <!-- FLASHCARDS VIEW -->
+    <section id="flashcardsView" class="hidden">
+      <div class="flashcard-stage">
+        <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Flip flashcard">
+          <div class="card-face card-front">
+            <span id="cardLabelFront" class="card-label">Concept</span>
+            <div id="cardFrontText" class="card-front-text"></div>
+            <span class="card-hint">Click or press Space to flip for detailed explanation</span>
+          </div>
+          <div class="card-face card-back">
+            <span id="cardLabelBack" class="card-label">Explanation</span>
+            <div id="cardBackText" class="card-back-text"></div>
+            <span class="card-hint">Click again to return to front</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-controls">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="prevCardBtn" class="btn btn-secondary btn-sm" type="button">&larr; Prev</button>
+          <span id="cardCounter" style="font-size:13px;color:var(--muted);font-weight:600;">1 / 5</span>
+          <button id="nextCardBtn" class="btn btn-secondary btn-sm" type="button">Next &rarr;</button>
+        </div>
+        <button id="flipBtn" class="btn btn-primary btn-sm" type="button">Flip Card</button>
+      </div>
+
+      <details class="bridge-box">
+        <summary>Light JEE Bridge (Optional Class 11–12 Connection)</summary>
+        <p id="bridgeTextCards"></p>
+      </details>
+    </section>
+
+    <!-- TEST VIEW -->
+    <section id="testView" class="hidden">
+      <div id="scoreBanner" class="score-banner hidden"></div>
+      <div id="quizContainer"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button id="submitTestBtn" class="btn btn-primary" type="button">Submit Test</button>
+        <button id="retryTestBtn" class="btn btn-secondary" type="button">Reshuffle &amp; Retry Test</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- OVERRIDE WARNING MODAL -->
+<div id="overrideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>&#9888;&#65039; Chapter Test Not Completed</h3>
+    <p id="overrideMsg"></p>
+    <p style="font-size:13px;color:var(--muted);">If you proceed now, the skipped chapter remains marked as <strong>Pending</strong> in your progress tracker until you return and complete its test.</p>
+    <div class="modal-actions">
+      <button id="modalTakeTestBtn" class="btn btn-primary" type="button">Take Current Test</button>
+      <button id="modalProceedBtn" class="btn btn-warn" type="button">Proceed Anyway (Override)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CHAPTERS = [
+  {
+    id: "ch1",
+    title: "Ch 1: Real Numbers",
+    subtitle: "Fundamental Theorem of Arithmetic, HCF/LCM & irrationality proofs",
+    rules: [
+      "<strong>Fundamental Theorem of Arithmetic (Theorem 1.1):</strong> Every composite number can be factorised as a product of primes, and this factorisation is <em>unique</em> apart from the order of its prime factors.",
+      "<strong>HCF &amp; LCM by prime factorisation:</strong> HCF is the product of the <em>smallest</em> power of each <em>common</em> prime factor; LCM is the product of the <em>greatest</em> power of <em>every</em> prime factor involved.",
+      "<strong>Two-number identity:</strong> For any two positive integers <em>a, b</em>, <strong>HCF(a, b) &times; LCM(a, b) = a &times; b</strong>.",
+      "<strong>Prime divisibility (Theorem 1.2):</strong> If a prime <em>p</em> divides <em>a</em><sup>2</sup>, then <em>p</em> divides <em>a</em> (where <em>a</em> is a positive integer)."
+    ],
+    traps: [
+      "<strong>Three-number trap:</strong> HCF(p,q,r) &times; LCM(p,q,r) is generally <em>not</em> equal to p &times; q &times; r (only valid for two numbers).",
+      "<strong>Forgetting 'coprime':</strong> In irrationality proofs (&radic;2 = a/b), always state <em>a, b are coprime integers with b &ne; 0</em>—otherwise dividing both by a prime gives no contradiction.",
+      "<strong>Ending in digit 0:</strong> A number ends in 0 only if its prime factorisation contains <em>both</em> 2 and 5."
+    ],
+    worked: [
+      { q: "1. Find LCM(96, 404) given HCF(96, 404) = 4.", sol: "LCM &times; HCF = 96 &times; 404 &rArr; LCM = (96 &times; 404) / 4 = 96 &times; 101 = <strong>9696</strong>." },
+      { q: "2. Prove that 7 &times; 11 &times; 13 + 13 is a composite number.", sol: "Factor out 13: 13(7 &times; 11 + 1) = 13 &times; 78. Since it has factors other than 1 and itself, it is <strong>composite</strong>." },
+      { q: "3. Show that 4<sup>n</sup> cannot end with the digit 0 for any natural number n.", sol: "4<sup>n</sup> = (2<sup>2</sup>)<sup>n</sup> = 2<sup>2n</sup>. Its only prime factor is 2. By uniqueness of prime factorisation, 5 cannot appear, so 4<sup>n</sup> <strong>never ends in 0</strong>." }
+    ],
+    cards: [
+      { label: "Theorem 1.1", front: "State the Fundamental Theorem of Arithmetic.", back: "Every composite number can be expressed uniquely as a product of primes (apart from order)." },
+      { label: "HCF / LCM", front: "State the two-number HCF/LCM product rule.", back: "HCF(a,b) &times; LCM(a,b) = a &times; b. Fails in general for three numbers." },
+      { label: "Irrationality", front: "Why is 'a and b are coprime' required when proving &radic;2 is irrational?", back: "Showing 2 divides both a and b only contradicts the assumption that their HCF is 1." }
+    ],
+    bridge: "Coprime GCD reasoning, prime-power exponents, and proof by contradiction carry directly into JEE number theory and Olympiad inequalities.",
+    quiz: [
+      { q: "Which statement is true for three positive integers p, q, r?", options: ["HCF(p,q,r) &times; LCM(p,q,r) is generally NOT equal to p&middot;q&middot;r", "HCF(p,q,r) &times; LCM(p,q,r) always equals p&middot;q&middot;r", "HCF(p,q,r) is always greater than LCM(p,q,r)", "LCM(p,q,r) always divides p + q + r"], answer: "HCF(p,q,r) &times; LCM(p,q,r) is generally NOT equal to p&middot;q&middot;r", exp: "The product identity holds only for two positive integers." },
+      { q: "If HCF(96, 404) = 4, what is LCM(96, 404)?", options: ["9696", "4848", "38784", "101"], answer: "9696", exp: "LCM = (96 &times; 404) / 4 = 9696." },
+      { q: "Why can 4<sup>n</sup> never end with digit 0 for any natural number n?", options: ["Its prime factorisation contains only 2, not 5", "It is always odd", "Its factorisation contains 3 and 5", "Composite numbers never end in 0"], answer: "Its prime factorisation contains only 2, not 5", exp: "Ending in 0 requires both prime factors 2 and 5." },
+      { q: "In proving &radic;3 is irrational, showing 3 divides both a and b contradicts which assumption?", options: ["a and b are coprime", "a and b are positive", "b is even", "3 is composite"], answer: "a and b are coprime", exp: "Common factor 3 contradicts coprimality." }
+    ]
+  },
+  {
+    id: "ch2",
+    title: "Ch 2: Polynomials",
+    subtitle: "Degree, zeroes on graphs & zeroes–coefficients relations",
+    rules: [
+      "<strong>Standard forms:</strong> Linear <em>ax + b</em> (a &ne; 0), Quadratic <em>ax<sup>2</sup> + bx + c</em> (a &ne; 0), Cubic <em>ax<sup>3</sup> + bx<sup>2</sup> + cx + d</em> (a &ne; 0).",
+      "<strong>Geometrical meaning:</strong> Zeroes of <em>y = p(x)</em> are the <em>x-coordinates</em> where the graph meets the x-axis. Degree <em>n</em> &rArr; at most <em>n</em> real zeroes.",
+      "<strong>Quadratic relations (&alpha;, &beta;):</strong> Sum <strong>&alpha; + &beta; = &minus;b/a</strong>; Product <strong>&alpha;&beta; = c/a</strong>.",
+      "<strong>Cubic extension:</strong> &alpha;+&beta;+&gamma; = &minus;b/a, &alpha;&beta;+&beta;&gamma;+&gamma;&alpha; = c/a, &alpha;&beta;&gamma; = &minus;d/a (non-exam enrichment)."
+    ],
+    traps: [
+      "<strong>Counting y-axis cuts:</strong> Only <em>x-axis</em> intersections count as zeroes of y = p(x).",
+      "<strong>Unordered terms:</strong> Reorder 6x<sup>2</sup> &minus; 3 &minus; 7x to 6x<sup>2</sup> &minus; 7x &minus; 3 before reading b = &minus;7, c = &minus;3.",
+      "<strong>Missing constant k:</strong> Given sum S and product P, the full family is <em>k(x<sup>2</sup> &minus; Sx + P)</em>, k &ne; 0."
+    ],
+    worked: [
+      { q: "1. Find the zeroes of x<sup>2</sup> &minus; 3 and verify the sum/product relations.", sol: "x<sup>2</sup> &minus; 3 = (x &minus; &radic;3)(x + &radic;3) &rArr; zeroes &radic;3, &minus;&radic;3. Sum = 0 = &minus;0/1; Product = &minus;3 = &minus;3/1." },
+      { q: "2. Form a quadratic polynomial whose sum and product of zeroes are &minus;3 and 2.", sol: "p(x) = k[x<sup>2</sup> &minus; (&minus;3)x + 2] = <strong>k(x<sup>2</sup> + 3x + 2)</strong> (taking k = 1 gives x<sup>2</sup> + 3x + 2)." }
+    ],
+    cards: [
+      { label: "Zeroes on Graph", front: "How do you count real zeroes of y = p(x) from its graph?", back: "Count the distinct points where the graph cuts or touches the <strong>x-axis</strong>." },
+      { label: "Vieta (Quadratic)", front: "State sum and product of zeroes for ax<sup>2</sup> + bx + c.", back: "Sum &alpha;+&beta; = &minus;b/a; Product &alpha;&beta; = c/a." },
+      { label: "Non-Polynomials", front: "Why is 1/(x&minus;1) not a polynomial?", back: "It has a variable in the denominator (negative exponent)." }
+    ],
+    bridge: "Upward parabolas (a &gt; 0) never touching the x-axis stay strictly positive for all x &in; &Ropf;. Symmetric root expressions lead into JEE Theory of Equations.",
+    quiz: [
+      { q: "A quadratic polynomial whose graph lies completely above the x-axis has how many real zeroes?", options: ["0", "1", "2", "3"], answer: "0", exp: "No x-axis intersection means 0 real zeroes." },
+      { q: "For 6x<sup>2</sup> &minus; 3 &minus; 7x, what is the sum of its zeroes?", options: ["7/6", "&minus;7/6", "&minus;3/6", "3/7"], answer: "7/6", exp: "Reordered: 6x<sup>2</sup> &minus; 7x &minus; 3 &rArr; &minus;b/a = 7/6." },
+      { q: "Which polynomial has sum &minus;3 and product 2?", options: ["x<sup>2</sup> + 3x + 2", "x<sup>2</sup> &minus; 3x + 2", "x<sup>2</sup> + 2x &minus; 3", "x<sup>2</sup> &minus; 2x + 3"], answer: "x<sup>2</sup> + 3x + 2", exp: "x<sup>2</sup> &minus; Sx + P = x<sup>2</sup> + 3x + 2." },
+      { q: "Which of the following is NOT a polynomial?", options: ["1 / (x &minus; 1)", "2x<sup>2</sup> &minus; 3x + 4", "&radic;3 x + 5", "7u<sup>6</sup> &minus; 4u<sup>2</sup> + u"], answer: "1 / (x &minus; 1)", exp: "Variables cannot appear in the denominator." }
+    ]
+  },
+  {
+    id: "ch3",
+    title: "Ch 3: Pair of Linear Equations",
+    subtitle: "Ratio test for consistency, substitution & elimination methods",
+    rules: [
+      "<strong>Standard form:</strong> a<sub>1</sub>x + b<sub>1</sub>y + c<sub>1</sub> = 0 and a<sub>2</sub>x + b<sub>2</sub>y + c<sub>2</sub> = 0.",
+      "<strong>Intersecting (unique solution, consistent):</strong> a<sub>1</sub>/a<sub>2</sub> &ne; b<sub>1</sub>/b<sub>2</sub>.",
+      "<strong>Coincident (infinitely many solutions, dependent/consistent):</strong> a<sub>1</sub>/a<sub>2</sub> = b<sub>1</sub>/b<sub>2</sub> = c<sub>1</sub>/c<sub>2</sub>.",
+      "<strong>Parallel (no solution, inconsistent):</strong> a<sub>1</sub>/a<sub>2</sub> = b<sub>1</sub>/b<sub>2</sub> &ne; c<sub>1</sub>/c<sub>2</sub>."
+    ],
+    traps: [
+      "<strong>Misaligned constants:</strong> Move all terms to the left side before comparing c<sub>1</sub>/c<sub>2</sub>.",
+      "<strong>Substituting into the same equation:</strong> If you isolate x from Eq. (2), substitute it into Eq. (1)—never back into Eq. (2).",
+      "<strong>No-variable outcomes:</strong> A true statement (18 = 18) means infinite solutions; a false statement (0 = 9) means no solution."
+    ],
+    worked: [
+      { q: "1. Check consistency of 2x + 3y &minus; 9 = 0 and 4x + 6y &minus; 18 = 0.", sol: "a<sub>1</sub>/a<sub>2</sub> = 2/4 = 1/2, b<sub>1</sub>/b<sub>2</sub> = 3/6 = 1/2, c<sub>1</sub>/c<sub>2</sub> = &minus;9/&minus;18 = 1/2. All equal &rArr; <strong>Coincident (infinitely many solutions)</strong>." },
+      { q: "2. Solve by elimination: x + y = 14 and x &minus; y = 4.", sol: "Add both equations: 2x = 18 &rArr; x = 9. Substitute into x + y = 14 &rArr; y = 5. Solution: <strong>(9, 5)</strong>." }
+    ],
+    cards: [
+      { label: "Ratio Test", front: "Condition for parallel lines (no solution)?", back: "a<sub>1</sub>/a<sub>2</sub> = b<sub>1</sub>/b<sub>2</sub> &ne; c<sub>1</sub>/c<sub>2</sub>." },
+      { label: "Two-Digit Rule", front: "How do you express a two-digit number with tens digit x and units digit y?", back: "10x + y (reversed number is 10y + x)." }
+    ],
+    bridge: "Two-variable consistency ratios generalize into determinants, matrix rank, and linear systems in Class 11–12 JEE.",
+    quiz: [
+      { q: "2x + 3y &minus; 9 = 0 and 4x + 6y &minus; 18 = 0 represent:", options: ["Coincident lines (infinite solutions)", "Parallel lines (no solution)", "Intersecting lines (unique solution)", "Perpendicular lines"], answer: "Coincident lines (infinite solutions)", exp: "All three coefficient ratios equal 1/2." },
+      { q: "If elimination leaves the false statement 0 = 9, the pair is:", options: ["Inconsistent (no solution)", "Consistent (unique)", "Dependent (infinite)", "Quadratic"], answer: "Inconsistent (no solution)", exp: "A false statement means parallel lines." },
+      { q: "A two-digit number with tens digit x and units digit y is:", options: ["10x + y", "10y + x", "xy", "x + y"], answer: "10x + y", exp: "Place value of tens digit x is 10x." }
+    ]
+  },
+  {
+    id: "ch4",
+    title: "Ch 4: Quadratic Equations",
+    subtitle: "Standard form, factorisation, quadratic formula & discriminant",
+    rules: [
+      "<strong>Standard form:</strong> ax<sup>2</sup> + bx + c = 0, with a &ne; 0.",
+      "<strong>Quadratic formula:</strong> x = (&minus;b &plusmn; &radic;D) / (2a), where discriminant <strong>D = b<sup>2</sup> &minus; 4ac</strong>.",
+      "<strong>Nature of roots:</strong> D &gt; 0 &rArr; 2 distinct real roots; D = 0 &rArr; 2 equal real roots (&minus;b/2a); D &lt; 0 &rArr; no real roots."
+    ],
+    traps: [
+      "<strong>Skipping simplification:</strong> x<sup>2</sup> can cancel (becoming linear) or x<sup>3</sup> can cancel (becoming quadratic).",
+      "<strong>Parameter k = 0 trap:</strong> In kx<sup>2</sup> &minus; 2kx + 6 = 0, D = 0 gives k = 0 or 6, but k = 0 breaks a &ne; 0—reject k = 0.",
+      "<strong>Physical domain checks:</strong> Reject negative lengths, breadths, ages, or speeds in word problems."
+    ],
+    worked: [
+      { q: "1. Find nature of roots for 2x<sup>2</sup> &minus; 4x + 3 = 0.", sol: "D = (&minus;4)<sup>2</sup> &minus; 4(2)(3) = 16 &minus; 24 = &minus;8 &lt; 0 &rArr; <strong>No real roots</strong>." },
+      { q: "2. Find k so that kx(x &minus; 2) + 6 = 0 has two equal real roots.", sol: "Expand: kx<sup>2</sup> &minus; 2kx + 6 = 0. Set D = 0: 4k<sup>2</sup> &minus; 24k = 0 &rArr; 4k(k &minus; 6) = 0. Reject k = 0 (since a &ne; 0) &rArr; <strong>k = 6</strong>." }
+    ],
+    cards: [
+      { label: "Discriminant", front: "State the three cases of D = b<sup>2</sup> &minus; 4ac.", back: "D &gt; 0: 2 distinct real roots. D = 0: 2 equal real roots. D &lt; 0: no real roots." },
+      { label: "Factorisation", front: "How do you split the middle term bx in ax<sup>2</sup>+bx+c=0?", back: "Find two numbers whose sum is b and product is a&middot;c." }
+    ],
+    bridge: "Discriminant sign analysis leads directly into JEE quadratic inequalities and location of roots.",
+    quiz: [
+      { q: "Which equation simplifies to a quadratic equation?", options: ["(x + 2)<sup>3</sup> = x<sup>3</sup> &minus; 4", "x(x + 1) + 8 = (x + 2)(x &minus; 2)", "x<sup>2</sup> + 3x + 1 = (x &minus; 2)<sup>2</sup>", "(x &minus; 2)(x + 1) = (x &minus; 1)(x + 3)"], answer: "(x + 2)<sup>3</sup> = x<sup>3</sup> &minus; 4", exp: "x<sup>3</sup> cancels leaving 6x<sup>2</sup> + 12x + 12 = 0." },
+      { q: "For 2x<sup>2</sup> &minus; 4x + 3 = 0, the roots are:", options: ["No real roots", "Two distinct real roots", "Two equal real roots", "Zero only"], answer: "No real roots", exp: "D = &minus;8 &lt; 0." },
+      { q: "For equal real roots, b<sup>2</sup> &minus; 4ac equals:", options: ["0", "1", "&minus;1", "Greater than 0"], answer: "0", exp: "D = 0 gives repeated root &minus;b/(2a)." }
+    ]
+  },
+  {
+    id: "ch5",
+    title: "Ch 5: Arithmetic Progressions",
+    subtitle: "Common difference, n-th term & sum of first n terms",
+    rules: [
+      "<strong>Common difference:</strong> d = a<sub>k+1</sub> &minus; a<sub>k</sub> (constant; may be +, &minus;, or 0).",
+      "<strong>n-th term:</strong> a<sub>n</sub> = a + (n &minus; 1)d (n must be a positive integer).",
+      "<strong>Sum of first n terms:</strong> S<sub>n</sub> = (n/2)[2a + (n &minus; 1)d] = (n/2)(a + l).",
+      "<strong>Link between S<sub>n</sub> and a<sub>n</sub>:</strong> a<sub>n</sub> = S<sub>n</sub> &minus; S<sub>n&minus;1</sub> (for n &ge; 2)."
+    ],
+    traps: [
+      "<strong>Sign flip on d:</strong> Subtracting a<sub>k</sub> &minus; a<sub>k+1</sub> instead of a<sub>k+1</sub> &minus; a<sub>k</sub> reverses the sign.",
+      "<strong>Double valid n in sums:</strong> When terms decrease past zero, two positive integer values of n can yield the same S<sub>n</sub>.",
+      "<strong>Scope note:</strong> Exercise 5.4 (Optional) is non-exam enrichment in NCERT."
+    ],
+    worked: [
+      { q: "1. Find the 10th term of the AP 2, 7, 12, &hellip;", sol: "a = 2, d = 5. a<sub>10</sub> = 2 + (10 &minus; 1)&times;5 = 2 + 45 = <strong>47</strong>." },
+      { q: "2. Find the sum of the first 20 positive integers.", sol: "S<sub>20</sub> = (20/2)(1 + 20) = 10 &times; 21 = <strong>210</strong>." }
+    ],
+    cards: [
+      { label: "n-th Term", front: "How do you find the k-th term from the end of a finite AP?", back: "Reverse the AP: set first term a' = l and common difference d' = &minus;d." },
+      { label: "Sum Formula", front: "State both formulas for S<sub>n</sub>.", back: "(n/2)[2a+(n&minus;1)d] and (n/2)(a+l)." }
+    ],
+    bridge: "Arithmetic mean b = (a+c)/2 and S<sub>n</sub> &minus; S<sub>n&minus;1</sub> = a<sub>n</sub> power JEE Sequences &amp; Series.",
+    quiz: [
+      { q: "Common difference of 3/2, 1/2, &minus;1/2, &minus;3/2, &hellip; is:", options: ["&minus;1", "1", "1/2", "&minus;1/2"], answer: "&minus;1", exp: "d = 1/2 &minus; 3/2 = &minus;1." },
+      { q: "10th term of 2, 7, 12, &hellip; is:", options: ["47", "52", "42", "50"], answer: "47", exp: "2 + 9(5) = 47." },
+      { q: "Which identity gives a<sub>n</sub> from S<sub>n</sub>?", options: ["a<sub>n</sub> = S<sub>n</sub> &minus; S<sub>n&minus;1</sub>", "a<sub>n</sub> = S<sub>n</sub> + S<sub>n&minus;1</sub>", "a<sub>n</sub> = S<sub>n</sub>/n", "a<sub>n</sub> = 2S<sub>n</sub>"], answer: "a<sub>n</sub> = S<sub>n</sub> &minus; S<sub>n&minus;1</sub>", exp: "Subtracting first (n&minus;1) terms leaves a<sub>n</sub>." }
+    ]
+  },
+  {
+    id: "ch6",
+    title: "Ch 6: Triangles",
+    subtitle: "Similarity, Basic Proportionality Theorem (Thales) & criteria",
+    rules: [
+      "<strong>Similarity vs. Congruence:</strong> Same shape (equal angles + proportional sides) = similar; same shape <em>and</em> size = congruent.",
+      "<strong>BPT / Thales (Theorem 6.1):</strong> A line parallel to one side of a triangle divides the other two sides in the same ratio (AD/DB = AE/EC). Converse (6.2) also holds.",
+      "<strong>Triangle similarity criteria:</strong> AAA / AA, SSS, and SAS (with the <em>included</em> angle)."
+    ],
+    traps: [
+      "<strong>Wrong vertex order:</strong> Always write &Delta;ABC &sim; &Delta;RQP in matching angle order.",
+      "<strong>Square vs. Rectangle/Rhombus:</strong> Equal angles alone (square &amp; rectangle) or equal side ratios alone (square &amp; rhombus) do not imply similarity.",
+      "<strong>Ratio mix-up:</strong> Don't equate AD/DB with DE/BC; use AD/AB = DE/BC."
+    ],
+    worked: [
+      { q: "1. In &Delta;ABC, DE &parallel; BC with AD = 1.5 cm, DB = 3 cm, AE = 1 cm. Find EC.", sol: "By BPT: 1.5 / 3 = 1 / EC &rArr; 1/2 = 1/EC &rArr; <strong>EC = 2 cm</strong>." },
+      { q: "2. A 6 m pole casts a 4 m shadow when a tower casts a 28 m shadow. Find tower height.", sol: "By AA similarity: h / 28 = 6 / 4 &rArr; h = <strong>42 m</strong>." }
+    ],
+    cards: [
+      { label: "Thales (6.1)", front: "If DE &parallel; BC in &Delta;ABC, state the BPT ratio.", back: "AD / DB = AE / EC." },
+      { label: "Criteria", front: "Why is SSA NOT a similarity criterion?", back: "In SAS, the equal angle must be included between the two proportional sides." }
+    ],
+    bridge: "Vertex correspondence and scale-factor reasoning carry directly into Euclidean and coordinate geometry.",
+    quiz: [
+      { q: "Which statement is always TRUE?", options: ["All congruent figures are similar", "All similar figures are congruent", "A square and rectangle are similar", "A square and rhombus are similar"], answer: "All congruent figures are similar", exp: "Congruence gives equal angles and 1:1 side ratio." },
+      { q: "If DE &parallel; BC in &Delta;ABC (D on AB, E on AC), then:", options: ["AD/DB = AE/EC", "AD/AC = AE/AB", "AD&middot;DB = AE&middot;EC", "AB+AD = AC+AE"], answer: "AD/DB = AE/EC", exp: "Direct BPT (Theorem 6.1)." },
+      { q: "Which is NOT a valid similarity criterion?", options: ["SSA", "AA", "SSS", "SAS"], answer: "SSA", exp: "Angle must be included between the sides." }
+    ]
+  },
+  {
+    id: "ch7",
+    title: "Ch 7: Coordinate Geometry",
+    subtitle: "Distance formula, section formula & mid-point formula",
+    rules: [
+      "<strong>Distance formula:</strong> PQ = &radic;[(x<sub>2</sub> &minus; x<sub>1</sub>)<sup>2</sup> + (y<sub>2</sub> &minus; y<sub>1</sub>)<sup>2</sup>]; from origin: &radic;(x<sup>2</sup> + y<sup>2</sup>).",
+      "<strong>Section formula (m<sub>1</sub>:m<sub>2</sub> internal):</strong> ((m<sub>1</sub>x<sub>2</sub> + m<sub>2</sub>x<sub>1</sub>)/(m<sub>1</sub>+m<sub>2</sub>), (m<sub>1</sub>y<sub>2</sub> + m<sub>2</sub>y<sub>1</sub>)/(m<sub>1</sub>+m<sub>2</sub>)).",
+      "<strong>Mid-point formula (1:1):</strong> ((x<sub>1</sub> + x<sub>2</sub>)/2, (y<sub>1</sub> + y<sub>2</sub>)/2)."
+    ],
+    traps: [
+      "<strong>Axis coordinates:</strong> Point on x-axis is (x, 0); point on y-axis is (0, y)—don't swap them.",
+      "<strong>Square vs. Rhombus:</strong> Four equal sides only prove a rhombus; you must also verify <em>equal diagonals</em> for a square.",
+      "<strong>Cross-multiplication in section formula:</strong> m<sub>1</sub> multiplies x<sub>2</sub> (the opposite point), not x<sub>1</sub>."
+    ],
+    worked: [
+      { q: "1. Find the distance between (2, 3) and (4, 1).", sol: "d = &radic;[(4 &minus; 2)<sup>2</sup> + (1 &minus; 3)<sup>2</sup>] = &radic;(4 + 4) = &radic;8 = <strong>2&radic;2 units</strong>." },
+      { q: "2. Find the mid-point of (2, 4) and (6, 8).", sol: "((2+6)/2, (4+8)/2) = <strong>(4, 6)</strong>." }
+    ],
+    cards: [
+      { label: "Distance", front: "Distance of P(x, y) from the origin?", back: "&radic;(x<sup>2</sup> + y<sup>2</sup>)." },
+      { label: "Square Check", front: "How do you prove 4 points form a square?", back: "Verify 4 equal sides AND 2 equal diagonals." }
+    ],
+    bridge: "k:1 ratio splitting and parallelogram diagonal bisection transition directly into JEE straight lines and 2D vectors.",
+    quiz: [
+      { q: "A point on the y-axis has the form:", options: ["(0, y)", "(x, 0)", "(y, y)", "(1, y)"], answer: "(0, y)", exp: "x-coordinate is always 0 on y-axis." },
+      { q: "Distance of (3, 4) from origin is:", options: ["5", "7", "1", "25"], answer: "5", exp: "&radic;(9 + 16) = 5." },
+      { q: "Mid-point of (2, 4) and (6, 8) is:", options: ["(4, 6)", "(8, 12)", "(2, 2)", "(3, 5)"], answer: "(4, 6)", exp: "Average the x and y coordinates." }
+    ]
+  },
+  {
+    id: "ch8",
+    title: "Ch 8: Introduction to Trigonometry",
+    subtitle: "Ratios, specific angles (0°–90°) & Pythagorean identities",
+    rules: [
+      "<strong>Basic ratios:</strong> sin A = opp/hyp, cos A = adj/hyp, tan A = opp/adj = sin A/cos A; reciprocals: cosec A, sec A, cot A.",
+      "<strong>Standard angles:</strong> Know exact values at 0°, 30°, 45°, 60°, 90° (tan 90°, cosec 0°, cot 0° are undefined).",
+      "<strong>Identities:</strong> sin<sup>2</sup>A + cos<sup>2</sup>A = 1; 1 + tan<sup>2</sup>A = sec<sup>2</sup>A (0°&le;A&lt;90°); 1 + cot<sup>2</sup>A = cosec<sup>2</sup>A (0°&lt;A&le;90°)."
+    ],
+    traps: [
+      "<strong>Notation trap:</strong> sin A is <em>not</em> sin &times; A, and cosec A &ne; sin<sup>&minus;1</sup>A.",
+      "<strong>Bounds trap:</strong> For acute angles, sin A and cos A &le; 1, while sec A and cosec A &ge; 1.",
+      "<strong>Ratio-to-side trap:</strong> If tan A = 4/3, write sides as 4k and 3k (not 4 and 3 without the factor k)."
+    ],
+    worked: [
+      { q: "1. Simplify 9 sec<sup>2</sup>A &minus; 9 tan<sup>2</sup>A.", sol: "Factor 9: 9(sec<sup>2</sup>A &minus; tan<sup>2</sup>A) = 9(1) = <strong>9</strong>." },
+      { q: "2. Evaluate sin 60° cos 30° + sin 30° cos 60°.", sol: "(&radic;3/2)(&radic;3/2) + (1/2)(1/2) = 3/4 + 1/4 = <strong>1</strong>." }
+    ],
+    cards: [
+      { label: "Identities", front: "State the three Pythagorean identities.", back: "sin<sup>2</sup>A+cos<sup>2</sup>A=1; 1+tan<sup>2</sup>A=sec<sup>2</sup>A; 1+cot<sup>2</sup>A=cosec<sup>2</sup>A." },
+      { label: "Monotonicity", front: "How does cos &theta; change from 0° to 90°?", back: "Decreases from 1 to 0." }
+    ],
+    bridge: "Domain restrictions on undefined ratios and factoring trig identities anchor JEE trigonometric equations.",
+    quiz: [
+      { q: "Value of 9 sec<sup>2</sup>A &minus; 9 tan<sup>2</sup>A is:", options: ["9", "1", "8", "0"], answer: "9", exp: "sec<sup>2</sup>A &minus; tan<sup>2</sup>A = 1." },
+      { q: "As &theta; increases from 0° to 90°, cos &theta;:", options: ["Decreases from 1 to 0", "Increases from 0 to 1", "Stays 1", "Exceeds 1"], answer: "Decreases from 1 to 0", exp: "cos 0°=1, cos 90°=0." },
+      { q: "Which ratio is NOT defined at A = 0°?", options: ["cot A", "sin A", "cos A", "tan A"], answer: "cot A", exp: "cot 0° = 1/0 (undefined)." }
+    ]
+  },
+  {
+    id: "ch9",
+    title: "Ch 9: Applications of Trigonometry",
+    subtitle: "Line of sight, angles of elevation & depression",
+    rules: [
+      "<strong>Line of sight:</strong> Ray from observer's eye to the point viewed.",
+      "<strong>Elevation vs. Depression:</strong> Both are measured from the <em>horizontal level</em> (looking up = elevation; looking down = depression, equal to alternate interior elevation angle)."
+    ],
+    traps: [
+      "<strong>Eye-height omission:</strong> Always add or subtract the observer's height when elevation starts from eye level.",
+      "<strong>Vertical angle mistake:</strong> Never measure elevation/depression from a vertical wall or pole."
+    ],
+    worked: [
+      { q: "1. A tower stands vertically. From a point 15 m away, elevation of the top is 60°. Find tower height.", sol: "tan 60° = h / 15 &rArr; &radic;3 = h / 15 &rArr; <strong>h = 15&radic;3 m</strong>." },
+      { q: "2. A 1.5 m tall boy views a chimney top at 45° from 28.5 m away. Find chimney height.", sol: "Height above eye = 28.5 &times; tan 45° = 28.5 m. Total height = 28.5 + 1.5 = <strong>30 m</strong>." }
+    ],
+    cards: [
+      { label: "Core Term", front: "From which reference line are elevation and depression measured?", back: "Always from the <strong>horizontal level</strong>." },
+      { label: "Two-Triangle Move", front: "How do you solve two-angle height problems?", back: "Write tan for each right triangle and equate or substitute the shared side." }
+    ],
+    bridge: "Multi-triangle trig translation builds speed for physics vector resolution and JEE trigonometry.",
+    quiz: [
+      { q: "Angle of elevation is measured from the line of sight to the:", options: ["Horizontal level", "Vertical pole", "Shadow only", "Observer's feet"], answer: "Horizontal level", exp: "Standard definition." },
+      { q: "15 m from a tower's foot, elevation is 60°. Tower height is:", options: ["15&radic;3 m", "15/&radic;3 m", "30 m", "15 m"], answer: "15&radic;3 m", exp: "h = 15 tan 60° = 15&radic;3 m." }
+    ]
+  },
+  {
+    id: "ch10",
+    title: "Ch 10: Circles",
+    subtitle: "Tangents, secants & Theorems 10.1 and 10.2",
+    rules: [
+      "<strong>Theorem 10.1:</strong> Tangent at any point of a circle is perpendicular to the radius through the point of contact (&angle;OTP = 90°).",
+      "<strong>Theorem 10.2:</strong> Lengths of tangents drawn from an external point to a circle are equal (PT = QT).",
+      "<strong>Tangent counts:</strong> 0 from inside, 1 on circle, 2 from outside."
+    ],
+    traps: [
+      "<strong>Parallel tangent limit:</strong> At most <em>2</em> tangents can be parallel to a given line/secant.",
+      "<strong>Supplementary angle rule:</strong> For two tangents TP, TQ from T, &angle;PTQ + &angle;POQ = 180°."
+    ],
+    worked: [
+      { q: "1. Tangent from point Q is 24 cm and OQ = 25 cm. Find the circle's radius.", sol: "By Theorem 10.1, &Delta;OPQ is right-angled at P: r = &radic;(25<sup>2</sup> &minus; 24<sup>2</sup>) = &radic;49 = <strong>7 cm</strong>." },
+      { q: "2. If tangents TP, TQ give &angle;POQ = 110°, find &angle;PTQ.", sol: "In quadrilateral OPTQ, &angle;PTQ = 180° &minus; 110° = <strong>70°</strong>." }
+    ],
+    cards: [
+      { label: "Theorem 10.1", front: "Angle between radius and tangent at point of contact?", back: "90° (perpendicular)." },
+      { label: "Theorem 10.2", front: "Relation between two tangents from an external point?", back: "Equal in length." }
+    ],
+    bridge: "Radius-tangent orthogonality and equal-tangent symmetry anchor coordinate geometry of circles in Class 11.",
+    quiz: [
+      { q: "Maximum number of parallel tangents a circle can have:", options: ["2", "1", "0", "Infinite"], answer: "2", exp: "At opposite ends of a diameter." },
+      { q: "If &angle;POQ = 110° for tangents TP, TQ, then &angle;PTQ =", options: ["70°", "110°", "80°", "90°"], answer: "70°", exp: "180° &minus; 110° = 70°." }
+    ]
+  },
+  {
+    id: "ch11",
+    title: "Ch 11: Areas Related to Circles",
+    subtitle: "Arc length, minor/major sectors & segments",
+    rules: [
+      "<strong>Arc length:</strong> (&theta;/360) &times; 2&pi;r.",
+      "<strong>Sector area:</strong> (&theta;/360) &times; &pi;r<sup>2</sup>; Major sector = &pi;r<sup>2</sup> &minus; minor sector.",
+      "<strong>Minor segment:</strong> Area of sector &minus; Area of corresponding triangle; Major segment = &pi;r<sup>2</sup> &minus; minor segment."
+    ],
+    traps: [
+      "<strong>Clock hand rate:</strong> Minute hand sweeps 360°/60 = <em>6° per minute</em>.",
+      "<strong>&pi; value instruction:</strong> Check whether the question specifies &pi; = 22/7 or 3.14.",
+      "<strong>Quadrant angle:</strong> A quadrant uses &theta; = 90° (1/4 of a circle)."
+    ],
+    worked: [
+      { q: "1. Find the area swept by a 14 cm minute hand in 5 minutes (&pi; = 22/7).", sol: "&theta; = 5 &times; 6° = 30°. Area = (30/360) &times; (22/7) &times; 14 &times; 14 = <strong>154/3 cm<sup>2</sup></strong>." },
+      { q: "2. Find the arc length of a 60° sector with radius 21 cm (&pi; = 22/7).", sol: "(60/360) &times; 2 &times; (22/7) &times; 21 = <strong>22 cm</strong>." }
+    ],
+    cards: [
+      { label: "Sector Formula", front: "State arc length and sector area for angle &theta;.", back: "Arc: (&theta;/360)&middot;2&pi;r. Area: (&theta;/360)&middot;&pi;r<sup>2</sup>." },
+      { label: "Segment Rule", front: "How do you get minor segment area?", back: "Sector area minus corresponding triangle area." }
+    ],
+    bridge: "(&theta;/360)&pi;r<sup>2</sup> maps directly onto radian sector area (1/2)r<sup>2</sup>&theta; in Class 11.",
+    quiz: [
+      { q: "Angle swept by a minute hand in 5 minutes:", options: ["30°", "5°", "60°", "15°"], answer: "30°", exp: "5 &times; 6° = 30°." },
+      { q: "Sector area for angle p° and radius R equals:", options: ["(p/720)&times;2&pi;R<sup>2</sup>", "(p/180)&times;&pi;R<sup>2</sup>", "(p/360)&times;2&pi;R", "(p/180)&times;2&pi;R"], answer: "(p/720)&times;2&pi;R<sup>2</sup>", exp: "2/720 reduces to 1/360." }
+    ]
+  },
+  {
+    id: "ch12",
+    title: "Ch 12: Surface Areas and Volumes",
+    subtitle: "Combinations of basic solids & hollowed cavities",
+    rules: [
+      "<strong>Exposed surface area:</strong> For combined solids, sum only <em>exposed</em> faces/curved surfaces—never blindly add full TSAs.",
+      "<strong>Combined volume:</strong> Joined solids <em>add</em> volumes; hollowed cavities or raised bottoms <em>subtract</em> volumes."
+    ],
+    traps: [
+      "<strong>Hidden contact faces:</strong> When a cone sits on a hemisphere, the circular base is internal and excluded from TSA.",
+      "<strong>Unit mismatch:</strong> Convert cm, m, and mm to one common unit before calculating.",
+      "<strong>Height adjustment:</strong> Cone height = total toy height &minus; hemisphere radius."
+    ],
+    worked: [
+      { q: "1. Two cubes each of volume 64 cm<sup>3</sup> are joined end to end. Find the cuboid's TSA.", sol: "Edge a = &sup3;&radic;64 = 4 cm. Cuboid dimensions: 8 &times; 4 &times; 4 cm. TSA = 2(32 + 16 + 32) = <strong>160 cm<sup>2</sup></strong>." },
+      { q: "2. A hemisphere of radius 3.5 cm sits on a cone of total toy height 15.5 cm. Find cone height.", sol: "h<sub>cone</sub> = 15.5 &minus; 3.5 = <strong>12 cm</strong>." }
+    ],
+    cards: [
+      { label: "SA Rule", front: "Cone mounted flush on a hemisphere: exposed TSA?", back: "CSA of cone + CSA of hemisphere (no hidden base)." },
+      { label: "Cavity Rule", front: "Effect of a raised hemispherical bottom on glass capacity?", back: "Subtract the hemisphere's volume from the cylinder's volume." }
+    ],
+    bridge: "3D solid decomposition and cavity subtraction prepare you for mensuration and calculus volumes.",
+    quiz: [
+      { q: "Exposed TSA of a cone mounted flush on a hemisphere is:", options: ["CSA of cone + CSA of hemisphere", "TSA of cone + TSA of hemisphere", "Sum of volumes", "Difference of CSAs"], answer: "CSA of cone + CSA of hemisphere", exp: "Shared circular face is hidden inside." },
+      { q: "A raised hemispherical bottom inside a glass:", options: ["Subtracts hemisphere volume from capacity", "Adds hemisphere volume", "Does not change capacity", "Subtracts CSA"], answer: "Subtracts hemisphere volume from capacity", exp: "Takes up internal liquid space." }
+    ]
+  },
+  {
+    id: "ch13",
+    title: "Ch 13: Statistics",
+    subtitle: "Grouped mean, mode, median & cumulative frequency",
+    rules: [
+      "<strong>Class mark:</strong> x<sub>i</sub> = (upper limit + lower limit) / 2.",
+      "<strong>Grouped Mean:</strong> Direct &Sigma;f<sub>i</sub>x<sub>i</sub>/&Sigma;f<sub>i</sub>; Assumed Mean a + &Sigma;f<sub>i</sub>d<sub>i</sub>/&Sigma;f<sub>i</sub>; Step-deviation a + h(&Sigma;f<sub>i</sub>u<sub>i</sub>/&Sigma;f<sub>i</sub>).",
+      "<strong>Mode:</strong> l + [(f<sub>1</sub> &minus; f<sub>0</sub>)/(2f<sub>1</sub> &minus; f<sub>0</sub> &minus; f<sub>2</sub>)] &times; h; <strong>Median:</strong> l + [(n/2 &minus; cf)/f] &times; h.",
+      "<strong>Empirical relation:</strong> 3 Median = Mode + 2 Mean."
+    ],
+    traps: [
+      "<strong>Discontinuous classes:</strong> Convert inclusive intervals (e.g., 118–126, 127–135) to continuous (117.5–126.5, 126.5–135.5) before mode/median.",
+      "<strong>'Less than' tables:</strong> Subtract consecutive cumulative frequencies to get individual class frequencies."
+    ],
+    worked: [
+      { q: "1. Find the class mark of the interval 10–25.", sol: "x<sub>i</sub> = (10 + 25) / 2 = <strong>17.5</strong>." },
+      { q: "2. If Mean = 24 and Median = 26, estimate Mode empirically.", sol: "Mode = 3(26) &minus; 2(24) = 78 &minus; 48 = <strong>30</strong>." }
+    ],
+    cards: [
+      { label: "Class Mark", front: "How is class mark x<sub>i</sub> computed?", back: "(upper limit + lower limit) / 2." },
+      { label: "Empirical Rule", front: "State the empirical link among Mean, Median, Mode.", back: "3 Median = Mode + 2 Mean." }
+    ],
+    bridge: "Weighted averages and central tendency lead straight into probability distributions and variance.",
+    quiz: [
+      { q: "Class mark of 10–25 is:", options: ["17.5", "15", "35", "12.5"], answer: "17.5", exp: "(10 + 25)/2 = 17.5." },
+      { q: "Empirical relationship connecting Mean, Median, Mode:", options: ["3 Median = Mode + 2 Mean", "3 Mean = Mode + 2 Median", "2 Median = Mode + 3 Mean", "Mode = Median + Mean"], answer: "3 Median = Mode + 2 Mean", exp: "Standard NCERT relation." }
+    ]
+  },
+  {
+    id: "ch14",
+    title: "Ch 14: Probability",
+    subtitle: "Classical probability, bounds & complementary events",
+    rules: [
+      "<strong>Theoretical probability:</strong> P(E) = (favourable outcomes) / (total equally likely outcomes).",
+      "<strong>Bounds:</strong> 0 &le; P(E) &le; 1 (impossible = 0, sure event = 1).",
+      "<strong>Complement rule:</strong> P(E) + P(&not;E) = 1."
+    ],
+    traps: [
+      "<strong>Two-dice sums:</strong> Sums 2–12 are <em>not</em> equally likely (e.g., sum 8 has 5/36, not 1/11).",
+      "<strong>Playing cards:</strong> Deck has 52 cards (4 suits &times; 13; 12 face cards: J, Q, K).",
+      "<strong>Scope note:</strong> Examples 10–11 (geometric probability) are non-exam illustrations."
+    ],
+    worked: [
+      { q: "1. If P(E) = 0.05, find P(not E).", sol: "P(not E) = 1 &minus; 0.05 = <strong>0.95</strong>." },
+      { q: "2. A box has 5 red, 8 white, 4 green marbles. Find P(not green).", sol: "Total = 17, not green = 5 + 8 = 13 &rArr; <strong>13/17</strong>." }
+    ],
+    cards: [
+      { label: "Bounds", front: "Range of any probability P(E)?", back: "0 &le; P(E) &le; 1." },
+      { label: "Complement", front: "How do you compute 'at least one' quickly?", back: "1 &minus; P('none')." }
+    ],
+    bridge: "Complement counting ('at least one' = 1 &minus; P('none')) is one of the fastest shortcuts in JEE Probability.",
+    quiz: [
+      { q: "Which CANNOT be the probability of an event?", options: ["&minus;1.5", "2/3", "15%", "0.7"], answer: "&minus;1.5", exp: "Probability cannot be negative." },
+      { q: "If P(E) = 0.05, P(not E) =", options: ["0.95", "0.05", "0.5", "1.05"], answer: "0.95", exp: "1 &minus; 0.05 = 0.95." }
+    ]
+  },
+  {
+    id: "app",
+    title: "Appendices A1 & A2",
+    subtitle: "Proofs in Mathematics & Mathematical Modelling (Bridge)",
+    rules: [
+      "<strong>Appendix A1:</strong> Mathematical statements (strictly true/false), deductive reasoning, negations, converses (p&rArr;q vs. q&rArr;p), and proof by contradiction.",
+      "<strong>Appendix A2 (5-stage cycle):</strong> Understand &rarr; Formulate &rarr; Solve &rarr; Interpret &rarr; Validate."
+    ],
+    traps: [
+      "<strong>Negating 'all':</strong> The negation of 'All X are Y' is 'There is at least one X that is not Y', <em>not</em> 'No X is Y'."
+    ],
+    worked: [
+      { q: "1. Write the negation of 'All teachers are female'.", sol: "<strong>There is at least one teacher who is not female.</strong>" }
+    ],
+    cards: [
+      { label: "A1 Logic", front: "Negation of 'All A are B'?", back: "There is at least one A that is not B." },
+      { label: "A2 Cycle", front: "Name the 5 stages of modelling.", back: "Understand, formulate, solve, interpret, validate." }
+    ],
+    bridge: "Logical negation, converse testing, and counter-examples are essential for JEE statement-based MCQs.",
+    quiz: [
+      { q: "Negation of 'All teachers are female':", options: ["At least one teacher is not female", "All teachers are male", "No teacher is female", "Some teachers are female"], answer: "At least one teacher is not female", exp: "One counter-example disproves 'all'." }
+    ]
+  }
+];
+
+const FINAL_TEST_POOL = [
+  { q: "[Ch 1] Using prime factorisation, LCM(12, 15, 21) =", options: ["420", "210", "60", "840"], answer: "420", exp: "2²&middot;3&middot;5&middot;7 = 420." },
+  { q: "[Ch 2] If one zero of kx² + 3x + k is 2, then k =", options: ["&minus;6/5", "6/5", "&minus;3/2", "5/6"], answer: "&minus;6/5", exp: "4k + 6 + k = 0 &rArr; k = &minus;6/5." },
+  { q: "[Ch 3] kx + 3y &minus; (k &minus; 3) = 0 and 12x + ky &minus; k = 0 have infinite solutions when k =", options: ["6", "&minus;6", "3", "12"], answer: "6", exp: "k/12 = 3/k and (k&minus;3)/k = 3/k &rArr; k = 6." },
+  { q: "[Ch 4] Positive value of p so 2x² + px + 8 = 0 has equal real roots:", options: ["8", "4", "16", "2"], answer: "8", exp: "D = p² &minus; 64 = 0 &rArr; p = 8." },
+  { q: "[Ch 5] Which term of AP 3, 15, 27, 39, &hellip; is 132 more than its 54th term?", options: ["65th", "64th", "66th", "60th"], answer: "65th", exp: "132/12 = 11 &rArr; 54 + 11 = 65th." },
+  { q: "[Ch 6] 6 m pole casts 4 m shadow; tower casts 28 m shadow. Tower height:", options: ["42 m", "36 m", "28 m", "18.6 m"], answer: "42 m", exp: "h = (6/4)&times;28 = 42 m." },
+  { q: "[Ch 7] Ratio in which y-axis divides (5, &minus;6) and (&minus;1, &minus;4):", options: ["5 : 1", "1 : 5", "3 : 2", "2 : 3"], answer: "5 : 1", exp: "(&minus;k + 5)/(k+1) = 0 &rArr; k = 5." },
+  { q: "[Ch 8] 2 tan² 45° + cos² 30° &minus; sin² 60° =", options: ["2", "1", "0", "3/2"], answer: "2", exp: "2(1) + 3/4 &minus; 3/4 = 2." },
+  { q: "[Ch 9] Kite 60 m high, string at 60° to horizontal (no slack). String length:", options: ["40&radic;3 m", "30&radic;3 m", "120 m", "60&radic;3 m"], answer: "40&radic;3 m", exp: "L = 60 / sin 60° = 40&radic;3 m." },
+  { q: "[Ch 10] Point A is 5 cm from centre; tangent is 4 cm. Radius =", options: ["3 cm", "4 cm", "5 cm", "9 cm"], answer: "3 cm", exp: "&radic;(25 &minus; 16) = 3 cm." },
+  { q: "[Ch 11] Area of 60° sector, radius 6 cm (&pi; = 22/7):", options: ["132/7 cm²", "66/7 cm²", "22 cm²", "44/7 cm²"], answer: "132/7 cm²", exp: "(1/6)(22/7)(36) = 132/7 cm²." },
+  { q: "[Ch 12] Two cubes of volume 64 cm³ joined end to end. Cuboid TSA:", options: ["160 cm²", "128 cm²", "192 cm²", "144 cm²"], answer: "160 cm²", exp: "8&times;4&times;4 &rArr; 2(32+16+32) = 160 cm²." },
+  { q: "[Ch 13] Mean = 24, Median = 26 &rArr; empirical Mode =", options: ["30", "28", "22", "32"], answer: "30", exp: "3(26) &minus; 2(24) = 30." },
+  { q: "[Ch 14] 5 red, 8 white, 4 green marbles. P(not green) =", options: ["13/17", "4/17", "5/17", "8/17"], answer: "13/17", exp: "13/17." }
+];
+
+const KEY_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function generate12CharKey() {
+  const bytes = new Uint8Array(12);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < 12; i++) bytes[i] = Math.floor(Math.random() * 256);
+  let raw = "";
+  for (let i = 0; i < 12; i++) raw += KEY_CHARS[bytes[i] % KEY_CHARS.length];
+  return raw.slice(0, 4) + "-" + raw.slice(4, 8) + "-" + raw.slice(8, 12);
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+let state = {
+  licenseKey: localStorage.getItem("g10_license_key") || "",
+  theme: localStorage.getItem("g10_theme") || "light",
+  completed: JSON.parse(localStorage.getItem("g10_completed") || "{}"),
+  unlockedIndex: Number(localStorage.getItem("g10_unlocked") || 0),
+  activeId: "ch1",
+  activeTab: "guide",
+  cardIdx: 0,
+  quizRun: [],
+  quizSelections: {},
+  quizSubmitted: false,
+  pendingJumpId: null
+};
+
+function saveState() {
+  localStorage.setItem("g10_theme", state.theme);
+  localStorage.setItem("g10_completed", JSON.stringify(state.completed));
+  localStorage.setItem("g10_unlocked", String(state.unlockedIndex));
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "Day" : "Night";
+}
+
+function getAllItems() {
+  return [...CHAPTERS, { id: "final", title: "Full-Course Final Test", subtitle: "14 brand-new questions (zero reuse) • double-shuffled", isFinal: true }];
+}
+
+function getActiveItem() {
+  return getAllItems().find(x => x.id === state.activeId) || CHAPTERS[0];
+}
+
+const licenseGate = document.getElementById("licenseGate");
+const appShell = document.getElementById("appShell");
+const watermark = document.getElementById("watermark");
+const licenseInput = document.getElementById("licenseInput");
+const gateError = document.getElementById("gateError");
+
+function enterApp(key) {
+  state.licenseKey = key;
+  localStorage.setItem("g10_license_key", key);
+  licenseGate.classList.add("hidden");
+  appShell.classList.remove("hidden");
+  watermark.classList.remove("hidden");
+  watermark.textContent = "Licensed: " + key + " • Single-Device Demo";
+  applyTheme();
+  renderSidebar();
+  loadView(state.activeId, state.activeTab);
+}
+
+document.getElementById("genKeyBtn").addEventListener("click", () => {
+  licenseInput.value = generate12CharKey();
+  gateError.textContent = "";
+});
+
+document.getElementById("activateBtn").addEventListener("click", () => {
+  const cleaned = licenseInput.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (cleaned.length !== 12) {
+    gateError.textContent = "Please enter a valid 12-character alphanumeric key (e.g., XXXX-XXXX-XXXX).";
+    return;
+  }
+  enterApp(cleaned.slice(0,4) + "-" + cleaned.slice(4,8) + "-" + cleaned.slice(8,12));
+});
+
+document.getElementById("releaseBtn").addEventListener("click", () => {
+  localStorage.removeItem("g10_license_key");
+  state.licenseKey = "";
+  appShell.classList.add("hidden");
+  watermark.classList.add("hidden");
+  licenseGate.classList.remove("hidden");
+  licenseInput.value = "";
+  gateError.textContent = "Device released. You can activate another key or re-enter your key.";
+});
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyTheme();
+  saveState();
+});
+
+function renderSidebar() {
+  const list = document.getElementById("chapterList");
+  list.innerHTML = "";
+  const items = getAllItems();
+  const doneCount = items.filter(it => state.completed[it.id]).length;
+  document.getElementById("progressText").textContent = doneCount + " / " + items.length;
+  document.getElementById("progressFill").style.width = Math.round((doneCount / items.length) * 100) + "%";
+
+  items.forEach((it, idx) => {
+    const isDone = !!state.completed[it.id];
+    const isUnlocked = idx <= state.unlockedIndex || isDone;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ch-item" + (it.id === state.activeId ? " active" : "") + (!isUnlocked ? " locked" : "");
+    const statusClass = isDone ? "st-done" : (isUnlocked ? "st-pending" : "st-locked");
+    const statusLabel = isDone ? "Tested" : (isUnlocked ? "Pending" : "Locked");
+    btn.innerHTML = `<span>${it.title}</span><span class="ch-status ${statusClass}">${statusLabel}</span>`;
+    btn.addEventListener("click", () => requestChapter(it.id, idx));
+    list.appendChild(btn);
+  });
+}
+
+function requestChapter(targetId, targetIdx) {
+  const items = getAllItems();
+  const currentIdx = items.findIndex(x => x.id === state.activeId);
+  const targetUnlocked = targetIdx <= state.unlockedIndex || !!state.completed[targetId];
+  const currentDone = !!state.completed[state.activeId];
+
+  if (!targetUnlocked && !currentDone) {
+    state.pendingJumpId = targetId;
+    document.getElementById("overrideMsg").innerHTML =
+      `You haven't completed the <strong>${items[currentIdx]?.title || "current chapter"}</strong> self-test yet. It is strongly advisable to finish the test before moving on.`;
+    document.getElementById("overrideModal").classList.remove("hidden");
+    return;
+  }
+  loadView(targetId, targetId === "final" ? "test" : "guide");
+}
+
+document.getElementById("modalTakeTestBtn").addEventListener("click", () => {
+  document.getElementById("overrideModal").classList.add("hidden");
+  loadView(state.activeId, "test");
+});
+
+document.getElementById("modalProceedBtn").addEventListener("click", () => {
+  document.getElementById("overrideModal").classList.add("hidden");
+  if (!state.pendingJumpId) return;
+  const items = getAllItems();
+  const targetIdx = items.findIndex(x => x.id === state.pendingJumpId);
+  if (targetIdx > state.unlockedIndex) state.unlockedIndex = targetIdx;
+  saveState();
+  const jumpId = state.pendingJumpId;
+  state.pendingJumpId = null;
+  loadView(jumpId, jumpId === "final" ? "test" : "guide");
+});
+
+function loadView(id, tab) {
+  state.activeId = id;
+  const item = getActiveItem();
+  state.activeTab = item.isFinal ? "test" : tab;
+  state.cardIdx = 0;
+
+  document.getElementById("viewTitle").textContent = item.title;
+  document.getElementById("viewSubtitle").innerHTML = item.subtitle;
+
+  document.getElementById("tabsBar").classList.toggle("hidden", !!item.isFinal);
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === state.activeTab));
+
+  document.getElementById("guideView").classList.toggle("hidden", state.activeTab !== "guide");
+  document.getElementById("flashcardsView").classList.toggle("hidden", state.activeTab !== "flashcards");
+  document.getElementById("testView").classList.toggle("hidden", state.activeTab !== "test");
+
+  renderNextButton();
+  renderSidebar();
+
+  if (state.activeTab === "guide") renderGuide();
+  else if (state.activeTab === "flashcards") renderFlashcard();
+  else buildShuffledTest(item.isFinal ? FINAL_TEST_POOL : item.quiz);
+}
+
+function renderNextButton() {
+  const wrap = document.getElementById("nextBtnWrap");
+  wrap.innerHTML = "";
+  const items = getAllItems();
+  const idx = items.findIndex(x => x.id === state.activeId);
+  if (idx < items.length - 1) {
+    const nextItem = items[idx + 1];
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-secondary btn-sm";
+    b.textContent = "Next: " + nextItem.title + " →";
+    b.addEventListener("click", () => requestChapter(nextItem.id, idx + 1));
+    wrap.appendChild(b);
+  }
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => loadView(state.activeId, btn.dataset.tab));
+});
+
+function renderGuide() {
+  const item = getActiveItem();
+  document.getElementById("rulesList").innerHTML = (item.rules || []).map(r => `<li>${r}</li>`).join("");
+  document.getElementById("trapsList").innerHTML = (item.traps || []).map(t => `<li>${t}</li>`).join("");
+  document.getElementById("workedList").innerHTML = (item.worked || []).map(w => `
+    <div class="work-item">
+      <div class="work-q">${w.q}</div>
+      <div class="work-sol">${w.sol}</div>
+    </div>
+  `).join("");
+  document.getElementById("bridgeTextGuide").innerHTML = item.bridge || "";
+}
+
+const flashcardEl = document.getElementById("flashcard");
+function renderFlashcard() {
+  const item = getActiveItem();
+  if (!item.cards) return;
+  const card = item.cards[state.cardIdx];
+  flashcardEl.classList.remove("flipped");
+  document.getElementById("cardLabelFront").textContent = card.label + " • Front";
+  document.getElementById("cardLabelBack").textContent = card.label + " • Answer";
+  document.getElementById("cardFrontText").innerHTML = card.front;
+  document.getElementById("cardBackText").innerHTML = card.back;
+  document.getElementById("cardCounter").textContent = (state.cardIdx + 1) + " / " + item.cards.length;
+  document.getElementById("bridgeTextCards").innerHTML = item.bridge || "";
+}
+
+function flipCard() { flashcardEl.classList.toggle("flipped"); }
+flashcardEl.addEventListener("click", flipCard);
+document.getElementById("flipBtn").addEventListener("click", flipCard);
+flashcardEl.addEventListener("keydown", e => {
+  if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); flipCard(); }
+});
+document.getElementById("prevCardBtn").addEventListener("click", () => {
+  const item = getActiveItem();
+  state.cardIdx = (state.cardIdx - 1 + item.cards.length) % item.cards.length;
+  renderFlashcard();
+});
+document.getElementById("nextCardBtn").addEventListener("click", () => {
+  const item = getActiveItem();
+  state.cardIdx = (state.cardIdx + 1) % item.cards.length;
+  renderFlashcard();
+});
+
+function buildShuffledTest(sourcePool) {
+  state.quizRun = shuffleArray(sourcePool).map((item, idx) => ({
+    uid: "q_" + idx,
+    q: item.q,
+    answer: item.answer,
+    exp: item.exp,
+    options: shuffleArray(item.options)
+  }));
+  state.quizSelections = {};
+  state.quizSubmitted = false;
+  document.getElementById("scoreBanner").classList.add("hidden");
+  document.getElementById("submitTestBtn").disabled = false;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  state.quizRun.forEach((qItem, qIdx) => {
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    const title = document.createElement("p");
+    title.className = "quiz-q";
+    title.innerHTML = (qIdx + 1) + ". " + qItem.q;
+    card.appendChild(title);
+
+    const optWrap = document.createElement("div");
+    optWrap.className = "quiz-options";
+    qItem.options.forEach((optText, oIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      const chosen = state.quizSelections[qItem.uid];
+      if (!state.quizSubmitted && chosen === optText) btn.classList.add("selected");
+      if (state.quizSubmitted) {
+        btn.disabled = true;
+        if (optText === qItem.answer) btn.classList.add("correct");
+        else if (chosen === optText && chosen !== qItem.answer) btn.classList.add("wrong");
+      }
+      btn.innerHTML = `<strong>${letters[oIdx]}.</strong> ${optText}`;
+      btn.addEventListener("click", () => {
+        if (state.quizSubmitted) return;
+        state.quizSelections[qItem.uid] = optText;
+        renderQuiz();
+      });
+      optWrap.appendChild(btn);
+    });
+    card.appendChild(optWrap);
+    if (state.quizSubmitted) {
+      const exp = document.createElement("div");
+      exp.className = "opt-exp";
+      exp.innerHTML = `<strong>Explanation:</strong> ${qItem.exp}`;
+      card.appendChild(exp);
+    }
+    container.appendChild(card);
+  });
+}
+
+document.getElementById("submitTestBtn").addEventListener("click", () => {
+  if (state.quizSubmitted) return;
+  let score = 0;
+  state.quizRun.forEach(qItem => {
+    if (state.quizSelections[qItem.uid] === qItem.answer) score++;
+  });
+  state.quizSubmitted = true;
+  document.getElementById("submitTestBtn").disabled = true;
+
+  const items = getAllItems();
+  const idx = items.findIndex(x => x.id === state.activeId);
+  state.completed[state.activeId] = true;
+  if (idx + 1 > state.unlockedIndex && idx + 1 < items.length) state.unlockedIndex = idx + 1;
+  saveState();
+
+  const total = state.quizRun.length;
+  const pct = Math.round((score / total) * 100);
+  const banner = document.getElementById("scoreBanner");
+  banner.classList.remove("hidden");
+  banner.innerHTML = `<strong>Score: ${score} / ${total} (${pct}%)</strong> — Marked Tested${idx + 1 < items.length ? ", next chapter unlocked!" : " — Full Course complete!"}`;
+  renderQuiz();
+  renderSidebar();
+});
+
+document.getElementById("retryTestBtn").addEventListener("click", () => {
+  const item = getActiveItem();
+  buildShuffledTest(item.isFinal ? FINAL_TEST_POOL : item.quiz);
+});
+
+applyTheme();
+if (state.licenseKey) enterApp(state.licenseKey);
+</script>
 </body>
 </html>
