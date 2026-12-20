@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CBSE-Grade10 — Multi-Subject Study Portal</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --surface: #ffffff; --surface-2: #eef2f9;
+    --text: #1a2233; --muted: #5a6782; --border: #d8e0ef; --accent: #2563eb;
+  }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 32px 20px; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; text-decoration: none; color: inherit; display: block; }
+  .card:hover { border-color: var(--accent); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #e8f0fe; color: var(--accent); margin-bottom: 10px; }
+  .tag.soon { background: #fef3c7; color: #b45309; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1 style="margin:0 0 8px;">CBSE-Grade10 Study Portal</h1>
+      <p style="margin:0;color:var(--muted);">Select a subject below: Mathematics, Science, Social Science, English, or Hindi.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="./maths/index.html">
+        <span class="tag">Ready</span>
+        <h2 style="margin:0 0 6px;font-size:18px;">Mathematics</h2>
+        <p style="margin:0;color:var(--muted);font-size:14px;">Chapters 1–14, Appendices A1 & A2, flashcards, double-shuffled tests & final test.</p>
+      </a>
+      <a class="card" href="./science/index.html">
+        <span class="tag soon">Starter</span>
+        <h2 style="margin:0 0 6px;font-size:18px;">Science</h2>
+        <p style="margin:0;color:var(--muted);font-size:14px;">Ready for Physics, Chemistry & Biology flashcards and shuffled tests.</p>
+      </a>
+      <a class="card" href="./social-science/index.html">
+        <span class="tag soon">Starter</span>
+        <h2 style="margin:0 0 6px;font-size:18px;">Social Science</h2>
+        <p style="margin:0;color:var(--muted);font-size:14px;">Ready for History, Geography, Political Science & Economics decks.</p>
+      </a>
+      <a class="card" href="./english/index.html">
+        <span class="tag soon">Starter</span>
+        <h2 style="margin:0 0 6px;font-size:18px;">English</h2>
+        <p style="margin:0;color:var(--muted);font-size:14px;">Ready for First Flight, Footprints Without Feet, grammar & comprehension decks.</p>
+      </a>
+      <a class="card" href="./hindi/index.html">
+        <span class="tag soon">Starter</span>
+        <h2 style="margin:0 0 6px;font-size:18px;">Hindi</h2>
+        <p style="margin:0;color:var(--muted);font-size:14px;">Ready for Kshitij, Kritika / Sparsh, Sanchayan, grammar & comprehension decks.</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
