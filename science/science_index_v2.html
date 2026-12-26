@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CBSE-Grade10 - Science (SSM Question Bank, Papers, Numericals &amp; Tests)</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --surface: #ffffff; --surface-2: #eef2f9;
+    --text: #1a2233; --muted: #5a6782; --border: #d8e0ef;
+    --accent: #2563eb; --accent-hover: #1d4ed8; --accent-soft: #e8f0fe;
+    --success: #16a34a; --success-soft: #e7f8ed;
+    --warn: #d97706; --warn-soft: #fef3c7;
+    --danger: #dc2626; --danger-soft: #fee2e2;
+    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08); --radius: 14px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --surface: #131c31; --surface-2: #1b2640;
+    --text: #e6ecf8; --muted: #94a3b8; --border: #263554;
+    --accent: #60a5fa; --accent-hover: #93c5fd; --accent-soft: rgba(96, 165, 250, 0.14);
+    --success: #4ade80; --success-soft: rgba(74, 222, 128, 0.14);
+    --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, 0.15);
+    --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.14);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; }
+  button, input { font-family: inherit; }
+  .hidden { display: none !important; }
+  #watermark { position: fixed; bottom: 10px; right: 16px; font-size: 11px; letter-spacing: 0.06em; color: var(--muted); opacity: 0.45; pointer-events: none; z-index: 50; }
+  .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .gate-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); max-width: 480px; width: 100%; padding: 32px; }
+  .gate-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .gate-card h1 { margin: 0 0 8px; font-size: 24px; }
+  .gate-card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+  .input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .key-input { flex: 1; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 15px; font-family: ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+  .btn { border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-warn { background: var(--warn); color: #fff; }
+  .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+  .gate-error { color: var(--danger); font-size: 13px; margin-top: 6px; min-height: 18px; }
+  .app-shell { display: grid; grid-template-columns: 310px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 10px; border-bottom: 1px solid var(--border); }
+  .brand h2 { margin: 0; font-size: 16px; }
+  .brand small { color: var(--muted); font-size: 12px; display: block; }
+  .portal-back { font-size: 12px; color: var(--accent); text-decoration: none; font-weight: 600; padding: 0 6px; }
+  .progress-box { background: var(--surface-2); padding: 10px 12px; border-radius: 10px; font-size: 12px; }
+  .progress-bar { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
+  .nav-head { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 8px 8px 2px; font-weight: 700; }
+  .chapter-list { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .ch-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--text); text-align: left; cursor: pointer; font-size: 12.5px; width: 100%; }
+  .ch-item:hover { background: var(--surface-2); }
+  .ch-item.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .ch-status { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; white-space: nowrap; font-weight: 600; }
+  .st-done { background: var(--success-soft); color: var(--success); }
+  .st-pending { background: var(--warn-soft); color: var(--warn); }
+  .st-locked { background: var(--surface-2); color: var(--muted); }
+  .sidebar-footer { border-top: 1px solid var(--border); padding-top: 12px; }
+  .main { padding: 24px 32px 60px; max-width: 980px; width: 100%; margin: 0 auto; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .topbar h1 { margin: 0; font-size: 24px; }
+  .topbar .subtitle { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tab { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-weight: 600; font-size: 13.5px; }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .section-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 16px; }
+  .section-card h3 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .b-rules { background: var(--accent-soft); color: var(--accent); }
+  .b-traps { background: var(--danger-soft); color: var(--danger); }
+  .b-work { background: var(--success-soft); color: var(--success); }
+  .b-qb { background: var(--warn-soft); color: var(--warn); }
+  .section-card ul { margin: 6px 0 0 18px; padding: 0; }
+  .section-card li { margin-bottom: 8px; font-size: 14.5px; }
+  .work-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-top: 10px; }
+  .work-q { font-weight: 600; font-size: 14.5px; margin-bottom: 6px; }
+  .work-sol { font-size: 14px; }
+  .qb-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-top: 10px; }
+  .qb-box summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .qb-box p { margin: 8px 0 0; font-size: 14px; }
+  .flashcard-stage { perspective: 1100px; margin-bottom: 16px; }
+  .flashcard { position: relative; width: 100%; min-height: 260px; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.22,.61,.36,1); cursor: pointer; }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .card-face { position: absolute; inset: 0; backface-visibility: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-back { transform: rotateY(180deg); }
+  .card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+  .card-front-text { font-size: 20px; font-weight: 600; margin: 18px 0; }
+  .card-back-text { font-size: 15.5px; margin: 12px 0; }
+  .card-hint { font-size: 12px; color: var(--muted); }
+  .card-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .bridge-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin-top: 16px; }
+  .bridge-box summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 14px; }
+  .bridge-box p { font-size: 14px; margin: 10px 0 0; }
+  .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 14px; }
+  .quiz-q { font-size: 16.5px; font-weight: 600; margin: 0 0 12px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn { text-align: left; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 14px; }
+  .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-soft); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .opt-exp { margin-top: 10px; font-size: 13px; color: var(--muted); padding-top: 8px; border-top: 1px dashed var(--border); }
+  .score-banner { background: var(--success-soft); border: 1px solid var(--success); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); max-width: 460px; width: 100%; padding: 26px; }
+  .modal h3 { margin: 0 0 10px; font-size: 19px; color: var(--warn); }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+  @media (max-width: 860px) { .app-shell { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } .main { padding: 18px 16px 60px; } }
+</style>
+</head>
+<body>
+<div id="watermark" class="hidden"></div>
+<section id="licenseGate" class="gate-wrap">
+  <div class="gate-card">
+    <span class="gate-badge">CBSE Grade 10 Science &bull; KVS SSM 2025-26 Edition</span>
+    <h1>Study Portal, Question Bank &amp; Papers</h1>
+    <p>Enter your 12-character alphanumeric license key to activate this device.</p>
+    <div class="input-row">
+      <input id="licenseInput" class="key-input" maxlength="14" placeholder="XXXX-XXXX-XXXX" autocomplete="off" />
+      <button id="activateBtn" class="btn btn-primary" type="button">Activate</button>
+    </div>
+    <button id="genKeyBtn" class="btn btn-secondary btn-sm" type="button">Generate Demo 12-Char Key</button>
+    <div id="gateError" class="gate-error"></div>
+  </div>
+</section>
+<div id="appShell" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div><h2>Grade 10 Science</h2><small>Ch. 1-13 + Q-Bank + Papers</small></div>
+      <button id="themeBtn" class="btn btn-secondary btn-sm" type="button">Night</button>
+    </div>
+    <a class="portal-back" href="../index.html">&larr; Back to CBSE-Grade10 Portal</a>
+    <div class="progress-box">
+      <div style="display:flex;justify-content:space-between;"><span>Tests Completed</span><strong id="progressText">0 / 14</strong></div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    </div>
+    <div id="chapterList" class="chapter-list"></div>
+    <div class="sidebar-footer">
+      <button id="releaseBtn" class="btn btn-secondary btn-sm" type="button">Release / Deactivate This Device</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div><h1 id="viewTitle">Chapter 1</h1><div id="viewSubtitle" class="subtitle"></div></div>
+      <div id="nextBtnWrap"></div>
+    </div>
+    <div id="tabsBar" class="tabs">
+      <button class="tab active" data-tab="guide" type="button">Study Guide &amp; Numericals</button>
+      <button class="tab" data-tab="qbank" type="button">Question Bank (KVS SSM)</button>
+      <button class="tab" data-tab="flashcards" type="button">Flashcards</button>
+      <button class="tab" data-tab="test" type="button">Self-Test Quiz (Shuffled)</button>
+    </div>
+    <section id="guideView">
+      <div class="section-card"><h3><span class="badge b-rules">Core Rules &amp; Formulas</span> Definitions &amp; Conditions of Use</h3><ul id="rulesList"></ul></div>
+      <div class="section-card"><h3><span class="badge b-traps">Board Traps &amp; Edge Cases</span> Common Mistakes to Avoid</h3><ul id="trapsList"></ul></div>
+      <div class="section-card"><h3><span class="badge b-work">Worked Archetypes &amp; Numericals</span> Step-by-Step Solutions</h3><div id="workedList"></div></div>
+      <details class="bridge-box"><summary>Light JEE Bridge (Optional Class 11-12 Connection)</summary><p id="bridgeTextGuide"></p></details>
+    </section>
+    <section id="qbankView" class="hidden">
+      <div class="section-card">
+        <h3><span class="badge b-qb">Chapter-Wise Question Bank</span> Assertion-Reason, VSA, SA, LA &amp; Case-Based</h3>
+        <div id="qbankList"></div>
+      </div>
+    </section>
+    <section id="papersView" class="hidden">
+      <div id="papersContainer"></div>
+    </section>
+    <section id="flashcardsView" class="hidden">
+      <div class="flashcard-stage">
+        <div id="flashcard" class="flashcard" role="button" tabindex="0">
+          <div class="card-face card-front"><span id="cardLabelFront" class="card-label"></span><div id="cardFrontText" class="card-front-text"></div><span class="card-hint">Click or press Space to flip</span></div>
+          <div class="card-face card-back"><span id="cardLabelBack" class="card-label"></span><div id="cardBackText" class="card-back-text"></div><span class="card-hint">Click again to return</span></div>
+        </div>
+      </div>
+      <div class="card-controls">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="prevCardBtn" class="btn btn-secondary btn-sm" type="button">&larr; Prev</button>
+          <span id="cardCounter" style="font-size:13px;color:var(--muted);font-weight:600;"></span>
+          <button id="nextCardBtn" class="btn btn-secondary btn-sm" type="button">Next &rarr;</button>
+        </div>
+        <button id="flipBtn" class="btn btn-primary btn-sm" type="button">Flip Card</button>
+      </div>
+      <details class="bridge-box"><summary>Light JEE Bridge (Optional Class 11-12 Connection)</summary><p id="bridgeTextCards"></p></details>
+    </section>
+    <section id="testView" class="hidden">
+      <div id="scoreBanner" class="score-banner hidden"></div>
+      <div id="quizContainer"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button id="submitTestBtn" class="btn btn-primary" type="button">Submit Test</button>
+        <button id="retryTestBtn" class="btn btn-secondary" type="button">Reshuffle &amp; Retry Test</button>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="overrideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>&#9888;&#65039; Chapter Test Not Completed</h3>
+    <p id="overrideMsg"></p>
+    <div class="modal-actions">
+      <button id="modalTakeTestBtn" class="btn btn-primary" type="button">Take Current Test</button>
+      <button id="modalProceedBtn" class="btn btn-warn" type="button">Proceed Anyway (Override)</button>
+    </div>
+  </div>
+</div>
+<script>
+const CHAPTERS = [{"id": "ch1", "title": "Ch 1: Chemical Reactions & Equations", "subtitle": "Balancing, reaction types, redox, corrosion, numericals & KVS question bank", "rules": ["<strong>Law of Conservation of Mass:</strong> Atoms are neither created nor destroyed; total atoms of each element on LHS = RHS.", "<strong>Physical state symbols:</strong> (s) solid, (l) liquid, (g) gas, (aq) aqueous; reaction conditions (temperature, pressure, catalyst) go above/below the arrow.", "<strong>Reaction types:</strong> Combination (A+B&rarr;AB), Decomposition (thermal/photolytic/electrolytic), Displacement (more reactive displaces less reactive), Double displacement / precipitation (ion exchange).", "<strong>Redox (O/H basis):</strong> Oxidation = gain of O or loss of H; Reduction = loss of O or gain of H. Oxidising agent gives O / removes H; reducing agent gives H / removes O.", "<strong>Corrosion &amp; Rancidity:</strong> Rusting is Fe<sub>2</sub>O<sub>3</sub>&middot;xH<sub>2</sub>O. Prevent rancidity with antioxidants (BHA, BHT), airtight containers, nitrogen flushing, or refrigeration."], "traps": ["<strong>Never change subscripts:</strong> Balance equations only by changing coefficients in front of formulae.", "<strong>Electrolysis of water:</strong> Volume of H<sub>2</sub> gas (cathode) is <em>twice</em> the volume of O<sub>2</sub> gas (anode).", "<strong>Thermite &amp; displacement:</strong> Fe<sub>2</sub>O<sub>3</sub> + 2Al &rarr; 2Fe + Al<sub>2</sub>O<sub>3</sub> is displacement (and redox), not double displacement.", "<strong>AgCl / AgBr storage:</strong> Decompose in sunlight to grey Ag; stored in dark bottles."], "worked": [{"q": "1. Balance Fe + H<sub>2</sub>O &rarr; Fe<sub>3</sub>O<sub>4</sub> + H<sub>2</sub> and verify atom counts.", "sol": "3Fe(s) + 4H<sub>2</sub>O(g) &rarr; Fe<sub>3</sub>O<sub>4</sub>(s) + 4H<sub>2</sub>(g). LHS: 3 Fe, 8 H, 4 O; RHS: 3 Fe, 8 H, 4 O."}, {"q": "2. Numerical: In 2Mg + O<sub>2</sub> &rarr; 2MgO, how many moles of MgO form from 3 mol of Mg (excess O<sub>2</sub>)?", "sol": "Mole ratio Mg : MgO = 2 : 2 = 1 : 1. Therefore 3 mol Mg gives <strong>3 mol MgO</strong>."}, {"q": "3. Numerical: Using atomic masses (Fe = 56, O = 16), find the molar mass of Fe<sub>2</sub>O<sub>3</sub> and % iron.", "sol": "M(Fe<sub>2</sub>O<sub>3</sub>) = 2(56) + 3(16) = 160 g/mol. % Fe = (112/160) &times; 100 = <strong>70%</strong>."}, {"q": "4. Numerical: How many moles of H<sub>2</sub>O are needed to completely react with 6 mol of Fe in 3Fe + 4H<sub>2</sub>O &rarr; Fe<sub>3</sub>O<sub>4</sub> + 4H<sub>2</sub>?", "sol": "Ratio H<sub>2</sub>O : Fe = 4 : 3. Moles of H<sub>2</sub>O = (4/3) &times; 6 = <strong>8 mol</strong>."}], "qbank": [{"type": "Assertion-Reason (1M)", "q": "A: Silver bromide decomposition is used in black and white photography. R: Light provides energy for this exothermic reaction.", "a": "<strong>(c) A is true, R is false.</strong> Photolytic decomposition of AgBr absorbs light energy, so it is endothermic, not exothermic."}, {"type": "2 Marks (VSA)", "q": "Why is the volume of gas collected over one electrode double that of the other during electrolysis of water?", "a": "2H<sub>2</sub>O(l) &rarr; 2H<sub>2</sub>(g) + O<sub>2</sub>(g). Hydrogen (at cathode) and oxygen (at anode) are produced in a 2:1 volume ratio."}, {"type": "3 Marks (SA)", "q": "What happens when (a) Zinc is added to CuSO<sub>4</sub>(aq), (b) Aluminium is added to dil. HCl, (c) Silver is added to CuSO<sub>4</sub>(aq)?", "a": "(a) Zn + CuSO<sub>4</sub> &rarr; ZnSO<sub>4</sub> + Cu (blue fades to colourless, reddish Cu deposits). (b) 2Al + 6HCl &rarr; 2AlCl<sub>3</sub> + 3H<sub>2</sub>&uarr;. (c) No reaction (Ag is less reactive than Cu)."}, {"type": "Case-Based (4M)", "q": "Raghu mixed white powder X with water producing Y and heat for whitewashing; walls shone after 2-3 days. Identify X, Y, reaction type, and equation for shiny finish.", "a": "X = Calcium oxide (CaO, quick lime). Y = Calcium hydroxide (Ca(OH)<sub>2</sub>, slaked lime). Reaction: Combination &amp; exothermic. Shiny finish: Ca(OH)<sub>2</sub>(aq) + CO<sub>2</sub>(g) &rarr; CaCO<sub>3</sub>(s) + H<sub>2</sub>O(l)."}], "cards": [{"label": "Balancing", "front": "Why must chemical equations be balanced?", "back": "To obey conservation of mass: equal atoms of every element on both sides."}, {"label": "Redox", "front": "In MnO<sub>2</sub> + 4HCl &rarr; MnCl<sub>2</sub> + 2H<sub>2</sub>O + Cl<sub>2</sub>, identify oxidised and reduced species.", "back": "HCl is oxidised to Cl<sub>2</sub>; MnO<sub>2</sub> is reduced to MnCl<sub>2</sub>."}, {"label": "Antioxidants", "front": "Name two common antioxidants used to prevent rancidity.", "back": "BHA (Butylated Hydroxy Anisole) and BHT (Butylated Hydroxy Toluene)."}], "bridge": "Stoichiometric mole ratios, limiting reagents, and oxidation numbers form the core of Class 11-12 physical and inorganic chemistry.", "quiz": [{"q": "In x Mg<sub>3</sub>N<sub>2</sub> + y H<sub>2</sub>O &rarr; z Mg(OH)<sub>2</sub> + p NH<sub>3</sub>, the coefficients x, y, z, p are:", "options": ["1, 6, 3, 2", "1, 3, 3, 2", "1, 2, 3, 2", "2, 3, 6, 2"], "answer": "1, 6, 3, 2", "exp": "1 Mg<sub>3</sub>N<sub>2</sub> + 6 H<sub>2</sub>O &rarr; 3 Mg(OH)<sub>2</sub> + 2 NH<sub>3</sub>."}, {"q": "In H<sub>2</sub>S + I<sub>2</sub> &rarr; 2HI + S, the oxidising and reducing agents respectively are:", "options": ["I<sub>2</sub> and H<sub>2</sub>S", "H<sub>2</sub>S and I<sub>2</sub>", "HI and S", "I<sub>2</sub> and S"], "answer": "I<sub>2</sub> and H<sub>2</sub>S", "exp": "I<sub>2</sub> removes H from H<sub>2</sub>S (oxidising agent); H<sub>2</sub>S gives H to I<sub>2</sub> (reducing agent)."}, {"q": "Which reaction is different from the other three?", "options": ["CaO + H<sub>2</sub>O &rarr; Ca(OH)<sub>2</sub>", "NaCl + AgNO<sub>3</sub> &rarr; AgCl + NaNO<sub>3</sub>", "KNO<sub>3</sub> + H<sub>2</sub>SO<sub>4</sub> &rarr; K<sub>2</sub>SO<sub>4</sub> + HNO<sub>3</sub>", "ZnCl<sub>2</sub> + H<sub>2</sub>S &rarr; ZnS + 2HCl"], "answer": "CaO + H<sub>2</sub>O &rarr; Ca(OH)<sub>2</sub>", "exp": "It is a combination reaction; the other three are double displacement reactions."}, {"q": "Molar mass of Fe<sub>2</sub>O<sub>3</sub> (Fe=56, O=16):", "options": ["160 g/mol", "112 g/mol", "72 g/mol", "144 g/mol"], "answer": "160 g/mol", "exp": "2(56) + 3(16) = 160."}]}, {"id": "ch2", "title": "Ch 2: Acids, Bases & Salts", "subtitle": "Indicators, pH scale, dilution, chlor-alkali, salts & KVS question bank", "rules": ["<strong>pH scale (0-14):</strong> &lt;7 acidic, 7 neutral, &gt;7 basic. Lower pH = higher [H<sup>+</sup>]; each 1-unit drop multiplies [H<sup>+</sup>] by 10.", "<strong>Indicators:</strong> Phenolphthalein is colourless in acid / pink in base; Methyl orange is red in acid / yellow in base; Turmeric turns red in base.", "<strong>Chlor-alkali process:</strong> 2NaCl(aq) + 2H<sub>2</sub>O(l) &rarr; 2NaOH(aq) + Cl<sub>2</sub>(g) (anode) + H<sub>2</sub>(g) (cathode).", "<strong>Water of crystallisation:</strong> CuSO<sub>4</sub>&middot;5H<sub>2</sub>O (blue &rarr; white on heating), Na<sub>2</sub>CO<sub>3</sub>&middot;10H<sub>2</sub>O (washing soda), CaSO<sub>4</sub>&middot;2H<sub>2</sub>O (Gypsum), CaSO<sub>4</sub>&middot;&frac{1}{2}H<sub>2</sub>O (POP)."], "traps": ["<strong>Dilution safety:</strong> Always add <em>acid to water</em> with stirring, never water to concentrated acid.", "<strong>Dry HCl gas:</strong> Does not turn dry blue litmus red because H<sup>+</sup>(aq) ions require water.", "<strong>POP heating:</strong> Heat gypsum at 373 K; excess heating makes it anhydrous, losing its setting property."], "worked": [{"q": "1. Numerical: 10 mL NaOH is neutralised by 8 mL HCl. How much of the same HCl neutralises 20 mL NaOH?", "sol": "V(HCl) = 8 &times; (20/10) = <strong>16 mL</strong>."}, {"q": "2. Numerical: Compare [H<sup>+</sup>] of Solution A (pH 6) and Solution B (pH 8).", "sol": "[H<sup>+</sup>]<sub>A</sub> = 10<sup>&minus;6</sup> M, [H<sup>+</sup>]<sub>B</sub> = 10<sup>&minus;8</sup> M. Ratio = <strong>100 times</strong> more in A."}, {"q": "3. Numerical: How many water molecules are in 2 formula units of Plaster of Paris (CaSO<sub>4</sub>&middot;&frac{1}{2}H<sub>2</sub>O)?", "sol": "2 &times; 0.5 = <strong>1 H<sub>2</sub>O molecule</strong>."}], "qbank": [{"type": "Assertion-Reason (1M)", "q": "A: Aqueous solutions of glucose and alcohol do not show acidic character. R: Aqueous solutions of glucose and alcohol do not give H<sup>+</sup> ions.", "a": "<strong>(a) Both A and R are true, R explains A.</strong>"}, {"type": "2 Marks (VSA)", "q": "How would you distinguish between baking powder (NaHCO<sub>3</sub>) and washing soda (Na<sub>2</sub>CO<sub>3</sub>) by heating?", "a": "Baking soda releases CO<sub>2</sub> on heating (turns lime water milky): 2NaHCO<sub>3</sub> &rarr; Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub>. Washing soda does not release CO<sub>2</sub>."}, {"type": "3 Marks (SA)", "q": "What is water of crystallisation? What happens visually when blue CuSO<sub>4</sub>&middot;5H<sub>2</sub>O crystals are heated?", "a": "Fixed number of water molecules chemically bound in one formula unit of a salt. On heating, blue crystals lose water and turn white (anhydrous CuSO<sub>4</sub>)."}, {"type": "Case-Based (4M)", "q": "A doctor used a white powder mixed with water to cast a fractured hand. Identify it, write the hardening equation, and explain the role of temperature in making it.", "a": "Plaster of Paris (CaSO<sub>4</sub>&middot;&frac{1}{2}H<sub>2</sub>O). Hardening: CaSO<sub>4</sub>&middot;&frac{1}{2}H<sub>2</sub>O + 1&frac{1}{2}H<sub>2</sub>O &rarr; CaSO<sub>4</sub>&middot;2H<sub>2</sub>O (gypsum). Made by heating gypsum at 373 K."}], "cards": [{"label": "pH Rule", "front": "What happens to [H<sup>+</sup>] when pH drops from 5 to 2?", "back": "Increases by 10<sup>3</sup> = 1000 times."}, {"label": "Guard Tube", "front": "Role of CaCl<sub>2</sub> guard tube in HCl gas prep on a humid day?", "back": "Absorbs moisture from the evolved gas to keep it dry."}], "bridge": "Logarithmic pH, ionic equilibria, and volumetric titration carry directly into Class 11-12 equilibrium.", "quiz": [{"q": "Which salt is correctly matched with its parent acid, base and nature?", "options": ["Sodium acetate | CH<sub>3</sub>COOH | NaOH | Basic", "Sodium chloride | HCl | NaOH | Basic", "Sodium carbonate | H<sub>2</sub>CO<sub>3</sub> | NaOH | Neutral", "Sodium sulphate | H<sub>2</sub>SO<sub>4</sub> | NaOH | Acidic"], "answer": "Sodium acetate | CH<sub>3</sub>COOH | NaOH | Basic", "exp": "Weak acid + strong base yields a basic salt."}, {"q": "10 mL NaOH neutralises 8 mL HCl. For 20 mL NaOH, HCl needed is:", "options": ["16 mL", "8 mL", "4 mL", "12 mL"], "answer": "16 mL", "exp": "Double the base requires double the acid."}, {"q": "Equal volumes of same-concentration HCl and NaOH give pH paper colour:", "options": ["Green (neutral)", "Red", "Yellowish orange", "Bluish purple"], "answer": "Green (neutral)", "exp": "Neutralisation produces pH 7 (green)."}]}, {"id": "ch3", "title": "Ch 3: Metals & Non-metals", "subtitle": "Reactivity series, amphoteric oxides, metallurgy, alloys & KVS question bank", "rules": ["<strong>Reactivity series:</strong> K &gt; Na &gt; Ca &gt; Mg &gt; Al &gt; Zn &gt; Fe &gt; Pb &gt; [H] &gt; Cu &gt; Hg &gt; Ag &gt; Au.", "<strong>Roasting vs. Calcination:</strong> Sulphide ores roasted in excess O<sub>2</sub>; carbonate ores calcined in limited/no O<sub>2</sub>.", "<strong>Amphoteric oxides:</strong> Al<sub>2</sub>O<sub>3</sub> and ZnO react with both acids and bases."], "traps": ["<strong>HNO<sub>3</sub> + metals:</strong> Usually does not yield H<sub>2</sub> (except very dilute Mg and Mn).", "<strong>Aqua regia ratio:</strong> Concentrated HCl : HNO<sub>3</sub> = <strong>3 : 1</strong> by volume.", "<strong>Solid ionic compounds:</strong> Do not conduct electricity because ions are fixed in a rigid lattice; conduct when molten or aqueous."], "worked": [{"q": "1. Numerical: Calculate the mass of pure gold in 48 g of 22-carat jewellery.", "sol": "Purity = 22/24. Mass of gold = 48 &times; (22/24) = <strong>44 g</strong> (4 g alloy)."}, {"q": "2. Numerical: In 100 mL aqua regia (3:1 HCl:HNO<sub>3</sub>), find volumes of both acids.", "sol": "HCl = (3/4)&times;100 = <strong>75 mL</strong>; HNO<sub>3</sub> = (1/4)&times;100 = <strong>25 mL</strong>."}], "qbank": [{"type": "Assertion-Reason (1M)", "q": "A: Zinc oxide can be reduced to zinc metal on heating with carbon. R: Carbon is less reactive than zinc.", "a": "<strong>(c) A is true, R is false.</strong> Carbon is more reactive than zinc and acts as a reducing agent."}, {"type": "2 Marks (VSA)", "q": "Why does hydrogen catch fire with Na + cold water, while Ca + cold water floats without fire?", "a": "Heat evolved with Na is enough to ignite H<sub>2</sub>; with Ca it is less exothermic. Bubbles of H<sub>2</sub> stick to Ca surface causing it to float."}, {"type": "3 Marks (SA)", "q": "How is corrosion of iron different from that of aluminium?", "a": "Iron forms porous, flaky reddish-brown rust (continuous corrosion). Aluminium forms a thin, tough, stable protective oxide layer (Al<sub>2</sub>O<sub>3</sub>) that prevents further corrosion."}, {"type": "5 Marks (LA)", "q": "Explain electrolytic refining of copper: name anode, cathode, electrolyte, and anode mud.", "a": "Anode: impure Cu; Cathode: thin strip of pure Cu; Electrolyte: acidified CuSO<sub>4</sub>(aq). Insoluble impurities settling below the anode form anode mud."}], "cards": [{"label": "Thermite", "front": "Write the thermite reaction used to join railway tracks.", "back": "Fe<sub>2</sub>O<sub>3</sub>(s) + 2Al(s) &rarr; 2Fe(l) + Al<sub>2</sub>O<sub>3</sub>(s) + Heat."}, {"label": "Alloys", "front": "Composition of Solder, Brass and Bronze?", "back": "Solder: Pb+Sn; Brass: Cu+Zn; Bronze: Cu+Sn."}], "bridge": "Electrochemical reduction potentials and Ellingham/thermodynamic stability underpin Class 12 electrochemistry.", "quiz": [{"q": "Metal X used in thermit process forms amphoteric oxide Y. X and Y are:", "options": ["Al, Al<sub>2</sub>O<sub>3</sub>", "Mn, MnO<sub>2</sub>", "Fe, Fe<sub>2</sub>O<sub>3</sub>", "Mg, MgO"], "answer": "Al, Al<sub>2</sub>O<sub>3</sub>", "exp": "Al is the reducing agent in thermite; Al<sub>2</sub>O<sub>3</sub> is amphoteric."}, {"q": "Which metal is extracted by electrolytic reduction of its molten ore?", "options": ["Sodium", "Iron", "Copper", "Zinc"], "answer": "Sodium", "exp": "Highly reactive metals (K, Na, Ca, Mg, Al) need electrolysis."}, {"q": "Mass of pure gold in 48 g of 22K gold is:", "options": ["44 g", "48 g", "40 g", "22 g"], "answer": "44 g", "exp": "48 &times; 22/24 = 44 g."}]}, {"id": "ch4", "title": "Ch 4: Carbon & its Compounds", "subtitle": "Covalent bonding, homologous series, nomenclature & KVS question bank", "rules": ["<strong>Homologous series:</strong> Alkanes C<sub>n</sub>H<sub>2n+2</sub>, Alkenes C<sub>n</sub>H<sub>2n</sub>, Alkynes C<sub>n</sub>H<sub>2n&minus;2</sub>. Successive members differ by <strong>&minus;CH<sub>2</sub>&minus;</strong> (14 u).", "<strong>Key reactions:</strong> Combustion, oxidation (alcohol &rarr; carboxylic acid via alkaline KMnO<sub>4</sub>), addition (Ni/Pd hydrogenation), substitution (CH<sub>4</sub> + Cl<sub>2</sub> in sunlight), esterification, saponification."], "traps": ["<strong>Covalent bond counting:</strong> Ethane (C<sub>2</sub>H<sub>6</sub>) = <strong>7</strong> bonds; Butane (C<sub>4</sub>H<sub>10</sub>) = <strong>13</strong> bonds.", "<strong>Hard water + soap:</strong> Forms insoluble scum with Ca<sup>2+</sup>/Mg<sup>2+</sup>; detergents stay effective."], "worked": [{"q": "1. Numerical: Difference in formula &amp; molecular mass between CH<sub>3</sub>OH and C<sub>2</sub>H<sub>5</sub>OH:", "sol": "Difference = <strong>&minus;CH<sub>2</sub>&minus;</strong> = 12 + 2(1) = <strong>14 u</strong>."}, {"q": "2. Numerical: How many covalent bonds are in butane (C<sub>4</sub>H<sub>10</sub>)?", "sol": "3 C-C bonds + 10 C-H bonds = <strong>13 covalent bonds</strong>."}], "qbank": [{"type": "Assertion-Reason (1M)", "q": "A: Diamond is a good conductor of electricity. R: Each carbon atom is bonded to four other carbon atoms.", "a": "<strong>(d) A is false, R is true.</strong> Diamond has no free electrons, so it is a poor conductor."}, {"type": "2 Marks (VSA)", "q": "What happens when ethanol is heated with excess conc. H<sub>2</sub>SO<sub>4</sub> at 443 K (170&deg;C)?", "a": "Dehydration forms ethene: CH<sub>3</sub>CH<sub>2</sub>OH &rarr; CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub>O."}, {"type": "3 Marks (SA)", "q": "Dhanya heated ethanol with A + conc. H<sub>2</sub>SO<sub>4</sub> forming sweet-smelling B; B + NaOH gave ethanol + C. Identify A, B, C.", "a": "A = Ethanoic acid (CH<sub>3</sub>COOH), B = Ethyl ethanoate (ester), C = Sodium ethanoate (CH<sub>3</sub>COONa). Reactions: esterification and saponification."}], "cards": [{"label": "Homologous", "front": "General formula of alkynes?", "back": "C<sub>n</sub>H<sub>2n&minus;2</sub> (n &ge; 2)."}, {"label": "Vinegar", "front": "What is vinegar?", "back": "5-8% aqueous solution of ethanoic (acetic) acid."}], "bridge": "Hybridisation, IUPAC rules, and reaction mechanisms expand directly in Class 11-12 organic chemistry.", "quiz": [{"q": "Number of covalent bonds in butane (C<sub>4</sub>H<sub>10</sub>):", "options": ["13", "12", "14", "10"], "answer": "13", "exp": "3 C-C + 10 C-H = 13 bonds."}, {"q": "Difference in formula and mass of CH<sub>3</sub>OH and C<sub>2</sub>H<sub>5</sub>OH:", "options": ["CH<sub>2</sub> and 14 u", "CH<sub>3</sub> and 16 u", "CH<sub>4</sub> and 18 u", "C<sub>2</sub>H<sub>2</sub> and 26 u"], "answer": "CH<sub>2</sub> and 14 u", "exp": "12 + 2(1) = 14 u."}, {"q": "Which represents saponification?", "options": ["CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + NaOH &rarr; CH<sub>3</sub>COONa + C<sub>2</sub>H<sub>5</sub>OH", "CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH &rarr; CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O", "2CH<sub>3</sub>COOH + 2Na &rarr; 2CH<sub>3</sub>COONa + H<sub>2</sub>", "CH<sub>3</sub>COONa + NaOH &rarr; CH<sub>4</sub> + Na<sub>2</sub>CO<sub>3</sub>"], "answer": "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + NaOH &rarr; CH<sub>3</sub>COONa + C<sub>2</sub>H<sub>5</sub>OH", "exp": "Alkaline hydrolysis of an ester gives soap + alcohol."}]}, {"id": "ch5", "title": "Ch 5: Life Processes", "subtitle": "Nutrition, respiration, transport, excretion & KVS question bank", "rules": ["<strong>Photosynthesis:</strong> 6CO<sub>2</sub> + 12H<sub>2</sub>O &rarr; C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> + 6H<sub>2</sub>O (chlorophyll, sunlight).", "<strong>ATP hydrolysis:</strong> Releases ~<strong>30.5 kJ/mol</strong>. Glomerular filtrate ~180 L/day; urine ~1-2 L/day."], "traps": ["<strong>Arteries vs. veins:</strong> Pulmonary artery carries deoxygenated blood; pulmonary vein carries oxygenated blood.", "<strong>Pyruvate breakdown:</strong> Cytoplasm (glycolysis); yeast (ethanol + CO<sub>2</sub>); muscle (lactic acid); mitochondria (CO<sub>2</sub> + H<sub>2</sub>O)."], "worked": [{"q": "1. Numerical: % of glomerular filtrate reabsorbed if 180 L filters and 1.8 L is excreted:", "sol": "Reabsorbed = 178.2 L; % = (178.2/180)&times;100 = <strong>99%</strong>."}, {"q": "2. Numerical: Energy released by hydrolysing 2 mol ATP at 30.5 kJ/mol:", "sol": "2 &times; 30.5 = <strong>61.0 kJ</strong>."}], "qbank": [{"type": "Assertion-Reason (1M)", "q": "A: Rings of cartilage are present in the throat. R: These ensure that the air-passage does not collapse.", "a": "<strong>(a) Both A and R are true, R explains A.</strong>"}, {"type": "2 Marks (VSA)", "q": "Why do herbivores have a longer small intestine than carnivores?", "a": "Herbivores digest cellulose (plant matter), which takes longer; carnivores eat meat which is easier to digest."}, {"type": "3 Marks (SA)", "q": "State the role of HCl and mucus in the stomach, and villi in the small intestine.", "a": "HCl creates acidic medium for pepsin &amp; kills germs; mucus protects stomach lining; villi increase surface area for nutrient absorption."}], "cards": [{"label": "Peristalsis", "front": "What is peristaltic movement?", "back": "Rhythmic contraction and expansion of food pipe walls to push food forward."}, {"label": "Bile", "front": "Organ producing bile and its role?", "back": "Liver; emulsifies fats and makes food alkaline for pancreatic enzymes."}], "bridge": "Bioenergetics, counter-current exchange, and cardiac haemodynamics connect to Class 11-12 physiology.", "quiz": [{"q": "Contraction and expansion of food pipe walls is called:", "options": ["Peristaltic movement", "Translocation", "Transpiration", "Digestion"], "answer": "Peristaltic movement", "exp": "Pushes food down the alimentary canal."}, {"q": "Correct path of oxygen in the respiratory system:", "options": ["Nasal cavity &rarr; Trachea &rarr; Bronchi &rarr; Alveoli", "Nasal cavity &rarr; Bronchi &rarr; Trachea &rarr; Alveoli", "Trachea &rarr; Nasal cavity &rarr; Bronchi &rarr; Alveoli", "Alveoli &rarr; Trachea &rarr; Bronchi &rarr; Nasal cavity"], "answer": "Nasal cavity &rarr; Trachea &rarr; Bronchi &rarr; Alveoli", "exp": "Standard air passage."}]}, {"id": "ch6", "title": "Ch 6: Control & Coordination", "subtitle": "Neurons, reflex arcs, phytohormones, endocrine glands & KVS question bank", "rules": ["<strong>Impulse pathway:</strong> Dendrite &rarr; Cell body &rarr; Axon &rarr; Nerve ending &rarr; Synapse &rarr; Next dendrite.", "<strong>Brain regions:</strong> Fore-brain (cerebrum: thinking/voluntary), Mid-brain, Hind-brain (cerebellum: balance/posture; medulla: BP, salivation, vomiting; pons: respiration)."], "traps": ["<strong>Reflex arc bypass:</strong> Spinal cord handles rapid reflex arcs; brain receives the message afterwards.", "<strong>Growth inhibitor:</strong> Abscisic acid inhibits growth (wilting), unlike auxin/gibberellins/cytokinins."], "worked": [{"q": "1. Trace the reflex arc order for touching a hot pan.", "sol": "Receptor (skin) &rarr; Sensory neuron &rarr; Spinal cord (relay) &rarr; Motor neuron &rarr; Effector (arm muscle)."}], "qbank": [{"type": "Assertion-Reason (1M)", "q": "A: Insulin regulates blood sugar levels. R: Insufficient secretion of insulin will cause diabetes.", "a": "<strong>(a) Both A and R are true, R explains A.</strong>"}, {"type": "2 Marks (VSA)", "q": "How is the movement of leaves in Mimosa pudica different from phototropism?", "a": "Mimosa leaf folding is a rapid, non-directional nastic movement (independent of growth, water-pressure change). Phototropism is a slow directional tropic movement due to auxin."}], "cards": [{"label": "Synapse", "front": "What is a synapse?", "back": "The gap/junction between two neurons where chemical neurotransmitters pass the signal."}, {"label": "Hind Brain", "front": "Part of brain NOT in hind-brain?", "back": "Cerebrum (it is in the fore-brain)."}], "bridge": "Action potentials, synaptic transmission, and feedback loops lead into Class 11 neural/endocrine control.", "quiz": [{"q": "Movement in Mimosa pudica is an example of:", "options": ["Nastic movement", "Phototropism", "Chemotropism", "Geotropism"], "answer": "Nastic movement", "exp": "Non-directional, growth-independent response to touch."}, {"q": "Which is NOT a part of the hind-brain?", "options": ["Cerebrum", "Medulla oblongata", "Cerebellum", "Pons"], "answer": "Cerebrum", "exp": "Cerebrum belongs to the fore-brain."}]}, {"id": "ch7", "title": "Ch 7: How do Organisms Reproduce?", "subtitle": "Asexual modes, flowers, human reproduction, STDs & KVS question bank", "rules": ["<strong>Asexual modes:</strong> Binary fission (Amoeba, Leishmania), multiple fission (Plasmodium), budding (Yeast, Hydra), fragmentation (Spirogyra), regeneration (Planaria), spore formation (Rhizopus).", "<strong>Human fertilisation:</strong> Occurs in the fallopian tube (oviduct); implantation &amp; gestation in the uterus."], "traps": ["<strong>Copper-T limitation:</strong> Prevents pregnancy, <em>not</em> STDs.", "<strong>Regeneration &ne; reproduction:</strong> Cutting complex organisms does not create new individuals."], "worked": [{"q": "1. Numerical: Starting from 1 bacterium dividing by binary fission every cycle, how many after 4 cycles?", "sol": "2<sup>4</sup> = <strong>16 bacteria</strong>."}], "qbank": [{"type": "2 Marks (VSA)", "q": "Name the causative organisms for AIDS, warts, gonorrhoea, and syphilis.", "a": "AIDS &amp; warts: Virus. Gonorrhoea &amp; syphilis: Bacteria."}, {"type": "3 Marks (SA)", "q": "Explain the role of the placenta during pregnancy.", "a": "Disc-like tissue embedded in the uterine wall supplying glucose and oxygen from mother to embryo and removing metabolic wastes."}], "cards": [{"label": "Sequence", "front": "Correct sequence of human reproductive stages?", "back": "Gametes &rarr; Zygote &rarr; Embryo &rarr; Foetus."}, {"label": "Contraception", "front": "Surgical methods in males and females?", "back": "Male: Vasectomy; Female: Tubectomy."}], "bridge": "Gametogenesis, placental physiology, and reproductive health extend into Class 12 biology.", "quiz": [{"q": "Correct sequence of reproductive stages in humans:", "options": ["Gametes &rarr; Zygote &rarr; Embryo &rarr; Foetus", "Zygote &rarr; Gametes &rarr; Embryo &rarr; Foetus", "Embryo &rarr; Zygote &rarr; Gametes &rarr; Foetus", "Gametes &rarr; Embryo &rarr; Zygote &rarr; Foetus"], "answer": "Gametes &rarr; Zygote &rarr; Embryo &rarr; Foetus", "exp": "Standard developmental order."}, {"q": "Which disease is NOT sexually transmitted?", "options": ["Tuberculosis", "Gonorrhoea", "Syphilis", "AIDS"], "answer": "Tuberculosis", "exp": "TB is an airborne lung disease."}]}, {"id": "ch8", "title": "Ch 8: Heredity", "subtitle": "Mendelian ratios, Punnett squares, sex determination & KVS question bank", "rules": ["<strong>Monohybrid F<sub>2</sub>:</strong> Phenotypic 3:1; Genotypic 1 TT : 2 Tt : 1 tt.", "<strong>Dihybrid F<sub>2</sub>:</strong> Phenotypic 9 : 3 : 3 : 1 (independent assortment).", "<strong>Human sex chromosomes:</strong> Female XX, Male XY; father's gamete (X or Y) determines child's sex (50% probability)."], "traps": ["<strong>Dominant &ne; more common:</strong> Expression depends on alleles, not population frequency alone.", "<strong>Pure tall vs. pure short in F<sub>2</sub>:</strong> TT : tt = <strong>1 : 1</strong> (not 3:1)."], "worked": [{"q": "1. Numerical: Out of 7524 F<sub>2</sub> seeds in a monohybrid cross (3:1), how many are round (dominant)?", "sol": "7524 &times; (3/4) = <strong>5643 seeds</strong>."}, {"q": "2. Numerical: If palisade cells have 28 chromosomes (2n), how many in each gamete (n)?", "sol": "28 / 2 = <strong>14 chromosomes</strong>."}], "qbank": [{"type": "Assertion-Reason (1M)", "q": "A: Sex of a child is determined by chromosome received from father. R: Human male has one X and one Y chromosome.", "a": "<strong>(a) Both A and R are true, R explains A.</strong>"}, {"type": "2 Marks (VSA)", "q": "A child has attached earlobes (recessive) though both parents have free earlobes (dominant). Explain.", "a": "Both parents are heterozygous (Ee); child inherited one recessive allele (e) from each parent to become ee."}], "cards": [{"label": "Monohybrid", "front": "F<sub>2</sub> ratio of pure tall (TT) to pure short (tt)?", "back": "1 : 1."}, {"label": "Dihybrid", "front": "Dihybrid F<sub>2</sub> phenotypic ratio?", "back": "9 : 3 : 3 : 1."}], "bridge": "Probability-based Mendelian genetics and linkage maps extend into Class 12 molecular inheritance.", "quiz": [{"q": "In 7524 F<sub>2</sub> offspring of a monohybrid cross, number of round seeds (3:1) is:", "options": ["5643", "1881", "2508", "22572"], "answer": "5643", "exp": "3/4 &times; 7524 = 5643."}, {"q": "Palisade cells have 28 chromosomes. Each gamete has:", "options": ["14", "28", "56", "7"], "answer": "14", "exp": "Gametes are haploid (n = 28/2 = 14)."}]}, {"id": "ch9", "title": "Ch 9: Light - Reflection & Refraction", "subtitle": "Mirror/lens formulas, magnification, power, numericals & KVS question bank", "rules": ["<strong>Mirror relation:</strong> R = 2f; 1/v + 1/u = 1/f; m = h'/h = &minus;v/u.", "<strong>Lens formula &amp; power:</strong> 1/v &minus; 1/u = 1/f; m = h'/h = v/u; P = 1/f (f in m, unit D). P<sub>net</sub> = P<sub>1</sub> + P<sub>2</sub> + &hellip;", "<strong>Refractive index:</strong> n = c/v; n<sub>21</sub> = v<sub>1</sub>/v<sub>2</sub> = sin i / sin r."], "traps": ["<strong>Sign flip:</strong> Mirror uses <strong>+</strong> (1/v + 1/u = 1/f) and m = <strong>&minus;v/u</strong>; Lens uses <strong>&minus;</strong> (1/v &minus; 1/u = 1/f) and m = <strong>+v/u</strong>.", "<strong>Focal signs:</strong> Concave mirror/lens f &lt; 0; convex mirror/lens f &gt; 0.", "<strong>Power unit:</strong> Convert cm to metres before P = 1/f."], "worked": [{"q": "1. Numerical: Candle 15 cm in front of concave mirror (f = &minus;10 cm). Find v.", "sol": "1/v = &minus;1/10 &minus; (&minus;1/15) = &minus;1/30 &rArr; v = <strong>&minus;30 cm</strong> (in front of mirror)."}, {"q": "2. Numerical: Speed of light in glass (n = 1.50, c = 3&times;10<sup>8</sup> m/s):", "sol": "v = 3&times;10<sup>8</sup> / 1.50 = <strong>2.0 &times; 10<sup>8</sup> m/s</strong>."}, {"q": "3. Numerical: Prescription Left +2.50 D, Right +2.00 D. Find focal lengths.", "sol": "f<sub>L</sub> = 1/2.5 = <strong>+0.40 m</strong>; f<sub>R</sub> = 1/2.0 = <strong>+0.50 m</strong> (both convex)."}], "qbank": [{"type": "2 Marks (VSA)", "q": "Find focal length and type of lens with power &minus;2 D.", "a": "f = 1/(&minus;2) = &minus;0.50 m (&minus;50 cm). Concave (diverging) lens."}, {"type": "3 Marks (SA)", "q": "Candle 20 cm in front of concave mirror of focal length 10 cm. Find image position and magnification.", "a": "u = &minus;20 cm = 2f (at C), so v = &minus;20 cm (real, inverted, same size), m = &minus;1."}], "cards": [{"label": "Mirror vs Lens", "front": "Key sign difference in magnification m?", "back": "Mirror: m = &minus;v/u. Lens: m = +v/u."}, {"label": "Dioptre", "front": "Power of a convex lens with f = +50 cm?", "back": "1 / 0.50 = +2.0 D."}], "bridge": "Lensmaker's equation, wave optics, and optical instruments build directly on ray sign conventions.", "quiz": [{"q": "Candle 15 cm before concave mirror (f = 10 cm). Image is at:", "options": ["30 cm in front of mirror", "30 cm behind mirror", "15 cm in front", "At focus"], "answer": "30 cm in front of mirror", "exp": "1/v = -1/10 + 1/15 = -1/30."}, {"q": "Speed of light in glass (n = 1.5, c = 3&times;10<sup>8</sup> m/s):", "options": ["2&times;10<sup>8</sup> m/s", "4.5&times;10<sup>8</sup> m/s", "1.5&times;10<sup>8</sup> m/s", "3&times;10<sup>8</sup> m/s"], "answer": "2&times;10<sup>8</sup> m/s", "exp": "v = c/n = 2&times;10<sup>8</sup> m/s."}]}, {"id": "ch10", "title": "Ch 10: The Human Eye & Colourful World", "subtitle": "Accommodation, defects, lens-power numericals, dispersion & KVS question bank", "rules": ["<strong>Normal eye:</strong> Near point = 25 cm; Far point = &infin;.", "<strong>Myopia correction:</strong> Concave lens with f = &minus;(far point in m); P = 1/f &lt; 0.", "<strong>Hypermetropia correction:</strong> Convex lens using 1/f = 1/v &minus; 1/u with u = &minus;0.25 m, v = &minus;(near point in m)."], "traps": ["<strong>Dispersion order:</strong> Violet deviates most; red deviates least (least scattered in fog).", "<strong>Tyndall effect:</strong> Due to scattering of light by colloidal particles."], "worked": [{"q": "1. Numerical: Spectacles of power &minus;0.5 D. Find focal length and defect.", "sol": "f = 1/(&minus;0.5) = <strong>&minus;2 m</strong>; defect = <strong>Myopia</strong>."}, {"q": "2. Numerical: Myopic far point 80 cm. Find corrective lens power.", "sol": "f = &minus;0.80 m &rArr; P = <strong>&minus;1.25 D</strong> (concave)."}], "qbank": [{"type": "Assertion-Reason (1M)", "q": "A: Planets twinkle but stars do not. R: Twinkling of stars is due to atmospheric refraction.", "a": "<strong>(d) A is false, R is true.</strong> Stars twinkle; planets are extended sources whose variations average out."}, {"type": "3 Marks (SA)", "q": "What are the essential conditions and phenomena involved in rainbow formation?", "a": "Refraction, dispersion, and internal reflection in water droplets; observer must stand with back towards the Sun."}], "cards": [{"label": "Least Deviation", "front": "Which colour bends the least in a prism?", "back": "Red."}, {"label": "Tyndall", "front": "Which phenomenon causes the Tyndall effect?", "back": "Scattering of light by colloidal particles."}], "bridge": "Resolving power, chromatic aberration, and atmospheric optics build on these principles.", "quiz": [{"q": "Patient advised &minus;0.5 D lens suffers from:", "options": ["Myopia", "Hypermetropia", "Presbyopia", "Astigmatism"], "answer": "Myopia", "exp": "Negative power = concave lens for myopia."}, {"q": "Which colour deviates the least in a glass prism?", "options": ["Red", "Violet", "Blue", "Green"], "answer": "Red", "exp": "Red has the longest wavelength."}]}, {"id": "ch11", "title": "Ch 11: Electricity", "subtitle": "Ohm's law, resistivity, series/parallel, Joule heating & KVS question bank", "rules": ["<strong>Current &amp; PD:</strong> I = Q/t (1 A = 1 C/s); V = W/Q (1 V = 1 J/C); e = 1.6&times;10<sup>&minus;19</sup> C.", "<strong>Ohm's law &amp; resistivity:</strong> V = IR; R = &rho;l/A (&Omega;&middot;m). Series: R<sub>s</sub> = &Sigma;R; Parallel: 1/R<sub>p</sub> = &Sigma;(1/R).", "<strong>Power &amp; heat:</strong> P = VI = I<sup>2</sup>R = V<sup>2</sup>/R; H = I<sup>2</sup>Rt; 1 kWh = 3.6&times;10<sup>6</sup> J."], "traps": ["<strong>Wire stretched to double length:</strong> Area halves, so R becomes <strong>4&times;</strong> (16 &Omega; for a 4 &Omega; wire).", "<strong>Fuse connection:</strong> Always connected in <em>series</em> with live wire."], "worked": [{"q": "1. Numerical: 4 &Omega; wire of length 10 cm stretched to 20 cm. New resistance:", "sol": "L doubles &rarr; A halves &rarr; R' = 4 &times; 4 = <strong>16 &Omega;</strong>."}, {"q": "2. Numerical: Bulb rated 80 &Omega; draws 0.5 A. Voltage across it:", "sol": "V = IR = 0.5 &times; 80 = <strong>40 V</strong>."}, {"q": "3. Numerical: 1000 W iron runs 1 h/day for 30 days at Rs 6/unit. Cost:", "sol": "Energy = 1 kWh/day &times; 30 = 30 kWh &rArr; Cost = <strong>Rs 180</strong>."}], "qbank": [{"type": "Assertion-Reason (1M)", "q": "A: A fuse is always connected in parallel with the main circuit. R: A fuse is used to prevent overloading.", "a": "<strong>(d) A is false, R is true.</strong> A fuse is always connected in <em>series</em>."}, {"type": "3 Marks (SA)", "q": "A 5 &Omega; resistor is connected across 6 V. Find current and heat dissipated in 10 s.", "a": "I = 6/5 = 1.2 A. H = I<sup>2</sup>Rt = (1.2)<sup>2</sup> &times; 5 &times; 10 = 72 J."}], "cards": [{"label": "kWh", "front": "Convert 1 kWh to joules.", "back": "3.6 &times; 10<sup>6</sup> J."}, {"label": "400W vs 200W", "front": "Same voltage: relation between R1 (400W) and R2 (200W)?", "back": "R2 = 2 R1 (since R = V<sup>2</sup>/P)."}], "bridge": "Kirchhoff's laws, Wheatstone bridges, and EMF/internal resistance build directly on series-parallel analysis.", "quiz": [{"q": "Bulb of resistance 80 &Omega; draws 0.5 A. Voltage is:", "options": ["40 V", "60 V", "70 V", "75 V"], "answer": "40 V", "exp": "V = 0.5 &times; 80 = 40 V."}, {"q": "R1 (400 W) and R2 (200 W) at same voltage satisfy:", "options": ["R2 = 2 R1", "R1 = R2", "R2 = 4 R1", "R1 = 2 R2"], "answer": "R2 = 2 R1", "exp": "R is inversely proportional to P."}]}, {"id": "ch12", "title": "Ch 12: Magnetic Effects of Electric Current", "subtitle": "Field lines, right-hand thumb rule, Fleming's left-hand rule & KVS question bank", "rules": ["<strong>Field line properties:</strong> Closed curves (N&rarr;S outside, S&rarr;N inside); closer = stronger; never intersect.", "<strong>Rules:</strong> Right-hand thumb rule (field around straight wire); Fleming's left-hand rule (force on current in B-field; max when &perp;).", "<strong>Domestic AC (India):</strong> 220 V, 50 Hz; Live (red), Neutral (black), Earth (green); circuits 5 A &amp; 15 A."], "traps": ["<strong>Fuse wire alloy:</strong> Lead (Pb) and Tin (Sn) \u2014 high resistance, low melting point.", "<strong>Solenoid field:</strong> Uniform parallel straight lines inside."], "worked": [{"q": "1. Numerical: Can a 1500 W heater run on a 220 V, 5 A circuit?", "sol": "I = P/V = 1500/220 = <strong>6.82 A &gt; 5 A</strong> &rarr; <strong>No</strong> (fuse blows; needs 15 A circuit)."}], "qbank": [{"type": "Assertion-Reason (1M)", "q": "A: Magnetic field lines do not intersect. R: At the intersection point, compass needle would point in two directions.", "a": "<strong>(a) Both A and R are true, R explains A.</strong>"}, {"type": "2 Marks (VSA)", "q": "When is the force on a current-carrying conductor in a uniform magnetic field (a) max, (b) min?", "a": "(a) Max when perpendicular (90&deg;). (b) Min (zero) when parallel (0&deg;)."}], "cards": [{"label": "Fuse Alloy", "front": "What alloy is used for fuse wire?", "back": "Lead (Pb) and Tin (Sn)."}, {"label": "Oersted", "front": "Unit of magnetic field strength?", "back": "Oersted."}], "bridge": "Lorentz force F = q(v&times;B), Biot-Savart law, and Faraday induction expand in Class 12 physics.", "quiz": [{"q": "Which appliance uses magnetic effect of current?", "options": ["Electric bell", "Electric heater", "Iron box", "Toaster"], "answer": "Electric bell", "exp": "Uses an electromagnet."}, {"q": "Direction of magnetic field around straight wire is given by:", "options": ["Right-hand thumb rule", "Fleming's left-hand rule", "Faraday's law", "Ohm's law"], "answer": "Right-hand thumb rule", "exp": "Thumb = current, fingers = field."}]}, {"id": "ch13", "title": "Ch 13: Our Environment", "subtitle": "Ecosystems, 10% law, biomagnification, ozone & KVS question bank", "rules": ["<strong>10% law:</strong> Only ~10% of energy transfers to next trophic level; flow is unidirectional.", "<strong>Waste hierarchy:</strong> Prevention &rarr; Reuse &rarr; Recycle &rarr; Disposal.", "<strong>Ozone:</strong> O<sub>2</sub> + UV &rarr; O + O; O + O<sub>2</sub> &rarr; O<sub>3</sub>. Depleted by CFCs."], "traps": ["<strong>Energy pyramid:</strong> Always upright (unlike biomass/numbers which can be inverted)."], "worked": [{"q": "1. Numerical: Producers have 10,000 J. Energy available to secondary consumer (T3):", "sol": "10,000 &rarr; 1,000 J (T2) &rarr; <strong>100 J</strong> (T3)."}, {"q": "2. Numerical: Second trophic level has 2,000 J. Energy at fourth trophic level (T4):", "sol": "2,000 &rarr; 200 J (T3) &rarr; <strong>20 J</strong> (T4)."}], "qbank": [{"type": "Assertion-Reason (1M)", "q": "A: Ozone layer is getting depleted. R: CFCs react with ozone and break it.", "a": "<strong>(a) Both A and R are true, R explains A.</strong>"}, {"type": "2 Marks (VSA)", "q": "Why are bacteria and fungi called decomposers?", "a": "They break down dead organic waste into simple inorganic nutrients that replenish soil."}], "cards": [{"label": "Biomagnification", "front": "Which trophic level has max DDT concentration?", "back": "Top carnivores (highest trophic level)."}, {"label": "Hierarchy", "front": "Order of waste management from most to least favoured?", "back": "Prevention &rarr; Reuse &rarr; Recycle &rarr; Disposal."}], "bridge": "Ecological pyramids, biogeochemical cycles, and environmental impact connect to Class 12 ecology.", "quiz": [{"q": "Role of decomposers in an ecosystem:", "options": ["Convert organic material into inorganic forms", "Convert inorganic to organic", "Do not break down organic matter", "Produce O<sub>2</sub>"], "answer": "Convert organic material into inorganic forms", "exp": "Replenishes soil nutrients."}, {"q": "Most to least favoured waste management hierarchy:", "options": ["Prevention - Reuse - Recycle - Disposal", "Prevention - Recycle - Reuse - Disposal", "Prevention - Disposal - Reuse - Recycle", "Reuse - Prevention - Recycle - Disposal"], "answer": "Prevention - Reuse - Recycle - Disposal", "exp": "Standard hierarchy."}]}];
+const PAPERS = [{"id": "paper_solved_1", "title": "Solved Question Paper-I (80M, 3 Hrs)", "sections": [{"name": "Section A \u2014 Key Objective & A-R (with Solutions)", "items": ["1. Thermal decomposition reaction: <strong>(d) CaCO<sub>3</sub>(s) &rarr; CaO(s) + CO<sub>2</sub>(g)</strong>.", "2. When Zn reacts with NaOH, product formed is: <strong>(b) Sodium zincate (Na<sub>2</sub>ZnO<sub>2</sub>)</strong>.", "3. Oxide of Potassium is reduced by: <strong>(d) Electrolytic reduction</strong>.", "4. Opening and closing of stomata depend upon: <strong>(d) Water in guard cells</strong>.", "5. 'Emergency gland': <strong>(d) Adrenal gland</strong>.", "6. Thin-walled blood vessels: <strong>(b) Capillaries</strong>.", "7. Responsible for ozone depletion: <strong>(a) CFCs</strong>."]}, {"name": "Section B-D \u2014 Key Numericals & Short Answers", "items": ["<strong>Q24 (Numerical):</strong> I = 10 A, t = 2 min = 120 s &rArr; Q = It = <strong>1200 C</strong>. Electrons n = 1200 / (1.6&times;10<sup>&minus;19</sup>) = <strong>7.5&times;10<sup>21</sup> electrons</strong>.", "<strong>Q36 (Numerical):</strong> Divergent (concave) lens f = &minus;30 cm, v = &minus;15 cm, h = 5 cm &rArr; u = <strong>&minus;30 cm</strong>; image height h' = 5 &times; (&minus;15/&minus;30) = <strong>2.5 cm</strong>."]}]}, {"id": "paper_solved_2", "title": "Solved Question Paper-II (80M, 3 Hrs)", "sections": [{"name": "Section A \u2014 Key Objective & A-R (with Solutions)", "items": ["1. Soluble oxides forming alkalis: <strong>(b) Na<sub>2</sub>O and K<sub>2</sub>O</strong>.", "2. Decreasing order of [H<sup>+</sup>] (Gastric 1.2, Lemon 2.2, Dil. acetic 3.0, Vinegar 3.76): <strong>(c) 2 &gt; 1 &gt; 4 &gt; 3</strong>.", "3. Salts without water of crystallisation: <strong>(d) Bleaching powder &amp; Baking soda</strong>.", "4. Wire with least resistance (L/2, 2A): <strong>(c) Length halved, area doubled</strong>.", "5. Magnification of rear-view (convex) mirror: <strong>(c) Less than 1</strong>."]}, {"name": "Section B-D \u2014 Key Numericals", "items": ["<strong>Q26:</strong> Bulb rated 5 V, 500 mA (0.5 A) &rArr; P = VI = <strong>2.5 W</strong>; R = V/I = <strong>10 &Omega;</strong>.", "<strong>Q27:</strong> Convex lens f = +24 cm, u = &minus;16 cm, h = 4 cm &rArr; v = <strong>&minus;48 cm</strong> (virtual, erect, magnified), h' = <strong>12 cm</strong>.", "<strong>Q33:</strong> 6 &Omega; wire doubled on itself (L/2, 2A) &rArr; R<sub>new</sub> = 6/4 = <strong>1.5 &Omega;</strong>."]}]}, {"id": "paper_unsolved_1", "title": "Unsolved Practice Paper-I (Self-Assessment)", "sections": [{"name": "Practice Numericals & Core Questions (Try before checking)", "items": ["1. Concave mirror (f = 25 cm) forms real image with m = &minus;1. Distance between object and image? (Hint: at C, distance = 0)", "2. Maximum resistance of five 1/5 &Omega; resistors? (Hint: series &rarr; 1 &Omega;)", "3. Series circuit: 4 cells of 1.5 V (6 V), 5 &Omega;, 10 &Omega;, 15 &Omega;. Find current and PD across 10 &Omega;.", "4. Concave mirror f = 12 cm, object height 10 cm at u = 18 cm. Find image distance and height.", "5. Concave lens f = 15 cm, object at u = 30 cm. Find image distance."]}]}, {"id": "paper_unsolved_2", "title": "Unsolved Practice Paper-II (Self-Assessment)", "sections": [{"name": "Practice Numericals & Core Questions", "items": ["1. Balance MnO<sub>2</sub> + xHCl &rarr; MnCl<sub>2</sub> + yH<sub>2</sub>O + zCl<sub>2</sub>.", "2. 100 J at producer level &rarr; energy available to secondary consumer (T3)?", "3. Object 40 cm from concave mirror (f = 20 cm). Nature of image?", "4. Person cannot see beyond 80 cm. Find defect, lens nature, f and P.", "5. Heater of 8 &Omega; draws 15 A for 2 h. Calculate rate at which heat is developed."]}]}, {"id": "paper_unsolved_3", "title": "Unsolved Practice Paper-III (Self-Assessment)", "sections": [{"name": "Practice Questions", "items": ["1. In ZnO + CO &rarr; Zn + CO<sub>2</sub>, which substance is reduced?", "2. Baking powder is a mixture of which two substances?", "3. Object 30 cm from convex mirror (f = 15 cm). Find image distance v.", "4. Name the plant hormone acting as a growth inhibitor causing leaf wilting.", "5. Which non-metal is lustrous? Which metal coats iron in galvanisation?"]}]}];
+const FINAL_TEST_POOL = [{"q": "[Ch 1] Moles of O<sub>2</sub> to burn 4 mol H<sub>2</sub> (2H<sub>2</sub>+O<sub>2</sub>&rarr;2H<sub>2</sub>O):", "options": ["2 mol", "4 mol", "8 mol", "1 mol"], "answer": "2 mol", "exp": "1:2 ratio."}, {"q": "[Ch 2] Factor in 10% HCl dilution increasing pH from 1 to 2:", "options": ["10&times; less [H<sup>+</sup>]", "2&times; less", "10&times; more", "No change"], "answer": "10&times; less [H<sup>+</sup>]", "exp": "Each pH unit is 10&times;."}, {"q": "[Ch 3] Pure gold in 24 g of 18K jewellery:", "options": ["18 g", "24 g", "12 g", "16 g"], "answer": "18 g", "exp": "24 &times; 18/24 = 18 g."}, {"q": "[Ch 4] Formula of 4th alkene homologue (butene):", "options": ["C<sub>4</sub>H<sub>8</sub>", "C<sub>4</sub>H<sub>10</sub>", "C<sub>4</sub>H<sub>6</sub>", "C<sub>3</sub>H<sub>6</sub>"], "answer": "C<sub>4</sub>H<sub>8</sub>", "exp": "C<sub>n</sub>H<sub>2n</sub>."}, {"q": "[Ch 5] Energy from 4 mol ATP hydrolysis (30.5 kJ/mol):", "options": ["122 kJ", "61 kJ", "30.5 kJ", "152.5 kJ"], "answer": "122 kJ", "exp": "4 &times; 30.5 = 122 kJ."}, {"q": "[Ch 6] Main thinking region of the brain:", "options": ["Fore-brain", "Cerebellum", "Medulla", "Pons"], "answer": "Fore-brain", "exp": "Cerebrum/fore-brain."}, {"q": "[Ch 7] Binary fission over 3 cycles from 1 cell:", "options": ["8", "6", "4", "16"], "answer": "8", "exp": "2<sup>3</sup> = 8."}, {"q": "[Ch 8] Fraction of Tt in Tt &times; Tt F<sub>2</sub>:", "options": ["1/2", "1/4", "3/4", "1/3"], "answer": "1/2", "exp": "1:2:1 &rarr; 2/4 = 1/2."}, {"q": "[Ch 9] Focal length of +4.0 D lens:", "options": ["+0.25 m", "&minus;0.25 m", "+4.0 m", "+2.5 m"], "answer": "+0.25 m", "exp": "1/4 = 0.25 m."}, {"q": "[Ch 10] Defect corrected by concave lens:", "options": ["Myopia", "Hypermetropia", "Cataract", "Presbyopia"], "answer": "Myopia", "exp": "Near-sightedness."}, {"q": "[Ch 11] Three 6 &Omega; resistors in parallel:", "options": ["2 &Omega;", "18 &Omega;", "3 &Omega;", "6 &Omega;"], "answer": "2 &Omega;", "exp": "6/3 = 2 &Omega;."}, {"q": "[Ch 12] Domestic mains frequency in India:", "options": ["50 Hz", "60 Hz", "100 Hz", "25 Hz"], "answer": "50 Hz", "exp": "220 V, 50 Hz AC."}, {"q": "[Ch 13] 1,000 J at 2nd level &rarr; 4th level (10% law):", "options": ["10 J", "100 J", "1 J", "50 J"], "answer": "10 J", "exp": "1000 &rarr; 100 &rarr; 10 J."}];
+const KEY_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function generate12CharKey() {
+  const bytes = new Uint8Array(12);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < 12; i++) bytes[i] = Math.floor(Math.random() * 256);
+  let raw = "";
+  for (let i = 0; i < 12; i++) raw += KEY_CHARS[bytes[i] % KEY_CHARS.length];
+  return raw.slice(0,4)+"-"+raw.slice(4,8)+"-"+raw.slice(8,12);
+}
+function shuffleArray(arr) {
+  const c = arr.slice();
+  for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [c[i],c[j]]=[c[j],c[i]]; }
+  return c;
+}
+let state = {
+  licenseKey: localStorage.getItem("g10_sci_key") || "",
+  theme: localStorage.getItem("g10_sci_theme") || "light",
+  completed: JSON.parse(localStorage.getItem("g10_sci_done") || "{}"),
+  unlockedIndex: Number(localStorage.getItem("g10_sci_un") || 0),
+  activeId: "ch1", activeTab: "guide", cardIdx: 0,
+  quizRun: [], quizSelections: {}, quizSubmitted: false, pendingJumpId: null
+};
+function saveState() {
+  localStorage.setItem("g10_sci_theme", state.theme);
+  localStorage.setItem("g10_sci_done", JSON.stringify(state.completed));
+  localStorage.setItem("g10_sci_un", String(state.unlockedIndex));
+}
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "Day" : "Night";
+}
+function getTestItems() { return [...CHAPTERS, { id: "final", title: "Full-Course Final Test", subtitle: "13 brand-new questions (zero reuse) &bull; double-shuffled", isFinal: true }]; }
+function getActiveChapter() { return getTestItems().find(x => x.id === state.activeId) || CHAPTERS[0]; }
+function enterApp(key) {
+  state.licenseKey = key; localStorage.setItem("g10_sci_key", key);
+  document.getElementById("licenseGate").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  const wm = document.getElementById("watermark"); wm.classList.remove("hidden"); wm.textContent = "Licensed: " + key;
+  applyTheme(); renderSidebar(); loadView(state.activeId, state.activeTab);
+}
+document.getElementById("genKeyBtn").addEventListener("click", () => { document.getElementById("licenseInput").value = generate12CharKey(); });
+document.getElementById("activateBtn").addEventListener("click", () => {
+  const c = document.getElementById("licenseInput").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (c.length !== 12) { document.getElementById("gateError").textContent = "Enter a valid 12-character alphanumeric key."; return; }
+  enterApp(c.slice(0,4)+"-"+c.slice(4,8)+"-"+c.slice(8,12));
+});
+document.getElementById("releaseBtn").addEventListener("click", () => {
+  localStorage.removeItem("g10_sci_key"); state.licenseKey = "";
+  document.getElementById("appShell").classList.add("hidden"); document.getElementById("watermark").classList.add("hidden");
+  document.getElementById("licenseGate").classList.remove("hidden");
+});
+document.getElementById("themeBtn").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveState(); });
+function renderSidebar() {
+  const list = document.getElementById("chapterList"); list.innerHTML = "";
+  const items = getTestItems();
+  const doneCount = items.filter(it => state.completed[it.id]).length;
+  document.getElementById("progressText").textContent = doneCount + " / " + items.length;
+  document.getElementById("progressFill").style.width = Math.round((doneCount/items.length)*100) + "%";
+
+  const h1 = document.createElement("div"); h1.className = "nav-head"; h1.textContent = "Chapters (1-13) & Final"; list.appendChild(h1);
+  items.forEach((it, idx) => {
+    const isDone = !!state.completed[it.id];
+    const isUnlocked = idx <= state.unlockedIndex || isDone;
+    const btn = document.createElement("button"); btn.type = "button";
+    btn.className = "ch-item" + (it.id === state.activeId ? " active" : "");
+    const cls = isDone ? "st-done" : (isUnlocked ? "st-pending" : "st-locked");
+    const lbl = isDone ? "Tested" : (isUnlocked ? "Pending" : "Locked");
+    btn.innerHTML = `<span>${it.title}</span><span class="ch-status ${cls}">${lbl}</span>`;
+    btn.addEventListener("click", () => requestChapter(it.id, idx));
+    list.appendChild(btn);
+  });
+
+  const h2 = document.createElement("div"); h2.className = "nav-head"; h2.textContent = "Question Papers (KVS SSM)"; list.appendChild(h2);
+  PAPERS.forEach(p => {
+    const btn = document.createElement("button"); btn.type = "button";
+    btn.className = "ch-item" + (p.id === state.activeId ? " active" : "");
+    btn.innerHTML = `<span>${p.title}</span><span class="ch-status st-done">Paper</span>`;
+    btn.addEventListener("click", () => loadPaper(p.id));
+    list.appendChild(btn);
+  });
+}
+function requestChapter(targetId, targetIdx) {
+  const items = getTestItems(); const curIdx = items.findIndex(x => x.id === state.activeId);
+  if (curIdx !== -1 && !(targetIdx <= state.unlockedIndex || state.completed[targetId]) && !state.completed[state.activeId]) {
+    state.pendingJumpId = targetId;
+    document.getElementById("overrideMsg").innerHTML = `You haven't completed <strong>${items[curIdx]?.title}</strong> yet.`;
+    document.getElementById("overrideModal").classList.remove("hidden"); return;
+  }
+  loadView(targetId, targetId === "final" ? "test" : "guide");
+}
+document.getElementById("modalTakeTestBtn").addEventListener("click", () => { document.getElementById("overrideModal").classList.add("hidden"); loadView(state.activeId, "test"); });
+document.getElementById("modalProceedBtn").addEventListener("click", () => {
+  document.getElementById("overrideModal").classList.add("hidden");
+  if (!state.pendingJumpId) return;
+  const idx = getTestItems().findIndex(x => x.id === state.pendingJumpId);
+  if (idx > state.unlockedIndex) state.unlockedIndex = idx;
+  saveState(); const id = state.pendingJumpId; state.pendingJumpId = null; loadView(id, id === "final" ? "test" : "guide");
+});
+function loadPaper(paperId) {
+  state.activeId = paperId;
+  const p = PAPERS.find(x => x.id === paperId);
+  document.getElementById("viewTitle").textContent = p.title;
+  document.getElementById("viewSubtitle").textContent = "Kendriya Vidyalaya Sangathan (KVS) Student Support Material 2025-26";
+  document.getElementById("nextBtnWrap").innerHTML = "";
+  document.getElementById("tabsBar").classList.add("hidden");
+  ["guideView","qbankView","flashcardsView","testView"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  document.getElementById("papersView").classList.remove("hidden");
+  document.getElementById("papersContainer").innerHTML = p.sections.map(s => `
+    <div class="section-card">
+      <h3><span class="badge b-rules">${s.name}</span></h3>
+      <ul>${s.items.map(it => `<li>${it}</li>`).join("")}</ul>
+    </div>
+  `).join("");
+  renderSidebar();
+}
+function loadView(id, tab) {
+  state.activeId = id; const item = getActiveChapter(); state.activeTab = item.isFinal ? "test" : tab; state.cardIdx = 0;
+  document.getElementById("viewTitle").textContent = item.title;
+  document.getElementById("viewSubtitle").innerHTML = item.subtitle;
+  document.getElementById("tabsBar").classList.toggle("hidden", !!item.isFinal);
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === state.activeTab));
+  document.getElementById("papersView").classList.add("hidden");
+  document.getElementById("guideView").classList.toggle("hidden", state.activeTab !== "guide");
+  document.getElementById("qbankView").classList.toggle("hidden", state.activeTab !== "qbank");
+  document.getElementById("flashcardsView").classList.toggle("hidden", state.activeTab !== "flashcards");
+  document.getElementById("testView").classList.toggle("hidden", state.activeTab !== "test");
+  renderNextButton(); renderSidebar();
+  if (state.activeTab === "guide") renderGuide();
+  else if (state.activeTab === "qbank") renderQBank();
+  else if (state.activeTab === "flashcards") renderFlashcard();
+  else buildShuffledTest(item.isFinal ? FINAL_TEST_POOL : item.quiz);
+}
+function renderNextButton() {
+  const wrap = document.getElementById("nextBtnWrap"); wrap.innerHTML = "";
+  const items = getTestItems(); const idx = items.findIndex(x => x.id === state.activeId);
+  if (idx !== -1 && idx < items.length - 1) {
+    const nxt = items[idx+1]; const b = document.createElement("button"); b.type = "button"; b.className = "btn btn-secondary btn-sm";
+    b.textContent = "Next: " + nxt.title + " →"; b.addEventListener("click", () => requestChapter(nxt.id, idx+1)); wrap.appendChild(b);
+  }
+}
+document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => loadView(state.activeId, btn.dataset.tab)));
+function renderGuide() {
+  const item = getActiveChapter();
+  document.getElementById("rulesList").innerHTML = (item.rules||[]).map(r=>`<li>${r}</li>`).join("");
+  document.getElementById("trapsList").innerHTML = (item.traps||[]).map(t=>`<li>${t}</li>`).join("");
+  document.getElementById("workedList").innerHTML = (item.worked||[]).map(w=>`<div class="work-item"><div class="work-q">${w.q}</div><div class="work-sol">${w.sol}</div></div>`).join("");
+  document.getElementById("bridgeTextGuide").innerHTML = item.bridge || "";
+}
+function renderQBank() {
+  const item = getActiveChapter();
+  document.getElementById("qbankList").innerHTML = (item.qbank||[]).map(qb => `
+    <details class="qb-box">
+      <summary><strong>[${qb.type}]</strong> ${qb.q}</summary>
+      <p><strong>Answer / Hint:</strong> ${qb.a}</p>
+    </details>
+  `).join("");
+}
+const fcEl = document.getElementById("flashcard");
+function renderFlashcard() {
+  const item = getActiveChapter(); const card = item.cards[state.cardIdx]; fcEl.classList.remove("flipped");
+  document.getElementById("cardLabelFront").textContent = card.label + " &bull; Front";
+  document.getElementById("cardLabelBack").textContent = card.label + " &bull; Answer";
+  document.getElementById("cardFrontText").innerHTML = card.front;
+  document.getElementById("cardBackText").innerHTML = card.back;
+  document.getElementById("cardCounter").textContent = (state.cardIdx+1) + " / " + item.cards.length;
+  document.getElementById("bridgeTextCards").innerHTML = item.bridge || "";
+}
+fcEl.addEventListener("click", () => fcEl.classList.toggle("flipped"));
+document.getElementById("flipBtn").addEventListener("click", () => fcEl.classList.toggle("flipped"));
+document.getElementById("prevCardBtn").addEventListener("click", () => { const c = getActiveChapter().cards; state.cardIdx = (state.cardIdx-1+c.length)%c.length; renderFlashcard(); });
+document.getElementById("nextCardBtn").addEventListener("click", () => { const c = getActiveChapter().cards; state.cardIdx = (state.cardIdx+1)%c.length; renderFlashcard(); });
+function buildShuffledTest(pool) {
+  state.quizRun = shuffleArray(pool).map((q,i)=>({uid:"q_"+i, q:q.q, answer:q.answer, exp:q.exp, options:shuffleArray(q.options)}));
+  state.quizSelections = {}; state.quizSubmitted = false;
+  document.getElementById("scoreBanner").classList.add("hidden"); document.getElementById("submitTestBtn").disabled = false; renderQuiz();
+}
+function renderQuiz() {
+  const container = document.getElementById("quizContainer"); container.innerHTML = ""; const letters = ["A","B","C","D"];
+  state.quizRun.forEach((q, qi) => {
+    const card = document.createElement("div"); card.className = "quiz-card";
+    card.innerHTML = `<p class="quiz-q">${qi+1}. ${q.q}</p>`;
+    const wrap = document.createElement("div"); wrap.className = "quiz-options";
+    q.options.forEach((opt, oi) => {
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "opt-btn";
+      const chosen = state.quizSelections[q.uid];
+      if (!state.quizSubmitted && chosen === opt) btn.classList.add("selected");
+      if (state.quizSubmitted) { btn.disabled = true; if (opt===q.answer) btn.classList.add("correct"); else if (chosen===opt) btn.classList.add("wrong"); }
+      btn.innerHTML = `<strong>${letters[oi]}.</strong> ${opt}`;
+      btn.addEventListener("click", () => { if (state.quizSubmitted) return; state.quizSelections[q.uid] = opt; renderQuiz(); });
+      wrap.appendChild(btn);
+    });
+    card.appendChild(wrap);
+    if (state.quizSubmitted) card.innerHTML += `<div class="opt-exp"><strong>Explanation:</strong> ${q.exp}</div>`;
+    container.appendChild(card);
+  });
+}
+document.getElementById("submitTestBtn").addEventListener("click", () => {
+  if (state.quizSubmitted) return;
+  let score = 0; state.quizRun.forEach(q => { if (state.quizSelections[q.uid] === q.answer) score++; });
+  state.quizSubmitted = true; document.getElementById("submitTestBtn").disabled = true;
+  const items = getTestItems(); const idx = items.findIndex(x => x.id === state.activeId);
+  state.completed[state.activeId] = true;
+  if (idx+1 > state.unlockedIndex && idx+1 < items.length) state.unlockedIndex = idx+1;
+  saveState();
+  const b = document.getElementById("scoreBanner"); b.classList.remove("hidden");
+  b.innerHTML = `<strong>Score: ${score} / ${state.quizRun.length} (${Math.round(score/state.quizRun.length*100)}%)</strong> &mdash; Marked Tested.`;
+  renderQuiz(); renderSidebar();
+});
+document.getElementById("retryTestBtn").addEventListener("click", () => { const it = getActiveChapter(); buildShuffledTest(it.isFinal ? FINAL_TEST_POOL : it.quiz); });
+applyTheme(); if (state.licenseKey) enterApp(state.licenseKey);
+</script>
+</body>
+</html>
