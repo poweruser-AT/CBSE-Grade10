@@ -5,17 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CBSE-Grade10 — KVS SSM Archive</title>
 <style>
-  :root { --bg:#f4f6fb; --surface:#fff; --surface-2:#eef2f9; --text:#1a2233; --muted:#5a6782; --border:#d8e0ef; --accent:#2563eb; --radius:14px; }
-  [data-theme="dark"] { --bg:#0b1120; --surface:#131c31; --surface-2:#1b2640; --text:#e6ecf8; --muted:#94a3b8; --border:#263554; --accent:#60a5fa; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:28px 20px; }
-  .wrap { max-width:900px; margin:0 auto; }
-  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
-  .btn { border:1px solid var(--border); background:var(--surface); color:var(--text); padding:8px 14px; border-radius:10px; font-weight:600; cursor:pointer; text-decoration:none; font-size:13px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px; text-decoration:none; color:inherit; display:block; }
-  .card:hover { border-color:var(--accent); }
-  .pill { display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background:var(--surface-2); color:var(--accent); margin-bottom:10px; }
+  :root {
+    --bg: #f4f6fb; --surface: #fff; --surface-2: #eef2f9;
+    --text: #1a2233; --muted: #5a6782; --border: #d8e0ef; --accent: #2563eb; --radius: 14px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --surface: #131c31; --surface-2: #1b2640;
+    --text: #e6ecf8; --muted: #94a3b8; --border: #263554; --accent: #60a5fa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 28px 20px; line-height: 1.55; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; text-decoration: none; color: inherit; display: block; }
+  .card:hover { border-color: var(--accent); }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--accent); margin-bottom: 10px; }
+  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -23,41 +30,49 @@
   <div class="top">
     <div>
       <h1 style="margin:0 0 4px;">KVS Student Support Material (SSM)</h1>
-      <p style="margin:0;color:var(--muted);font-size:14px;">Select an academic year to browse available subject modules.</p>
+      <p style="margin:0;color:var(--muted);font-size:14px;">Select an academic year and subject module.</p>
     </div>
     <div style="display:flex;gap:8px;">
       <a class="btn" href="../index.html">&larr; Portal Hub</a>
       <button id="themeToggle" class="btn" type="button">Night</button>
     </div>
   </div>
+
   <div class="grid">
     <a class="card" href="./2026-27/science-index.html">
-      <span class="pill">Current Year • 2026-27</span>
+      <span class="pill">Current Year &bull; 2026-27</span>
       <h2 style="margin:0 0 6px;font-size:18px;">Science SSM (2026-27)</h2>
-      <p style="margin:0;color:var(--muted);font-size:14px;">Course structure, CBSE 2026 solved paper &amp; practice sets.</p>
+      <p style="margin:0;color:var(--muted);font-size:14px;">Course structure, CBSE 2026 solved paper, flashcards &amp; shuffled quizzes.</p>
+    </a>
+    <a class="card" href="./2026-27/math-index.html">
+      <span class="pill">Current Year &bull; 2026-27</span>
+      <h2 style="margin:0 0 6px;font-size:18px;">Mathematics SSM (2026-27)</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px;">Chapters 1&ndash;14 study guides, flashcards, shuffled quizzes &amp; final test.</p>
     </a>
     <a class="card" href="./2025-26/science-index.html">
-      <span class="pill">Past Year • 2025-26</span>
+      <span class="pill">Past Year &bull; 2025-26</span>
       <h2 style="margin:0 0 6px;font-size:18px;">Science SSM (2025-26)</h2>
-      <p style="margin:0;color:var(--muted);font-size:14px;">Chapter question banks, solved papers I–II &amp; unsolved papers I–III.</p>
+      <p style="margin:0;color:var(--muted);font-size:14px;">Chapter question banks, solved papers I&ndash;II &amp; unsolved papers I&ndash;III.</p>
     </a>
   </div>
-</div>
-</div>
-  <footer style="margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;line-height:1.6;">
+
+  <footer>
     <div><strong>Prepared by:</strong> Arvind Thumar &bull; <strong>Exclusively for:</strong> Nishey Thumar</div>
     <div style="margin-top:4px;">
       <strong>Statutory / Educational Note:</strong> This portal is an independent, non-commercial study aid compiled for revision and practice using CBSE/NCERT syllabi and publicly circulated Kendriya Vidyalaya Sangathan (KVS) Student Support Material (SSM). It is not an official publication of CBSE, NCERT, or KVS. Verify dates, marking schemes, and question-paper keys against official circulars before exams.
     </div>
   </footer>
-<script>
+</div>
 <script>
 const btn = document.getElementById("themeToggle");
-btn.addEventListener("click", () => {
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-  btn.textContent = dark ? "Night" : "Day";
-});
+const saved = localStorage.getItem("ssm_theme") || "light";
+function apply(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  btn.textContent = t === "dark" ? "Day" : "Night";
+  localStorage.setItem("ssm_theme", t);
+}
+apply(saved);
+btn.addEventListener("click", () => apply(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 </script>
 </body>
 </html>
