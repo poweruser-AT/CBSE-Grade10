@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CBSE-Grade10 — KVS Science SSM (2025-26)</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --surface: #ffffff; --surface-2: #eef2f9;
+    --text: #1a2233; --muted: #5a6782; --border: #d8e0ef;
+    --accent: #2563eb; --accent-soft: #e8f0fe;
+    --success: #16a34a; --success-soft: #e7f8ed;
+    --warn: #d97706; --warn-soft: #fef3c7;
+    --danger: #dc2626; --danger-soft: #fee2e2;
+    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08); --radius: 14px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --surface: #131c31; --surface-2: #1b2640;
+    --text: #e6ecf8; --muted: #94a3b8; --border: #263554;
+    --accent: #60a5fa; --accent-soft: rgba(96, 165, 250, 0.14);
+    --success: #4ade80; --success-soft: rgba(74, 222, 128, 0.14);
+    --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, 0.15);
+    --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.14);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; }
+  button, input { font-family: inherit; }
+  .hidden { display: none !important; }
+  #watermark { position: fixed; bottom: 10px; right: 16px; font-size: 11px; letter-spacing: 0.06em; color: var(--muted); opacity: 0.45; pointer-events: none; z-index: 50; }
+  .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .gate-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); max-width: 480px; width: 100%; padding: 32px; }
+  .gate-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .key-input { flex: 1; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 15px; font-family: ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+  .btn { border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-warn { background: var(--warn); color: #fff; }
+  .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+  .gate-error { color: var(--danger); font-size: 13px; margin-top: 6px; min-height: 18px; }
+  .app-shell { display: grid; grid-template-columns: 310px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 10px; border-bottom: 1px solid var(--border); }
+  .brand h2 { margin: 0; font-size: 15.5px; }
+  .brand small { color: var(--muted); font-size: 12px; display: block; }
+  .nav-links { display: flex; gap: 10px; padding: 0 6px; font-size: 12px; font-weight: 600; }
+  .nav-links a { color: var(--accent); text-decoration: none; }
+  .progress-box { background: var(--surface-2); padding: 10px 12px; border-radius: 10px; font-size: 12px; }
+  .progress-bar { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
+  .nav-head { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 8px 8px 2px; font-weight: 700; }
+  .chapter-list { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .ch-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--text); text-align: left; cursor: pointer; font-size: 12.5px; width: 100%; }
+  .ch-item:hover { background: var(--surface-2); }
+  .ch-item.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .ch-status { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; white-space: nowrap; font-weight: 600; }
+  .st-done { background: var(--success-soft); color: var(--success); }
+  .st-pending { background: var(--warn-soft); color: var(--warn); }
+  .st-locked { background: var(--surface-2); color: var(--muted); }
+  .sidebar-footer { border-top: 1px solid var(--border); padding-top: 12px; }
+  .main { padding: 24px 32px 60px; max-width: 980px; width: 100%; margin: 0 auto; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .topbar h1 { margin: 0; font-size: 24px; }
+  .topbar .subtitle { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tab { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-weight: 600; font-size: 13.5px; }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .section-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 16px; }
+  .section-card h3 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .b-rules { background: var(--accent-soft); color: var(--accent); }
+  .b-traps { background: var(--danger-soft); color: var(--danger); }
+  .b-work { background: var(--success-soft); color: var(--success); }
+  .b-qb { background: var(--warn-soft); color: var(--warn); }
+  .section-card ul { margin: 6px 0 0 18px; padding: 0; }
+  .section-card li { margin-bottom: 8px; font-size: 14.5px; }
+  .work-item, .qb-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-top: 10px; }
+  .qb-box summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .qb-box p { margin: 8px 0 0; font-size: 14px; }
+  .flashcard-stage { perspective: 1100px; margin-bottom: 16px; }
+  .flashcard { position: relative; width: 100%; min-height: 250px; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.22,.61,.36,1); cursor: pointer; }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .card-face { position: absolute; inset: 0; backface-visibility: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-back { transform: rotateY(180deg); }
+  .card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+  .card-front-text { font-size: 20px; font-weight: 600; margin: 18px 0; }
+  .card-back-text { font-size: 15.5px; margin: 12px 0; }
+  .card-hint { font-size: 12px; color: var(--muted); }
+  .card-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .bridge-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin-top: 16px; }
+  .bridge-box summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 14px; }
+  .bridge-box p { font-size: 14px; margin: 10px 0 0; }
+  .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 14px; }
+  .quiz-q { font-size: 16.5px; font-weight: 600; margin: 0 0 12px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn { text-align: left; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 14px; }
+  .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-soft); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .opt-exp { margin-top: 10px; font-size: 13px; color: var(--muted); padding-top: 8px; border-top: 1px dashed var(--border); }
+  .score-banner { background: var(--success-soft); border: 1px solid var(--success); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); max-width: 460px; width: 100%; padding: 26px; }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+  @media (max-width: 860px) { .app-shell { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } .main { padding: 18px 16px 60px; } }
+</style>
+</head>
+<body>
+<div id="watermark" class="hidden"></div>
+<section id="licenseGate" class="gate-wrap">
+  <div class="gate-card">
+    <span class="gate-badge">KVS SSM 2025-26 • Past Year Archive</span>
+    <h1 style="margin:0 0 8px;font-size:24px;">Fundamentals, Flashcards &amp; Tests</h1>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:14px;">Enter your 12-character alphanumeric license key to activate this device.</p>
+    <div class="input-row">
+      <input id="licenseInput" class="key-input" maxlength="14" placeholder="XXXX-XXXX-XXXX" autocomplete="off" />
+      <button id="activateBtn" class="btn btn-primary" type="button">Activate</button>
+    </div>
+    <button id="genKeyBtn" class="btn btn-secondary btn-sm" type="button">Generate Demo 12-Char Key</button>
+    <div id="gateError" class="gate-error"></div>
+  </div>
+</section>
+<div id="appShell" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div><h2>SSM Science 2025-26</h2><small>Ch. 1-13 + Final + Papers</small></div>
+      <button id="themeBtn" class="btn btn-secondary btn-sm" type="button">Night</button>
+    </div>
+    <div class="nav-links">
+      <a href="../index.html">&larr; SSM Year Hub</a>
+      <a href="../../index.html">&larr; Portal Hub</a>
+    </div>
+    <div class="progress-box">
+      <div style="display:flex;justify-content:space-between;"><span>Tests Completed</span><strong id="progressText">0 / 14</strong></div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    </div>
+    <div id="chapterList" class="chapter-list"></div>
+    <div class="sidebar-footer">
+      <button id="releaseBtn" class="btn btn-secondary btn-sm" type="button">Release / Deactivate This Device</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div><h1 id="viewTitle">Chapter 1</h1><div id="viewSubtitle" class="subtitle"></div></div>
+      <div id="nextBtnWrap"></div>
+    </div>
+    <div id="tabsBar" class="tabs">
+      <button class="tab active" data-tab="guide" type="button">Study Guide &amp; Numericals</button>
+      <button class="tab" data-tab="qbank" type="button">Question Bank</button>
+      <button class="tab" data-tab="flashcards" type="button">Flashcards</button>
+      <button class="tab" data-tab="test" type="button">Self-Test Quiz (Shuffled)</button>
+    </div>
+    <section id="guideView">
+      <div class="section-card"><h3><span class="badge b-rules">Core Rules &amp; Formulas</span> Definitions &amp; Conditions of Use</h3><ul id="rulesList"></ul></div>
+      <div class="section-card"><h3><span class="badge b-traps">Board Traps &amp; Edge Cases</span> Common Mistakes to Avoid</h3><ul id="trapsList"></ul></div>
+      <div class="section-card"><h3><span class="badge b-work">Worked Archetypes &amp; Numericals</span> Step-by-Step Solutions</h3><div id="workedList"></div></div>
+      <details class="bridge-box"><summary>Light JEE Bridge (Optional Class 11-12 Connection)</summary><p id="bridgeTextGuide"></p></details>
+    </section>
+    <section id="qbankView" class="hidden">
+      <div class="section-card"><h3><span class="badge b-qb">Chapter Question Bank</span> Key Board &amp; SSM Questions</h3><div id="qbankList"></div></div>
+    </section>
+    <section id="papersView" class="hidden"><div id="papersContainer"></div></section>
+    <section id="flashcardsView" class="hidden">
+      <div class="flashcard-stage">
+        <div id="flashcard" class="flashcard" role="button" tabindex="0">
+          <div class="card-face card-front"><span id="cardLabelFront" class="card-label"></span><div id="cardFrontText" class="card-front-text"></div><span class="card-hint">Click to flip</span></div>
+          <div class="card-face card-back"><span id="cardLabelBack" class="card-label"></span><div id="cardBackText" class="card-back-text"></div><span class="card-hint">Click again to return</span></div>
+        </div>
+      </div>
+      <div class="card-controls">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="prevCardBtn" class="btn btn-secondary btn-sm" type="button">&larr; Prev</button>
+          <span id="cardCounter" style="font-size:13px;color:var(--muted);font-weight:600;"></span>
+          <button id="nextCardBtn" class="btn btn-secondary btn-sm" type="button">Next &rarr;</button>
+        </div>
+        <button id="flipBtn" class="btn btn-primary btn-sm" type="button">Flip Card</button>
+      </div>
+      <details class="bridge-box"><summary>Light JEE Bridge (Optional Class 11-12 Connection)</summary><p id="bridgeTextCards"></p></details>
+    </section>
+    <section id="testView" class="hidden">
+      <div id="scoreBanner" class="score-banner hidden"></div>
+      <div id="quizContainer"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button id="submitTestBtn" class="btn btn-primary" type="button">Submit Test</button>
+        <button id="retryTestBtn" class="btn btn-secondary" type="button">Reshuffle &amp; Retry Test</button>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="overrideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 style="margin:0 0 10px;font-size:19px;color:var(--warn);">&#9888;&#65039; Chapter Test Not Completed</h3>
+    <p id="overrideMsg"></p>
+    <div class="modal-actions">
+      <button id="modalTakeTestBtn" class="btn btn-primary" type="button">Take Current Test</button>
+      <button id="modalProceedBtn" class="btn btn-warn" type="button">Proceed Anyway (Override)</button>
+    </div>
+  </div>
+</div>
+<script>
+const STORAGE_PREFIX = "g10_ssm_2526";
+const CHAPTERS = [{"id": "ch1", "title": "Ch 1: Chemical Reactions & Equations", "subtitle": "KVS SSM 2026-27 \u2022 Balancing, redox, corrosion, numericals & Q-Bank", "rules": ["<strong>Conservation of Mass:</strong> Total atoms of each element on LHS = RHS; balance using coefficients only.", "<strong>Exothermic vs Endothermic:</strong> Exothermic releases heat (respiration, CaO+H<sub>2</sub>O); endothermic absorbs heat (photosynthesis, thermal decomposition).", "<strong>Redox &amp; Agents:</strong> Oxidation = gain of O / loss of H; Reduction = loss of O / gain of H. MnO<sub>2</sub> + 4HCl &rarr; MnCl<sub>2</sub> + 2H<sub>2</sub>O + Cl<sub>2</sub> (MnO<sub>2</sub> reduced, HCl oxidised)."], "traps": ["<strong>Electrolysis of water:</strong> H<sub>2</sub> at cathode has <em>twice</em> the volume of O<sub>2</sub> at anode.", "<strong>Copper heating:</strong> 2Cu + O<sub>2</sub> &rarr; 2CuO (black); reversed by passing H<sub>2</sub> gas over heated CuO."], "worked": [{"q": "1. Heating 2 g FeSO<sub>4</sub> crystals in a dry tube.", "sol": "Green &rarr; white (water loss) &rarr; reddish-brown Fe<sub>2</sub>O<sub>3</sub> + SO<sub>2</sub> + SO<sub>3</sub> (thermal decomposition)."}, {"q": "2. Numerical: Moles of MgO from 3 mol Mg in 2Mg + O<sub>2</sub> &rarr; 2MgO:", "sol": "1:1 ratio &rarr; <strong>3 mol MgO</strong>."}], "qbank": [{"type": "Review 1M", "q": "KI + Pb(NO<sub>3</sub>)<sub>2</sub> balanced equation?", "a": "<strong>2KI + Pb(NO<sub>3</sub>)<sub>2</sub> &rarr; PbI<sub>2</sub>(&darr; yellow) + 2KNO<sub>3</sub></strong>."}, {"type": "3M Board", "q": "Why does CuSO<sub>4</sub> turn light green when an iron nail is dipped?", "a": "Fe is more reactive than Cu and displaces it: Fe + CuSO<sub>4</sub> &rarr; FeSO<sub>4</sub> + Cu."}], "cards": [{"label": "Patina", "front": "Greenish coating on copper in moist air?", "back": "Basic copper carbonate / hydroxide mixture (patina)."}, {"label": "Silver", "front": "Black coating on silver articles?", "back": "Silver sulphide (Ag<sub>2</sub>S)."}], "bridge": "Stoichiometry, limiting reagents, and oxidation states carry directly into Class 11 physical chemistry.", "quiz": [{"q": "In MnO<sub>2</sub> + 4HCl &rarr; MnCl<sub>2</sub> + 2H<sub>2</sub>O + Cl<sub>2</sub>, reducing agent is:", "options": ["HCl", "MnO<sub>2</sub>", "MnCl<sub>2</sub>", "H<sub>2</sub>O"], "answer": "HCl", "exp": "HCl loses hydrogen to form Cl<sub>2</sub>."}, {"q": "Heating 2 g FeSO<sub>4</sub> gives:", "options": ["Fe<sub>2</sub>O<sub>3</sub> + SO<sub>2</sub> + SO<sub>3</sub>", "FeO + SO<sub>2</sub>", "Fe<sub>3</sub>O<sub>4</sub> + O<sub>2</sub>", "Fe + SO<sub>3</sub>"], "answer": "Fe<sub>2</sub>O<sub>3</sub> + SO<sub>2</sub> + SO<sub>3</sub>", "exp": "Thermal decomposition."}]}, {"id": "ch2", "title": "Ch 2: Acids, Bases & Salts", "subtitle": "KVS SSM 2026-27 \u2022 pH, indicators, chlor-alkali, salts & Q-Bank", "rules": ["<strong>pH Scale:</strong> &lt;7 acidic, 7 neutral, &gt;7 basic; tooth decay below 5.5; acid rain below 5.6.", "<strong>Chlor-Alkali:</strong> 2NaCl(aq) + 2H<sub>2</sub>O &rarr; 2NaOH + Cl<sub>2</sub> (anode) + H<sub>2</sub> (cathode).", "<strong>Key Salts:</strong> Bleaching powder (CaOCl<sub>2</sub>), Baking soda (NaHCO<sub>3</sub>), Washing soda (Na<sub>2</sub>CO<sub>3</sub>&middot;10H<sub>2</sub>O), POP (CaSO<sub>4</sub>&middot;&frac{1}{2}H<sub>2</sub>O)."], "traps": ["<strong>Baking powder vs soda:</strong> Baking powder has a mild edible acid (tartaric acid) to prevent bitter Na<sub>2</sub>CO<sub>3</sub> taste.", "<strong>Dilution:</strong> Always add acid to water with stirring."], "worked": [{"q": "1. Water of crystallisation in FeSO<sub>4</sub>&middot;7H<sub>2</sub>O:", "sol": "<strong>7 water molecules</strong> per formula unit."}, {"q": "2. Numerical: [H<sup>+</sup>] ratio between pH 6 and pH 8:", "sol": "<strong>100&times;</strong> higher at pH 6."}], "qbank": [{"type": "Review 1M", "q": "Salt X with 7 H<sub>2</sub>O molecules?", "a": "<strong>FeSO<sub>4</sub> (ferrous sulphate heptahydrate)</strong>."}, {"type": "3M Board", "q": "Why is CO<sub>2</sub> used in soda-acid fire extinguishers?", "a": "Forms a non-combustible blanket cutting off O<sub>2</sub> supply."}], "cards": [{"label": "POP", "front": "Temperature to prepare POP from gypsum?", "back": "373 K (100&deg;C)."}, {"label": "Olfactory", "front": "Indicator usable by visually impaired students?", "back": "Vanilla essence / onion / clove oil."}], "bridge": "Logarithmic pH, buffers, and volumetric titrations expand in Class 11-12.", "quiz": [{"q": "Salt with 7 molecules of water of crystallisation:", "options": ["FeSO<sub>4</sub>", "CuSO<sub>4</sub>", "Na<sub>2</sub>CO<sub>3</sub>", "CaSO<sub>4</sub>"], "answer": "FeSO<sub>4</sub>", "exp": "FeSO<sub>4</sub>&middot;7H<sub>2</sub>O."}, {"q": "Olfactory indicator for visually impaired students:", "options": ["Vanilla essence", "Turmeric", "Methyl orange", "Litmus"], "answer": "Vanilla essence", "exp": "Odour changes in acid/base."}]}, {"id": "ch3", "title": "Ch 3: Metals & Non-metals", "subtitle": "KVS SSM 2026-27 \u2022 Reactivity, ionic bonding, metallurgy & alloys", "rules": ["<strong>Amphoteric Oxides:</strong> Al<sub>2</sub>O<sub>3</sub> and ZnO react with both acids and bases.", "<strong>Metallurgy:</strong> Roasting (sulphide + O<sub>2</sub>), Calcination (carbonate, limited/no O<sub>2</sub>), Electrolytic reduction (K, Na, Ca, Mg, Al)."], "traps": ["<strong>Solid ionic salts:</strong> Non-conducting in solid state; conduct when molten or aqueous.", "<strong>HNO<sub>3</sub>:</strong> Strong oxidising agent; generally does not evolve H<sub>2</sub> with metals."], "worked": [{"q": "1. Pure gold in 48 g of 22K gold:", "sol": "48 &times; 22/24 = <strong>44 g</strong>."}, {"q": "2. Oxide of Ca &amp; Mg extraction:", "sol": "<strong>Electrolytic reduction</strong> of molten chlorides."}], "qbank": [{"type": "Review 1M", "q": "Metals from molten chlorides by electrolysis?", "a": "<strong>Calcium and magnesium</strong> (plus Na, K, Al)."}, {"type": "2M Board", "q": "Why does calcium float in cold water?", "a": "H<sub>2</sub> bubbles stick to the metal surface."}], "cards": [{"label": "Alloy", "front": "Solder composition?", "back": "Lead (Pb) and Tin (Sn)."}, {"label": "Anode Mud", "front": "What is anode mud in Cu refining?", "back": "Insoluble impurities settling below the anode."}], "bridge": "Electrochemical series and thermodynamics support Class 12 electrochemistry.", "quiz": [{"q": "Poor conductor of electricity among Pb, Cu, Ag, Al:", "options": ["Pb", "Cu", "Ag", "Al"], "answer": "Pb", "exp": "Lead is a relatively poor conductor."}, {"q": "Element that floats on reacting with water:", "options": ["Calcium", "Potassium", "Sodium", "Iron"], "answer": "Calcium", "exp": "H<sub>2</sub> bubbles stick to Ca."}]}, {"id": "ch4", "title": "Ch 4: Carbon & its Compounds", "subtitle": "KVS SSM 2026-27 \u2022 Catenation, nomenclature, reactions & soaps", "rules": ["<strong>Homologous Series:</strong> Alkanes C<sub>n</sub>H<sub>2n+2</sub>, Alkenes C<sub>n</sub>H<sub>2n</sub>, Alkynes C<sub>n</sub>H<sub>2n&minus;2</sub>; step = CH<sub>2</sub> (14 u).", "<strong>Key Reactions:</strong> Dehydration (ethanol &rarr; ethene at 443 K), esterification, saponification, hydrogenation (Ni/Pd)."], "traps": ["<strong>C<sub>7</sub>H<sub>14</sub>:</strong> Belongs to alkenes (C<sub>n</sub>H<sub>2n</sub>), unlike C<sub>4</sub>H<sub>10</sub>, C<sub>6</sub>H<sub>14</sub>, C<sub>10</sub>H<sub>22</sub> (alkanes)."], "worked": [{"q": "1. Molar mass of ethene (C<sub>2</sub>H<sub>4</sub>):", "sol": "2(12) + 4(1) = <strong>28 u</strong>."}, {"q": "2. Denatured alcohol additives:", "sol": "Methanol, pyridine, copper sulphate."}], "qbank": [{"type": "Review 1M", "q": "Odd one out: C<sub>4</sub>H<sub>10</sub>, C<sub>6</sub>H<sub>14</sub>, C<sub>7</sub>H<sub>14</sub>, C<sub>10</sub>H<sub>22</sub>?", "a": "<strong>C<sub>7</sub>H<sub>14</sub></strong> (alkene; others are alkanes)."}], "cards": [{"label": "Vinegar", "front": "Composition of vinegar?", "back": "5-8% ethanoic acid in water."}, {"label": "Scum", "front": "Why does soap form scum in hard water?", "back": "Reacts with Ca<sup>2+</sup>/Mg<sup>2+</sup> salts to form insoluble precipitate."}], "bridge": "IUPAC nomenclature and reaction mechanisms expand in Class 11-12 organic chemistry.", "quiz": [{"q": "Which hydrocarbon belongs to a different homologous series?", "options": ["C<sub>7</sub>H<sub>14</sub>", "C<sub>4</sub>H<sub>10</sub>", "C<sub>6</sub>H<sub>14</sub>", "C<sub>10</sub>H<sub>22</sub>"], "answer": "C<sub>7</sub>H<sub>14</sub>", "exp": "Alkene vs alkanes."}, {"q": "Functional group for aldehyde is:", "options": ["&minus;CHO", "&minus;COOH", "&gt;C=O", "&minus;OH"], "answer": "&minus;CHO", "exp": "Aldehyde group."}]}, {"id": "ch5", "title": "Ch 5: Life Processes", "subtitle": "KVS SSM 2026-27 \u2022 Nutrition, respiration, circulation & excretion", "rules": ["<strong>Double Circulation:</strong> Pulmonary (heart &harr; lungs) + Systemic (heart &harr; body) prevents mixing of oxygenated/deoxygenated blood.", "<strong>Excretion:</strong> Nephron (Bowman's capsule + tubule); plants excrete gases via stomata/lenticels."], "traps": ["<strong>Left vs Right Ventricle:</strong> Left ventricle has thicker walls to pump blood to the whole body."], "worked": [{"q": "1. Muscle cramps cause:", "sol": "<strong>Lactic acid</strong> accumulation from anaerobic breakdown."}, {"q": "2. Low platelet count risk:", "sol": "Impaired clotting / <strong>uncontrolled bleeding</strong>."}], "qbank": [{"type": "Review 1M", "q": "Why do desert plants do daytime Calvin steps without opening stomata?", "a": "Stomata stay closed at day to prevent transpiration water loss; CO<sub>2</sub> is fixed at night."}], "cards": [{"label": "Trypsin &amp; Lipase", "front": "Substrates of trypsin and lipase?", "back": "Trypsin: proteins; Lipase: emulsified fats."}, {"label": "Dialysis", "front": "Key physical process in haemodialysis?", "back": "Diffusion across a semi-permeable membrane."}], "bridge": "Cardiac haemodynamics and renal physiology connect to Class 11 biology.", "quiz": [{"q": "Trypsin and lipase digest:", "options": ["Proteins and emulsified fats", "Fats and proteins", "Starch and fats", "Proteins and starch"], "answer": "Proteins and emulsified fats", "exp": "Pancreatic enzymes."}, {"q": "Structure in leaf mainly for gas exchange:", "options": ["Stomata", "Xylem", "Phloem", "Cuticle"], "answer": "Stomata", "exp": "Guard cells regulate stomatal pores."}]}, {"id": "ch6", "title": "Ch 6: Control & Coordination", "subtitle": "KVS SSM 2026-27 \u2022 Neurons, brain, phytohormones & glands", "rules": ["<strong>Brain:</strong> Cerebrum (voluntary/thinking), Cerebellum (posture &amp; balance), Medulla (BP, salivation, vomiting).", "<strong>Phytohormones:</strong> Auxin (phototropism), Gibberellin (stem growth), Cytokinin (cell division), ABA (inhibits/wilting), Ethylene (ripening)."], "traps": ["<strong>Reflex arc:</strong> Spinal cord mediates rapid reflex actions without waiting for conscious thought."], "worked": [{"q": "1. Master gland:", "sol": "<strong>Pituitary gland</strong> (secretes growth hormone)."}, {"q": "2. Iodised salt reason:", "sol": "Iodine is needed for <strong>thyroxine</strong> synthesis (prevents goitre)."}], "qbank": [{"type": "Review 1M", "q": "Part of neuron carrying impulse away from cell body?", "a": "<strong>Axon</strong>."}], "cards": [{"label": "Synapse", "front": "Gap between two neurons?", "back": "Synapse."}, {"label": "Insulin", "front": "Hormone regulating blood sugar?", "back": "Insulin (pancreas)."}], "bridge": "Action potentials and endocrine feedback loops expand in Class 11.", "quiz": [{"q": "Precision of voluntary actions &amp; posture is controlled by:", "options": ["Cerebellum", "Cerebrum", "Medulla", "Pons"], "answer": "Cerebellum", "exp": "Hind-brain balance centre."}, {"q": "Growth inhibitor causing leaf wilting:", "options": ["Abscisic acid", "Auxin", "Gibberellin", "Cytokinin"], "answer": "Abscisic acid", "exp": "Stress hormone in plants."}]}, {"id": "ch7", "title": "Ch 7: How do Organisms Reproduce?", "subtitle": "KVS SSM 2026-27 \u2022 Asexual, flowering plants, humans & contraception", "rules": ["<strong>Post-fertilisation:</strong> Ovule &rarr; seed; Ovary &rarr; fruit; Zygote &rarr; embryo.", "<strong>Contraception:</strong> Barrier (condoms \u2014 also reduce STDs), IUD (Copper-T), Surgical (vasectomy, tubectomy)."], "traps": ["<strong>Amoeba vs Leishmania:</strong> Both binary fission, but Leishmania divides in a definite orientation (flagellum)."], "worked": [{"q": "1. Banana propagation:", "sol": "Vegetative propagation (seedless/sterile triploid cultivars)."}, {"q": "2. Chromosome count:", "sol": "Gamete (23) + Gamete (23) &rarr; Zygote (46)."}], "qbank": [{"type": "Board 2026", "q": "Statement for Spirogyra, Leishmania and Hydra?", "a": "<strong>(D) They reproduce asexually.</strong>"}], "cards": [{"label": "Double Fertilisation", "front": "Two fusions in angiosperms?", "back": "Male gamete + egg (zygote) and male gamete + polar nuclei (endosperm)."}, {"label": "Fertilisation Site", "front": "Where does human fertilisation occur?", "back": "Fallopian tube (oviduct)."}], "bridge": "Gametogenesis and reproductive health extend into Class 12.", "quiz": [{"q": "Correct statement for Spirogyra, Leishmania and Hydra:", "options": ["They reproduce asexually", "They are unicellular", "They are multicellular", "They reproduce sexually"], "answer": "They reproduce asexually", "exp": "All three use asexual modes."}, {"q": "Part developing into fruit after fertilisation:", "options": ["Ovary", "Ovule", "Petal", "Style"], "answer": "Ovary", "exp": "Ovary &rarr; fruit; ovule &rarr; seed."}]}, {"id": "ch8", "title": "Ch 8: Heredity", "subtitle": "KVS SSM 2026-27 \u2022 Mendel's laws, crosses & sex determination", "rules": ["<strong>Monohybrid F<sub>2</sub>:</strong> 3:1 phenotype; 1:2:1 genotype.", "<strong>Dihybrid F<sub>2</sub>:</strong> 9:3:3:1 phenotype (independent assortment).", "<strong>Sex Determination:</strong> Father's X or Y determines child's sex (50:50)."], "traps": ["<strong>Acquired traits:</strong> Not inherited in DNA (e.g., muscle build, scars)."], "worked": [{"q": "1. F<sub>2</sub> dwarf % in TT &times; tt selfing:", "sol": "<strong>25%</strong> (1/4)."}, {"q": "2. Human sex chromosome pair:", "sol": "23rd pair (XY male, XX female)."}], "qbank": [{"type": "Review 1M", "q": "Sperm with Y fertilising egg gives?", "a": "<strong>XY combination (Male)</strong>."}], "cards": [{"label": "Dominance", "front": "Why are all F<sub>1</sub> tall in TT &times; tt?", "back": "Tallness (T) is dominant over dwarfness (t)."}, {"label": "Autosomes", "front": "Number of autosome pairs in humans?", "back": "22 pairs (out of 23 pairs)."}], "bridge": "Mendelian probability and linkage lead into Class 12 genetics.", "quiz": [{"q": "Human sex determination depends on:", "options": ["X or Y from father", "X or Y from mother", "Autosomes", "Temperature"], "answer": "X or Y from father", "exp": "Mother always contributes X."}, {"q": "F<sub>2</sub> dwarf percentage in monohybrid cross:", "options": ["25%", "50%", "75%", "100%"], "answer": "25%", "exp": "3 tall : 1 dwarf."}]}, {"id": "ch9", "title": "Ch 9: Light - Reflection & Refraction", "subtitle": "KVS SSM 2026-27 \u2022 Mirrors, lenses, refractive index & numericals", "rules": ["<strong>Mirror:</strong> 1/f = 1/v + 1/u; m = &minus;v/u = h'/h; R = 2f.", "<strong>Lens:</strong> 1/f = 1/v &minus; 1/u; m = v/u = h'/h; P = 1/f (m) = 100/f (cm)."], "traps": ["<strong>Same size real image in convex lens:</strong> Object at 2F (&minus;30 cm &rarr; +30 cm for f = 15 cm)."], "worked": [{"q": "1. Convex lens f = +15 cm, u = &minus;25 cm, h = 10 cm:", "sol": "v = <strong>+37.5 cm</strong>, h' = <strong>&minus;15 cm</strong> (real, inverted, magnified)."}, {"q": "2. Speed of light in glass (n = 1.5):", "sol": "<strong>2.0 &times; 10<sup>8</sup> m/s</strong>."}], "qbank": [{"type": "Board 2026", "q": "Convex lens f = 15 cm, same-size real image u and v?", "a": "<strong>&minus;30 cm and +30 cm</strong>."}], "cards": [{"label": "Magnification +3", "front": "Concave mirror with m = +3 gives?", "back": "Virtual, erect, magnified image behind mirror."}, {"label": "Snell's Law", "front": "Formula for refractive index?", "back": "n = c/v = sin i / sin r."}], "bridge": "Lensmaker's equation and wave optics build on ray sign conventions.", "quiz": [{"q": "Convex lens f = 15 cm, same-size real image at:", "options": ["u = -30 cm, v = +30 cm", "u = -15 cm, v = +15 cm", "u = -30 cm, v = -30 cm", "u = -15 cm, v = -15 cm"], "answer": "u = -30 cm, v = +30 cm", "exp": "Object at 2F forms image at 2F."}, {"q": "Speed of light in glass (n = 1.5):", "options": ["2&times;10<sup>8</sup> m/s", "4.5&times;10<sup>8</sup> m/s", "1.5&times;10<sup>8</sup> m/s", "3&times;10<sup>8</sup> m/s"], "answer": "2&times;10<sup>8</sup> m/s", "exp": "c/n."}]}, {"id": "ch10", "title": "Ch 10: The Human Eye & Colourful World", "subtitle": "KVS SSM 2026-27 \u2022 Defects, prism, dispersion & scattering", "rules": ["<strong>Myopia:</strong> Image in front of retina; concave lens.", "<strong>Hypermetropia:</strong> Image behind retina; convex lens.", "<strong>Presbyopia:</strong> Bifocal lens."], "traps": ["<strong>Rainbow condition:</strong> Observer's back must be towards the Sun."], "worked": [{"q": "1. Cannot read closer than 1 m:", "sol": "<strong>Hypermetropia</strong>; convex lens."}], "qbank": [{"type": "Review 1M", "q": "Why is red used for danger signals?", "a": "Longest wavelength &rarr; least scattering in air/fog."}], "cards": [{"label": "Iris", "front": "Part controlling pupil size?", "back": "Iris."}, {"label": "Newton", "front": "Inverted second prism experiment proves?", "back": "Spectrum recombines into white light."}], "bridge": "Chromatic aberration and resolving power extend these concepts.", "quiz": [{"q": "Looking at a very close object:", "options": ["Ciliary muscles contract, lens thickens", "Ciliary muscles relax, lens thins", "Pupil closes completely", "Retina shifts"], "answer": "Ciliary muscles contract, lens thickens", "exp": "Accommodation."}, {"q": "Danger signals use red light because:", "options": ["Scatters least", "Scatters most", "Shortest wavelength", "Highest speed"], "answer": "Scatters least", "exp": "Visible from far away."}]}, {"id": "ch11", "title": "Ch 11: Electricity", "subtitle": "KVS SSM 2026-27 \u2022 Ohm's law, resistivity, combinations & Joule heating", "rules": ["<strong>Ohm's Law:</strong> V = IR; R = &rho;l/A (&Omega;&middot;m).", "<strong>Combinations:</strong> Series R<sub>s</sub> = &Sigma;R; Parallel 1/R<sub>p</sub> = &Sigma;(1/R).", "<strong>Power &amp; Heat:</strong> P = VI = I<sup>2</sup>R = V<sup>2</sup>/R; H = I<sup>2</sup>Rt; 1 kWh = 3.6&times;10<sup>6</sup> J."], "traps": ["<strong>Resistivity:</strong> Independent of length/area; depends only on material &amp; temperature."], "worked": [{"q": "1. 3 &Omega;, 4 &Omega;, 6 &Omega; in parallel:", "sol": "R<sub>p</sub> = <strong>4/3 &Omega;</strong> (1.33 &Omega;)."}, {"q": "2. 220 V, 0.5 A bulb power:", "sol": "<strong>110 W</strong>."}], "qbank": [{"type": "Review 5", "q": "Wire L = 2 m, A = 2&times;10<sup>&minus;6</sup> m<sup>2</sup>, R = 4 &Omega;. Find &rho;:", "a": "&rho; = RA/L = <strong>4 &times; 10<sup>&minus;6</sup> &Omega;&middot;m</strong>."}], "cards": [{"label": "Tungsten", "front": "Melting point of tungsten filament?", "back": "About 3380&deg;C."}, {"label": "1 C", "front": "Electrons in 1 coulomb charge?", "back": "6.25 &times; 10<sup>18</sup> electrons."}], "bridge": "Kirchhoff's rules and EMF build on these circuit laws.", "quiz": [{"q": "220 V, 0.5 A bulb power is:", "options": ["110 W", "440 W", "220 W", "55 W"], "answer": "110 W", "exp": "P = VI."}, {"q": "Ideal voltmeter has:", "options": ["Infinite resistance", "Zero resistance", "1 &Omega;", "Negative resistance"], "answer": "Infinite resistance", "exp": "Draws negligible current."}]}, {"id": "ch12", "title": "Ch 12: Magnetic Effects of Electric Current", "subtitle": "KVS SSM 2026-27 \u2022 Field lines, rules, solenoid & domestic circuits", "rules": ["<strong>Rules:</strong> Right-hand thumb rule (field around wire); Fleming's left-hand rule (force on conductor).", "<strong>Domestic Mains:</strong> 220 V, 50 Hz; Live (red), Neutral (black), Earth (green); 5 A &amp; 15 A circuits."], "traps": ["<strong>Electron vs Current:</strong> Force on negative electron is opposite to conventional current."], "worked": [{"q": "1. 2 kW oven on 220 V:", "sol": "I &approx; <strong>9.1 A</strong> &gt; 5 A &rarr; cannot run safely on 5 A socket."}], "qbank": [{"type": "Board 2026", "q": "Point X, Y, Z near straight wire (X closest): max field?", "a": "<strong>Point X</strong> (B &prop; 1/r)."}], "cards": [{"label": "Tesla", "front": "SI unit of magnetic field?", "back": "Tesla (T)."}, {"label": "Short Circuit", "front": "Cause of short circuit?", "back": "Direct contact of live and neutral wires."}], "bridge": "Lorentz force and electromagnetic induction expand in Class 12.", "quiz": [{"q": "Domestic AC frequency in India:", "options": ["50 Hz", "60 Hz", "100 Hz", "0 Hz"], "answer": "50 Hz", "exp": "220 V, 50 Hz."}, {"q": "Inside a bar magnet, field lines go from:", "options": ["South to North", "North to South", "East to West", "Radial"], "answer": "South to North", "exp": "Closed loops."}]}, {"id": "ch13", "title": "Ch 13: Our Environment", "subtitle": "KVS SSM 2026-27 \u2022 Ecosystems, 10% law, ozone & waste", "rules": ["<strong>10% Law:</strong> Proposed by Raymond Lindeman; ~10% energy transfers up each trophic level.", "<strong>Ozone:</strong> O<sub>2</sub> + UV &rarr; O + O; O + O<sub>2</sub> &rarr; O<sub>3</sub>; depleted by CFCs."], "traps": ["<strong>Energy Pyramid:</strong> Always upright."], "worked": [{"q": "1. 10,000 J producer &rarr; secondary consumer:", "sol": "<strong>100 J</strong> (10,000 &rarr; 1,000 &rarr; 100)."}], "qbank": [{"type": "Review 1", "q": "Effect if all decomposers vanish?", "a": "Nutrient recycling stops; dead matter accumulates."}], "cards": [{"label": "Biomagnification", "front": "Highest pesticide concentration occurs at?", "back": "Top carnivore/predator."}, {"label": "Non-biodegradable", "front": "Examples of non-biodegradable waste?", "back": "Plastics, polythene, synthetic cans."}], "bridge": "Ecological energetics connects to Class 12 ecology.", "quiz": [{"q": "10,000 J producer &rarr; secondary consumer gets:", "options": ["100 J", "1,000 J", "10 J", "1 J"], "answer": "100 J", "exp": "10% rule applied twice."}, {"q": "10% law was proposed by:", "options": ["Raymond Lindeman", "Gregor Mendel", "Charles Darwin", "Oersted"], "answer": "Raymond Lindeman", "exp": "Ecological energetics."}]}];
+const PAPERS = [{"id": "p25_s1", "title": "Solved Question Paper-I (2025-26)", "sections": [{"name": "Highlights", "items": ["Thermal decomposition: CaCO<sub>3</sub>.", "I = 10 A, t = 120 s &rarr; 1200 C (7.5&times;10<sup>21</sup> e<sup>&minus;</sup>).", "Concave lens f = &minus;30 cm, v = &minus;15 cm &rarr; u = &minus;30 cm."]}]}, {"id": "p25_s2", "title": "Solved Question Paper-II (2025-26)", "sections": [{"name": "Highlights", "items": ["5 V, 500 mA bulb &rarr; 2.5 W, 10 &Omega;.", "6 &Omega; folded wire &rarr; 1.5 &Omega;."]}]}, {"id": "p25_u1", "title": "Unsolved Practice Papers I\u2013III", "sections": [{"name": "Self-Assessment", "items": ["Mirror m = &minus;1 at C.", "5 resistors of 1/5 &Omega; in series = 1 &Omega;.", "Myopia far point 80 cm &rarr; &minus;1.25 D."]}]}];
+const FINAL_TEST_POOL = [{"q": "[Ch 1] Balancing MnO<sub>2</sub> + xHCl &rarr; MnCl<sub>2</sub> + yH<sub>2</sub>O + zCl<sub>2</sub> gives x,y,z:", "options": ["4, 2, 1", "4, 1, 2", "2, 2, 1", "6, 2, 2"], "answer": "4, 2, 1", "exp": "Balanced redox equation."}, {"q": "[Ch 2] Milk of magnesia is:", "options": ["Mg(OH)<sub>2</sub>", "NaOH", "CaO", "KOH"], "answer": "Mg(OH)<sub>2</sub>", "exp": "Mild antacid."}, {"q": "[Ch 3] Roasting applies to:", "options": ["Sulphide ores", "Carbonate ores", "Chlorides", "Nitrates"], "answer": "Sulphide ores", "exp": "Excess air."}, {"q": "[Ch 4] Ester + NaOH gives:", "options": ["Soap + Alcohol", "Acid + Alkene", "Alkane + H<sub>2</sub>", "CO<sub>2</sub> + H<sub>2</sub>O"], "answer": "Soap + Alcohol", "exp": "Saponification."}, {"q": "[Ch 5] Pulmonary vein carries:", "options": ["Oxygenated blood", "Deoxygenated blood", "Lymph", "Urine"], "answer": "Oxygenated blood", "exp": "Lungs to left atrium."}, {"q": "[Ch 6] Involuntary BP &amp; vomiting centre:", "options": ["Medulla", "Cerebrum", "Cerebellum", "Hypothalamus"], "answer": "Medulla", "exp": "Hind-brain."}, {"q": "[Ch 7] Tubectomy blocks:", "options": ["Fallopian tubes", "Vas deferens", "Uterus", "Urethra"], "answer": "Fallopian tubes", "exp": "Female surgical contraception."}, {"q": "[Ch 8] Dihybrid F<sub>2</sub> phenotypic ratio:", "options": ["9:3:3:1", "3:1", "1:2:1", "1:1"], "answer": "9:3:3:1", "exp": "Independent assortment."}, {"q": "[Ch 9] Lens power P = +2.0 D focal length:", "options": ["+0.50 m", "&minus;0.50 m", "+2.0 m", "+0.20 m"], "answer": "+0.50 m", "exp": "1/2 = 0.5 m."}, {"q": "[Ch 10] Least scattered light:", "options": ["Red", "Violet", "Blue", "Indigo"], "answer": "Red", "exp": "Longest wavelength."}, {"q": "[Ch 11] 1 kWh in joules:", "options": ["3.6&times;10<sup>6</sup> J", "3.6&times;10<sup>3</sup> J", "1000 J", "60 J"], "answer": "3.6&times;10<sup>6</sup> J", "exp": "1000 &times; 3600."}, {"q": "[Ch 12] Fuse wire is connected in:", "options": ["Series", "Parallel", "Both", "Earth line"], "answer": "Series", "exp": "Breaks circuit on overload."}, {"q": "[Ch 13] Producers 20,000 J &rarr; 3rd trophic level:", "options": ["200 J", "2,000 J", "20 J", "20,000 J"], "answer": "200 J", "exp": "10% twice."}];
+const KEY_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function generate12CharKey() {
+  const bytes = new Uint8Array(12);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < 12; i++) bytes[i] = Math.floor(Math.random() * 256);
+  let raw = "";
+  for (let i = 0; i < 12; i++) raw += KEY_CHARS[bytes[i] % KEY_CHARS.length];
+  return raw.slice(0,4)+"-"+raw.slice(4,8)+"-"+raw.slice(8,12);
+}
+function shuffleArray(arr) {
+  const c = arr.slice();
+  for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [c[i],c[j]]=[c[j],c[i]]; }
+  return c;
+}
+let state = {
+  licenseKey: localStorage.getItem(STORAGE_PREFIX + "_key") || "",
+  theme: localStorage.getItem(STORAGE_PREFIX + "_theme") || "light",
+  completed: JSON.parse(localStorage.getItem(STORAGE_PREFIX + "_done") || "{}"),
+  unlockedIndex: Number(localStorage.getItem(STORAGE_PREFIX + "_un") || 0),
+  activeId: "ch1", activeTab: "guide", cardIdx: 0,
+  quizRun: [], quizSelections: {}, quizSubmitted: false, pendingJumpId: null
+};
+function saveState() {
+  localStorage.setItem(STORAGE_PREFIX + "_theme", state.theme);
+  localStorage.setItem(STORAGE_PREFIX + "_done", JSON.stringify(state.completed));
+  localStorage.setItem(STORAGE_PREFIX + "_un", String(state.unlockedIndex));
+}
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "Day" : "Night";
+}
+function getTestItems() { return [...CHAPTERS, { id: "final", title: "Full-Course Final Test", subtitle: "13 questions (zero reuse) &bull; double-shuffled", isFinal: true }]; }
+function getActiveChapter() { return getTestItems().find(x => x.id === state.activeId) || CHAPTERS[0]; }
+function enterApp(key) {
+  state.licenseKey = key; localStorage.setItem(STORAGE_PREFIX + "_key", key);
+  document.getElementById("licenseGate").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  const wm = document.getElementById("watermark"); wm.classList.remove("hidden"); wm.textContent = "Licensed: " + key;
+  applyTheme(); renderSidebar(); loadView(state.activeId, state.activeTab);
+}
+document.getElementById("genKeyBtn").addEventListener("click", () => { document.getElementById("licenseInput").value = generate12CharKey(); });
+document.getElementById("activateBtn").addEventListener("click", () => {
+  const c = document.getElementById("licenseInput").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (c.length !== 12) { document.getElementById("gateError").textContent = "Enter a valid 12-character alphanumeric key."; return; }
+  enterApp(c.slice(0,4)+"-"+c.slice(4,8)+"-"+c.slice(8,12));
+});
+document.getElementById("releaseBtn").addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_PREFIX + "_key"); state.licenseKey = "";
+  document.getElementById("appShell").classList.add("hidden"); document.getElementById("watermark").classList.add("hidden");
+  document.getElementById("licenseGate").classList.remove("hidden");
+});
+document.getElementById("themeBtn").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveState(); });
+function renderSidebar() {
+  const list = document.getElementById("chapterList"); list.innerHTML = "";
+  const items = getTestItems();
+  const doneCount = items.filter(it => state.completed[it.id]).length;
+  document.getElementById("progressText").textContent = doneCount + " / " + items.length;
+  document.getElementById("progressFill").style.width = Math.round((doneCount/items.length)*100) + "%";
+  const h1 = document.createElement("div"); h1.className = "nav-head"; h1.textContent = "Chapters (1-13) & Final"; list.appendChild(h1);
+  items.forEach((it, idx) => {
+    const isDone = !!state.completed[it.id];
+    const isUnlocked = idx <= state.unlockedIndex || isDone;
+    const btn = document.createElement("button"); btn.type = "button";
+    btn.className = "ch-item" + (it.id === state.activeId ? " active" : "");
+    const cls = isDone ? "st-done" : (isUnlocked ? "st-pending" : "st-locked");
+    const lbl = isDone ? "Tested" : (isUnlocked ? "Pending" : "Locked");
+    btn.innerHTML = `<span>${it.title}</span><span class="ch-status ${cls}">${lbl}</span>`;
+    btn.addEventListener("click", () => requestChapter(it.id, idx));
+    list.appendChild(btn);
+  });
+  const h2 = document.createElement("div"); h2.className = "nav-head"; h2.textContent = "Question Papers"; list.appendChild(h2);
+  PAPERS.forEach(p => {
+    const btn = document.createElement("button"); btn.type = "button";
+    btn.className = "ch-item" + (p.id === state.activeId ? " active" : "");
+    btn.innerHTML = `<span>${p.title}</span><span class="ch-status st-done">Paper</span>`;
+    btn.addEventListener("click", () => loadPaper(p.id));
+    list.appendChild(btn);
+  });
+}
+function requestChapter(targetId, targetIdx) {
+  const items = getTestItems(); const curIdx = items.findIndex(x => x.id === state.activeId);
+  if (curIdx !== -1 && !(targetIdx <= state.unlockedIndex || state.completed[targetId]) && !state.completed[state.activeId]) {
+    state.pendingJumpId = targetId;
+    document.getElementById("overrideMsg").innerHTML = `You haven't completed <strong>${items[curIdx]?.title}</strong> yet.`;
+    document.getElementById("overrideModal").classList.remove("hidden"); return;
+  }
+  loadView(targetId, targetId === "final" ? "test" : "guide");
+}
+document.getElementById("modalTakeTestBtn").addEventListener("click", () => { document.getElementById("overrideModal").classList.add("hidden"); loadView(state.activeId, "test"); });
+document.getElementById("modalProceedBtn").addEventListener("click", () => {
+  document.getElementById("overrideModal").classList.add("hidden");
+  if (!state.pendingJumpId) return;
+  const idx = getTestItems().findIndex(x => x.id === state.pendingJumpId);
+  if (idx > state.unlockedIndex) state.unlockedIndex = idx;
+  saveState(); const id = state.pendingJumpId; state.pendingJumpId = null; loadView(id, id === "final" ? "test" : "guide");
+});
+function loadPaper(paperId) {
+  state.activeId = paperId; const p = PAPERS.find(x => x.id === paperId);
+  document.getElementById("viewTitle").textContent = p.title;
+  document.getElementById("viewSubtitle").textContent = "KVS Student Support Material";
+  document.getElementById("nextBtnWrap").innerHTML = "";
+  document.getElementById("tabsBar").classList.add("hidden");
+  ["guideView","qbankView","flashcardsView","testView"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  document.getElementById("papersView").classList.remove("hidden");
+  document.getElementById("papersContainer").innerHTML = p.sections.map(s => `<div class="section-card"><h3><span class="badge b-rules">${s.name}</span></h3><ul>${s.items.map(it=>`<li>${it}</li>`).join("")}</ul></div>`).join("");
+  renderSidebar();
+}
+function loadView(id, tab) {
+  state.activeId = id; const item = getActiveChapter(); state.activeTab = item.isFinal ? "test" : tab; state.cardIdx = 0;
+  document.getElementById("viewTitle").textContent = item.title;
+  document.getElementById("viewSubtitle").innerHTML = item.subtitle;
+  document.getElementById("tabsBar").classList.toggle("hidden", !!item.isFinal);
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === state.activeTab));
+  document.getElementById("papersView").classList.add("hidden");
+  document.getElementById("guideView").classList.toggle("hidden", state.activeTab !== "guide");
+  document.getElementById("qbankView").classList.toggle("hidden", state.activeTab !== "qbank");
+  document.getElementById("flashcardsView").classList.toggle("hidden", state.activeTab !== "flashcards");
+  document.getElementById("testView").classList.toggle("hidden", state.activeTab !== "test");
+  renderNextButton(); renderSidebar();
+  if (state.activeTab === "guide") renderGuide();
+  else if (state.activeTab === "qbank") renderQBank();
+  else if (state.activeTab === "flashcards") renderFlashcard();
+  else buildShuffledTest(item.isFinal ? FINAL_TEST_POOL : item.quiz);
+}
+function renderNextButton() {
+  const wrap = document.getElementById("nextBtnWrap"); wrap.innerHTML = "";
+  const items = getTestItems(); const idx = items.findIndex(x => x.id === state.activeId);
+  if (idx !== -1 && idx < items.length - 1) {
+    const nxt = items[idx+1]; const b = document.createElement("button"); b.type = "button"; b.className = "btn btn-secondary btn-sm";
+    b.textContent = "Next: " + nxt.title + " →"; b.addEventListener("click", () => requestChapter(nxt.id, idx+1)); wrap.appendChild(b);
+  }
+}
+document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => loadView(state.activeId, btn.dataset.tab)));
+function renderGuide() {
+  const item = getActiveChapter();
+  document.getElementById("rulesList").innerHTML = (item.rules||[]).map(r=>`<li>${r}</li>`).join("");
+  document.getElementById("trapsList").innerHTML = (item.traps||[]).map(t=>`<li>${t}</li>`).join("");
+  document.getElementById("workedList").innerHTML = (item.worked||[]).map(w=>`<div class="work-item"><div style="font-weight:600;margin-bottom:6px;">${w.q}</div><div style="font-size:14px;">${w.sol}</div></div>`).join("");
+  document.getElementById("bridgeTextGuide").innerHTML = item.bridge || "";
+}
+function renderQBank() {
+  const item = getActiveChapter();
+  document.getElementById("qbankList").innerHTML = (item.qbank||[]).map(qb=>`<details class="qb-box"><summary><strong>[${qb.type}]</strong> ${qb.q}</summary><p><strong>Answer:</strong> ${qb.a}</p></details>`).join("");
+}
+const fcEl = document.getElementById("flashcard");
+function renderFlashcard() {
+  const item = getActiveChapter(); const card = item.cards[state.cardIdx]; fcEl.classList.remove("flipped");
+  document.getElementById("cardLabelFront").textContent = card.label + " &bull; Front";
+  document.getElementById("cardLabelBack").textContent = card.label + " &bull; Answer";
+  document.getElementById("cardFrontText").innerHTML = card.front;
+  document.getElementById("cardBackText").innerHTML = card.back;
+  document.getElementById("cardCounter").textContent = (state.cardIdx+1) + " / " + item.cards.length;
+  document.getElementById("bridgeTextCards").innerHTML = item.bridge || "";
+}
+fcEl.addEventListener("click", () => fcEl.classList.toggle("flipped"));
+document.getElementById("flipBtn").addEventListener("click", () => fcEl.classList.toggle("flipped"));
+document.getElementById("prevCardBtn").addEventListener("click", () => { const c = getActiveChapter().cards; state.cardIdx = (state.cardIdx-1+c.length)%c.length; renderFlashcard(); });
+document.getElementById("nextCardBtn").addEventListener("click", () => { const c = getActiveChapter().cards; state.cardIdx = (state.cardIdx+1)%c.length; renderFlashcard(); });
+function buildShuffledTest(pool) {
+  state.quizRun = shuffleArray(pool).map((q,i)=>({uid:"q_"+i, q:q.q, answer:q.answer, exp:q.exp, options:shuffleArray(q.options)}));
+  state.quizSelections = {}; state.quizSubmitted = false;
+  document.getElementById("scoreBanner").classList.add("hidden"); document.getElementById("submitTestBtn").disabled = false; renderQuiz();
+}
+function renderQuiz() {
+  const container = document.getElementById("quizContainer"); container.innerHTML = ""; const letters = ["A","B","C","D"];
+  state.quizRun.forEach((q, qi) => {
+    const card = document.createElement("div"); card.className = "quiz-card"; card.innerHTML = `<p class="quiz-q">${qi+1}. ${q.q}</p>`;
+    const wrap = document.createElement("div"); wrap.className = "quiz-options";
+    q.options.forEach((opt, oi) => {
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "opt-btn";
+      const chosen = state.quizSelections[q.uid];
+      if (!state.quizSubmitted && chosen === opt) btn.classList.add("selected");
+      if (state.quizSubmitted) { btn.disabled = true; if (opt===q.answer) btn.classList.add("correct"); else if (chosen===opt) btn.classList.add("wrong"); }
+      btn.innerHTML = `<strong>${letters[oi]}.</strong> ${opt}`;
+      btn.addEventListener("click", () => { if (state.quizSubmitted) return; state.quizSelections[q.uid] = opt; renderQuiz(); });
+      wrap.appendChild(btn);
+    });
+    card.appendChild(wrap);
+    if (state.quizSubmitted) card.innerHTML += `<div class="opt-exp"><strong>Explanation:</strong> ${q.exp}</div>`;
+    container.appendChild(card);
+  });
+}
+document.getElementById("submitTestBtn").addEventListener("click", () => {
+  if (state.quizSubmitted) return;
+  let score = 0; state.quizRun.forEach(q => { if (state.quizSelections[q.uid] === q.answer) score++; });
+  state.quizSubmitted = true; document.getElementById("submitTestBtn").disabled = true;
+  const items = getTestItems(); const idx = items.findIndex(x => x.id === state.activeId);
+  state.completed[state.activeId] = true;
+  if (idx+1 > state.unlockedIndex && idx+1 < items.length) state.unlockedIndex = idx+1;
+  saveState();
+  const b = document.getElementById("scoreBanner"); b.classList.remove("hidden");
+  b.innerHTML = `<strong>Score: ${score} / ${state.quizRun.length} (${Math.round(score/state.quizRun.length*100)}%)</strong> &mdash; Marked Tested.`;
+  renderQuiz(); renderSidebar();
+});
+document.getElementById("retryTestBtn").addEventListener("click", () => { const it = getActiveChapter(); buildShuffledTest(it.isFinal ? FINAL_TEST_POOL : it.quiz); });
+applyTheme(); if (state.licenseKey) enterApp(state.licenseKey);
+</script>
+</body>
+</html>
