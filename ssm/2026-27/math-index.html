@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CBSE-Grade10 — KVS Mathematics SSM (2026-27)</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --surface: #ffffff; --surface-2: #eef2f9;
+    --text: #1a2233; --muted: #5a6782; --border: #d8e0ef;
+    --accent: #2563eb; --accent-soft: #e8f0fe;
+    --success: #16a34a; --success-soft: #e7f8ed;
+    --warn: #d97706; --warn-soft: #fef3c7;
+    --danger: #dc2626; --danger-soft: #fee2e2;
+    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08); --radius: 14px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --surface: #131c31; --surface-2: #1b2640;
+    --text: #e6ecf8; --muted: #94a3b8; --border: #263554;
+    --accent: #60a5fa; --accent-soft: rgba(96, 165, 250, 0.14);
+    --success: #4ade80; --success-soft: rgba(74, 222, 128, 0.14);
+    --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, 0.15);
+    --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.14);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; }
+  button, input { font-family: inherit; }
+  .hidden { display: none !important; }
+  #watermark { position: fixed; bottom: 10px; right: 16px; font-size: 11px; letter-spacing: 0.06em; color: var(--muted); opacity: 0.45; pointer-events: none; z-index: 50; }
+  .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .gate-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); max-width: 480px; width: 100%; padding: 32px; }
+  .gate-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .key-input { flex: 1; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 15px; font-family: ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+  .btn { border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-warn { background: var(--warn); color: #fff; }
+  .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+  .gate-error { color: var(--danger); font-size: 13px; margin-top: 6px; min-height: 18px; }
+  .app-shell { display: grid; grid-template-columns: 310px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 10px; border-bottom: 1px solid var(--border); }
+  .brand h2 { margin: 0; font-size: 15.5px; }
+  .brand small { color: var(--muted); font-size: 12px; display: block; }
+  .nav-links { display: flex; gap: 10px; padding: 0 6px; font-size: 12px; font-weight: 600; }
+  .nav-links a { color: var(--accent); text-decoration: none; }
+  .progress-box { background: var(--surface-2); padding: 10px 12px; border-radius: 10px; font-size: 12px; }
+  .progress-bar { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
+  .nav-head { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 8px 8px 2px; font-weight: 700; }
+  .chapter-list { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .ch-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--text); text-align: left; cursor: pointer; font-size: 12.5px; width: 100%; }
+  .ch-item:hover { background: var(--surface-2); }
+  .ch-item.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .ch-status { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; white-space: nowrap; font-weight: 600; }
+  .st-done { background: var(--success-soft); color: var(--success); }
+  .st-pending { background: var(--warn-soft); color: var(--warn); }
+  .st-locked { background: var(--surface-2); color: var(--muted); }
+  .sidebar-footer { border-top: 1px solid var(--border); padding-top: 12px; }
+  .main { padding: 24px 32px 60px; max-width: 980px; width: 100%; margin: 0 auto; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .topbar h1 { margin: 0; font-size: 24px; }
+  .topbar .subtitle { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tab { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-weight: 600; font-size: 13.5px; }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .section-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 16px; }
+  .section-card h3 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .b-rules { background: var(--accent-soft); color: var(--accent); }
+  .b-traps { background: var(--danger-soft); color: var(--danger); }
+  .b-work { background: var(--success-soft); color: var(--success); }
+  .b-qb { background: var(--warn-soft); color: var(--warn); }
+  .section-card ul { margin: 6px 0 0 18px; padding: 0; }
+  .section-card li { margin-bottom: 8px; font-size: 14.5px; }
+  .work-item, .qb-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-top: 10px; }
+  .qb-box summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .qb-box p { margin: 8px 0 0; font-size: 14px; }
+  .flashcard-stage { perspective: 1100px; margin-bottom: 16px; }
+  .flashcard { position: relative; width: 100%; min-height: 250px; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.22,.61,.36,1); cursor: pointer; }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .card-face { position: absolute; inset: 0; backface-visibility: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-back { transform: rotateY(180deg); }
+  .card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+  .card-front-text { font-size: 20px; font-weight: 600; margin: 18px 0; }
+  .card-back-text { font-size: 15.5px; margin: 12px 0; }
+  .card-hint { font-size: 12px; color: var(--muted); }
+  .card-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .bridge-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin-top: 16px; }
+  .bridge-box summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 14px; }
+  .bridge-box p { font-size: 14px; margin: 10px 0 0; }
+  .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 14px; }
+  .quiz-q { font-size: 16.5px; font-weight: 600; margin: 0 0 12px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn { text-align: left; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 14px; }
+  .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-soft); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .opt-exp { margin-top: 10px; font-size: 13px; color: var(--muted); padding-top: 8px; border-top: 1px dashed var(--border); }
+  .score-banner { background: var(--success-soft); border: 1px solid var(--success); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); max-width: 460px; width: 100%; padding: 26px; }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+  @media (max-width: 860px) { .app-shell { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } .main { padding: 18px 16px 60px; } }
+</style>
+</head>
+<body>
+<div id="watermark" class="hidden"></div>
+<section id="licenseGate" class="gate-wrap">
+  <div class="gate-card">
+    <span class="gate-badge">KVS SSM 2026-27 • Mathematics</span>
+    <h1 style="margin:0 0 8px;font-size:24px;">Fundamentals, Flashcards &amp; Tests</h1>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:14px;">Enter your 12-character alphanumeric license key to activate this device.</p>
+    <div class="input-row">
+      <input id="licenseInput" class="key-input" maxlength="14" placeholder="XXXX-XXXX-XXXX" autocomplete="off" />
+      <button id="activateBtn" class="btn btn-primary" type="button">Activate</button>
+    </div>
+    <button id="genKeyBtn" class="btn btn-secondary btn-sm" type="button">Generate Demo 12-Char Key</button>
+    <div id="gateError" class="gate-error"></div>
+    <footer>
+      <div><strong>Prepared by:</strong> Arvind Thumar &bull; <strong>Exclusively for:</strong> Nishey Thumar</div>
+      <div style="margin-top:4px;"><strong>Statutory / Educational Note:</strong> Independent, non-commercial study aid compiled for revision and practice using CBSE/NCERT syllabi and KVS SSM notes; not an official CBSE, NCERT, or KVS publication.</div>
+    </footer>
+  </div>
+</section>
+<div id="appShell" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div><h2>SSM Maths 2026-27</h2><small>Ch. 1-14 + Final + Notes</small></div>
+      <button id="themeBtn" class="btn btn-secondary btn-sm" type="button">Night</button>
+    </div>
+    <div class="nav-links">
+      <a href="../index.html">&larr; SSM Year Hub</a>
+      <a href="../../index.html">&larr; Portal Hub</a>
+    </div>
+    <div class="progress-box">
+      <div style="display:flex;justify-content:space-between;"><span>Tests Completed</span><strong id="progressText">0 / 15</strong></div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    </div>
+    <div id="chapterList" class="chapter-list"></div>
+    <div class="sidebar-footer">
+      <button id="releaseBtn" class="btn btn-secondary btn-sm" type="button">Release / Deactivate This Device</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div><h1 id="viewTitle">Chapter 1</h1><div id="viewSubtitle" class="subtitle"></div></div>
+      <div id="nextBtnWrap"></div>
+    </div>
+    <div id="tabsBar" class="tabs">
+      <button class="tab active" data-tab="guide" type="button">Study Guide &amp; Examples</button>
+      <button class="tab" data-tab="qbank" type="button">Question Bank</button>
+      <button class="tab" data-tab="flashcards" type="button">Flashcards</button>
+      <button class="tab" data-tab="test" type="button">Self-Test Quiz (Shuffled)</button>
+    </div>
+    <section id="guideView">
+      <div class="section-card"><h3><span class="badge b-rules">Core Rules &amp; Formulas</span> Definitions &amp; Conditions of Use</h3><ul id="rulesList"></ul></div>
+      <div class="section-card"><h3><span class="badge b-traps">Exam Traps &amp; Edge Cases</span> Common Mistakes to Avoid</h3><ul id="trapsList"></ul></div>
+      <div class="section-card"><h3><span class="badge b-work">Worked Archetypes</span> Step-by-Step Solutions</h3><div id="workedList"></div></div>
+      <details class="bridge-box"><summary>Light Bridge (Higher Classes Connection)</summary><p id="bridgeTextGuide"></p></details>
+    </section>
+    <section id="qbankView" class="hidden">
+      <div class="section-card"><h3><span class="badge b-qb">Chapter Question Bank</span> Key Board &amp; SSM Questions</h3><div id="qbankList"></div></div>
+    </section>
+    <section id="papersView" class="hidden"><div id="papersContainer"></div></section>
+    <section id="flashcardsView" class="hidden">
+      <div class="flashcard-stage">
+        <div id="flashcard" class="flashcard" role="button" tabindex="0">
+          <div class="card-face card-front"><span id="cardLabelFront" class="card-label"></span><div id="cardFrontText" class="card-front-text"></div><span class="card-hint">Click to flip</span></div>
+          <div class="card-face card-back"><span id="cardLabelBack" class="card-label"></span><div id="cardBackText" class="card-back-text"></div><span class="card-hint">Click again to return</span></div>
+        </div>
+      </div>
+      <div class="card-controls">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="prevCardBtn" class="btn btn-secondary btn-sm" type="button">&larr; Prev</button>
+          <span id="cardCounter" style="font-size:13px;color:var(--muted);font-weight:600;"></span>
+          <button id="nextCardBtn" class="btn btn-secondary btn-sm" type="button">Next &rarr;</button>
+        </div>
+        <button id="flipBtn" class="btn btn-primary btn-sm" type="button">Flip Card</button>
+      </div>
+      <details class="bridge-box"><summary>Light Bridge (Higher Classes Connection)</summary><p id="bridgeTextCards"></p></details>
+    </section>
+    <section id="testView" class="hidden">
+      <div id="scoreBanner" class="score-banner hidden"></div>
+      <div id="quizContainer"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button id="submitTestBtn" class="btn btn-primary" type="button">Submit Test</button>
+        <button id="retryTestBtn" class="btn btn-secondary" type="button">Reshuffle &amp; Retry Test</button>
+      </div>
+    </section>
+    <footer>
+      <div><strong>Prepared by:</strong> Arvind Thumar &bull; <strong>Exclusively for:</strong> Nishey Thumar</div>
+      <div style="margin-top:4px;"><strong>Statutory / Educational Note:</strong> Independent, non-commercial study aid compiled for revision and practice using CBSE/NCERT syllabi and KVS SSM notes; not an official CBSE, NCERT, or KVS publication. Verify dates and marking schemes against official circulars.</div>
+    </footer>
+  </main>
+</div>
+<div id="overrideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 style="margin:0 0 10px;font-size:19px;color:var(--warn);">&#9888;&#65039; Chapter Test Not Completed</h3>
+    <p id="overrideMsg"></p>
+    <div class="modal-actions">
+      <button id="modalTakeTestBtn" class="btn btn-primary" type="button">Take Current Test</button>
+      <button id="modalProceedBtn" class="btn btn-warn" type="button">Proceed Anyway (Override)</button>
+    </div>
+  </div>
+</div>
+<script>
+const STORAGE_PREFIX = "g10_ssm_maths_2627";
+const CHAPTERS = [{"id": "ch1", "title": "Ch 1: Real Numbers", "subtitle": "KVS SSM 2026-27 \u2022 Fundamental Theorem of Arithmetic, HCF/LCM & irrationality", "rules": ["<strong>Fundamental Theorem of Arithmetic:</strong> Every composite number has a unique prime factorisation (up to order).", "<strong>HCF &times; LCM:</strong> For two positive integers a and b, HCF(a, b) &times; LCM(a, b) = a &times; b (does <em>not</em> generalize to three numbers).", "<strong>Irrationality:</strong> If prime p divides a<sup>2</sup>, then p divides a; &radic;2, &radic;3, &radic;5 are irrational."], "traps": ["<strong>Three-number LCM/HCF:</strong> Never use HCF(a,b,c)&times;LCM(a,b,c) = a&times;b&times;c.", "<strong>Decimal expansion:</strong> Terminating iff prime factors of q (in lowest form p/q) are only 2 and/or 5."], "worked": [{"q": "1. Find HCF and LCM of 120 and 150.", "sol": "120 = 2<sup>3</sup>&middot;3&middot;5, 150 = 2&middot;3&middot;5<sup>2</sup> &rarr; HCF = <strong>30</strong>, LCM = <strong>600</strong>."}, {"q": "2. Prove &radic;5 is irrational (key step):", "sol": "Assume &radic;5 = p/q (coprime); 5q<sup>2</sup> = p<sup>2</sup> &rarr; 5 divides p and q, contradiction."}], "qbank": [{"type": "1M MCQ", "q": "Smallest composite number and smallest prime number LCM?", "a": "4 and 2 &rarr; <strong>LCM = 4</strong>."}, {"type": "3M Board", "q": "Can 6<sup>n</sup> end with digit 0 for any natural n?", "a": "<strong>No</strong>; prime factors of 6<sup>n</sup> are 2<sup>n</sup>&middot;3<sup>n</sup> (no factor of 5)."}], "cards": [{"label": "FTA", "front": "Unique factorisation applies to which numbers?", "back": "Composite numbers (Fundamental Theorem of Arithmetic)."}, {"label": "Coprime", "front": "HCF of two coprime numbers?", "back": "1."}], "bridge": "Modular arithmetic, gcd algorithms, and proof by contradiction carry into Olympiad and CS foundations.", "quiz": [{"q": "If HCF(96, 404) = 4, then LCM(96, 404) is:", "options": ["9696", "4848", "19392", "2424"], "answer": "9696", "exp": "(96 &times; 404) / 4 = 9696."}, {"q": "Which number can end with 0 for some natural n?", "options": ["10<sup>n</sup>", "6<sup>n</sup>", "12<sup>n</sup>", "15<sup>n</sup>"], "answer": "10<sup>n</sup>", "exp": "Needs both 2 and 5 as prime factors."}]}, {"id": "ch2", "title": "Ch 2: Polynomials", "subtitle": "KVS SSM 2026-27 \u2022 Zeros, graphical meaning & Vieta relations", "rules": ["<strong>Quadratic Zeros:</strong> For p(x) = ax<sup>2</sup> + bx + c, &alpha; + &beta; = &minus;b/a and &alpha;&beta; = c/a.", "<strong>Construction:</strong> k[x<sup>2</sup> &minus; (&alpha;+&beta;)x + &alpha;&beta;]."], "traps": ["<strong>Sign of sum:</strong> &minus;b/a has a minus sign; forgetting it flips the b term."], "worked": [{"q": "1. Zeros of x<sup>2</sup> &minus; 5x + 6:", "sol": "(x&minus;2)(x&minus;3) &rarr; <strong>2 and 3</strong>."}], "qbank": [{"type": "2M Board", "q": "Quadratic polynomial with sum 0 and product &minus;3?", "a": "<strong>x<sup>2</sup> &minus; 3</strong>."}], "cards": [{"label": "Graph", "front": "Max real zeros of a degree-n polynomial?", "back": "At most n x-intercepts."}], "bridge": "Remainder/factor theorems and Vieta formulas generalize to higher-degree equations.", "quiz": [{"q": "Sum of zeros of 2x<sup>2</sup> &minus; 9x + 4 is:", "options": ["9/2", "&minus;9/2", "2", "&minus;2"], "answer": "9/2", "exp": "&minus;(&minus;9)/2 = 9/2."}]}, {"id": "ch3", "title": "Ch 3: Pair of Linear Equations", "subtitle": "KVS SSM 2026-27 \u2022 Consistency, graphical & algebraic methods", "rules": ["<strong>Unique solution:</strong> a<sub>1</sub>/a<sub>2</sub> &ne; b<sub>1</sub>/b<sub>2</sub> (intersecting).", "<strong>Infinitely many:</strong> a<sub>1</sub>/a<sub>2</sub> = b<sub>1</sub>/b<sub>2</sub> = c<sub>1</sub>/c<sub>2</sub> (coincident).", "<strong>No solution:</strong> a<sub>1</sub>/a<sub>2</sub> = b<sub>1</sub>/b<sub>2</sub> &ne; c<sub>1</sub>/c<sub>2</sub> (parallel)."], "traps": ["<strong>Standard form:</strong> Move c to the same side before computing ratios."], "worked": [{"q": "1. Value of k for no solution: 3x + y = 1, (2k&minus;1)x + (k&minus;1)y = 2k+1:", "sol": "3/(2k&minus;1) = 1/(k&minus;1) &rarr; <strong>k = 2</strong>."}], "qbank": [{"type": "3M Board", "q": "Boat 30 km upstream + 44 km downstream in 10 h:", "a": "Set u = 1/(x&minus;y), v = 1/(x+y) to linearize."}], "cards": [{"label": "Parallel", "front": "Condition for inconsistent pair?", "back": "a<sub>1</sub>/a<sub>2</sub> = b<sub>1</sub>/b<sub>2</sub> &ne; c<sub>1</sub>/c<sub>2</sub>."}], "bridge": "Matrices and determinants solve n&times;n linear systems in Class 12.", "quiz": [{"q": "Parallel lines correspond to:", "options": ["No solution", "Unique solution", "Infinitely many", "Two solutions"], "answer": "No solution", "exp": "Inconsistent system."}]}, {"id": "ch4", "title": "Ch 4: Quadratic Equations", "subtitle": "KVS SSM 2026-27 \u2022 Factorisation, quadratic formula & discriminant", "rules": ["<strong>Formula:</strong> x = [&minus;b &plusmn; &radic;(b<sup>2</sup> &minus; 4ac)] / (2a).", "<strong>Discriminant D = b<sup>2</sup> &minus; 4ac:</strong> D &gt; 0 (two distinct real), D = 0 (two equal real), D &lt; 0 (no real roots)."], "traps": ["<strong>Dividing by variable:</strong> Never cancel x from both sides of an equation\u2014you can lose the x = 0 root."], "worked": [{"q": "1. Nature of roots of 2x<sup>2</sup> &minus; 4x + 3 = 0:", "sol": "D = 16 &minus; 24 = &minus;8 &lt; 0 &rarr; <strong>no real roots</strong>."}], "qbank": [{"type": "4M Case", "q": "Equal roots condition for kx(x&minus;2) + 6 = 0?", "a": "kx<sup>2</sup>&minus;2kx+6=0; D=0 &rarr; <strong>k = 6</strong>."}], "cards": [{"label": "D = 0", "front": "Roots when discriminant equals 0?", "back": "Real and equal (x = &minus;b/2a)."}], "bridge": "Theory of equations and complex roots extend this in Class 11.", "quiz": [{"q": "If b<sup>2</sup> &minus; 4ac = 0, roots are:", "options": ["Real and equal", "Real and distinct", "Imaginary", "Irrational only"], "answer": "Real and equal", "exp": "Discriminant is zero."}]}, {"id": "ch5", "title": "Ch 5: Arithmetic Progressions", "subtitle": "KVS SSM 2026-27 \u2022 nth term, sum of n terms & applications", "rules": ["<strong>nth Term:</strong> a<sub>n</sub> = a + (n&minus;1)d; d = a<sub>n</sub> &minus; a<sub>n&minus;1</sub>.", "<strong>Sum:</strong> S<sub>n</sub> = n/2 [2a + (n&minus;1)d] = n/2 (a + l)."], "traps": ["<strong>Finding a<sub>n</sub> from S<sub>n</sub>:</strong> a<sub>n</sub> = S<sub>n</sub> &minus; S<sub>n&minus;1</sub> (for n &ge; 2)."], "worked": [{"q": "1. Sum of first 20 natural numbers:", "sol": "20&times;21/2 = <strong>210</strong>."}], "qbank": [{"type": "3M Board", "q": "Which term of AP 3, 8, 13, 18, ... is 78?", "a": "78 = 3 + (n&minus;1)5 &rarr; <strong>n = 16</strong>."}], "cards": [{"label": "Common Diff", "front": "Can d be negative or zero in an AP?", "back": "Yes, any real number."}], "bridge": "Geometric/harmonic progressions and sigma notation build on APs.", "quiz": [{"q": "10th term of AP 2, 7, 12, ... is:", "options": ["47", "52", "42", "57"], "answer": "47", "exp": "2 + 9&times;5 = 47."}]}, {"id": "ch6", "title": "Ch 6: Triangles", "subtitle": "KVS SSM 2026-27 \u2022 Similarity criteria & Thales (BPT) theorem", "rules": ["<strong>BPT (Thales):</strong> Line parallel to one side divides the other two sides in the same ratio.", "<strong>Similarity:</strong> AAA/AA, SAS (included angle), SSS (proportional sides)."], "traps": ["<strong>Congruence vs Similarity:</strong> All congruent triangles are similar; converse is false."], "worked": [{"q": "1. DE || BC, AD/DB = 3/5, AE = 4.8 cm &rarr; EC:", "sol": "EC = 4.8 &times; 5/3 = <strong>8 cm</strong>."}], "qbank": [{"type": "3M Board", "q": "State Basic Proportionality Theorem.", "a": "If a line is drawn parallel to one side of a triangle intersecting the other two sides, it divides them in the same ratio."}], "cards": [{"label": "AA", "front": "Minimum angles needed for triangle similarity?", "back": "2 angles (AA criterion)."}], "bridge": "Vectors and coordinate geometry expand geometric similarity.", "quiz": [{"q": "In BPT, if AD/BD = AE/EC, then:", "options": ["DE || BC", "DE &perp; BC", "AB = AC", "BD = EC"], "answer": "DE || BC", "exp": "Converse of BPT."}]}, {"id": "ch7", "title": "Ch 7: Coordinate Geometry", "subtitle": "KVS SSM 2026-27 \u2022 Distance formula, section formula & midpoint", "rules": ["<strong>Distance:</strong> d = &radic;[(x<sub>2</sub>&minus;x<sub>1</sub>)<sup>2</sup> + (y<sub>2</sub>&minus;y<sub>1</sub>)<sup>2</sup>].", "<strong>Section (m:n):</strong> ((mx<sub>2</sub>+nx<sub>1</sub>)/(m+n), (my<sub>2</sub>+ny<sub>1</sub>)/(m+n))."], "traps": ["<strong>Order in section formula:</strong> m pairs with x<sub>2</sub>, n pairs with x<sub>1</sub>."], "worked": [{"q": "1. Distance of (3, 4) from origin:", "sol": "&radic;(9+16) = <strong>5</strong>."}], "qbank": [{"type": "2M Board", "q": "Midpoint of (&minus;4, 2) and (6, 8)?", "a": "<strong>(1, 5)</strong>."}], "cards": [{"label": "Origin", "front": "Distance of (x, y) from (0, 0)?", "back": "&radic;(x<sup>2</sup> + y<sup>2</sup>)."}], "bridge": "Conic sections and 3D vectors use these coordinate foundations.", "quiz": [{"q": "Distance between (0, 0) and (6, 8) is:", "options": ["10", "14", "2", "48"], "answer": "10", "exp": "3-4-5 scaled by 2."}]}, {"id": "ch8", "title": "Ch 8: Introduction to Trigonometry", "subtitle": "KVS SSM 2026-27 \u2022 Ratios, standard angles & identities", "rules": ["<strong>Identities:</strong> sin<sup>2</sup>&theta; + cos<sup>2</sup>&theta; = 1; 1 + tan<sup>2</sup>&theta; = sec<sup>2</sup>&theta;; 1 + cot<sup>2</sup>&theta; = cosec<sup>2</sup>&theta;."], "traps": ["<strong>Domain:</strong> tan 90&deg; and sec 90&deg; are undefined."], "worked": [{"q": "1. 9 sec<sup>2</sup>A &minus; 9 tan<sup>2</sup>A:", "sol": "9(sec<sup>2</sup>A &minus; tan<sup>2</sup>A) = <strong>9</strong>."}], "qbank": [{"type": "3M Board", "q": "If sin A = 3/5 (acute), find cos A and tan A.", "a": "cos A = <strong>4/5</strong>, tan A = <strong>3/4</strong>."}], "cards": [{"label": "Range", "front": "Max value of sin &theta; for real &theta;?", "back": "1."}], "bridge": "Compound angles and inverse trigonometry build on these identities.", "quiz": [{"q": "Value of 9 sec<sup>2</sup>A &minus; 9 tan<sup>2</sup>A is:", "options": ["9", "1", "0", "8"], "answer": "9", "exp": "Identity equals 1, times 9."}]}, {"id": "ch9", "title": "Ch 9: Some Applications of Trigonometry", "subtitle": "KVS SSM 2026-27 \u2022 Heights & distances, angles of elevation/depression", "rules": ["<strong>Elevation vs Depression:</strong> Angle of elevation = angle of depression (alternate interior angles for horizontal lines)."], "traps": ["<strong>Base vs Hypotenuse:</strong> Use tan for height/base; sin for height/slant."], "worked": [{"q": "1. Tower height = shadow length &rarr; sun elevation:", "sol": "tan &theta; = 1 &rarr; <strong>45&deg;</strong>."}], "qbank": [{"type": "5M Board", "q": "Observer 1.5 m tall, 28.5 m from tower, elevation 45&deg;:", "a": "Tower height = 28.5 + 1.5 = <strong>30 m</strong>."}], "cards": [{"label": "30&deg;", "front": "tan 30&deg; value?", "back": "1/&radic;3."}], "bridge": "Navigation bearings and 3D projection problems use right-triangle ratios.", "quiz": [{"q": "If shadow = height of pole, angle of elevation is:", "options": ["45&deg;", "30&deg;", "60&deg;", "90&deg;"], "answer": "45&deg;", "exp": "tan &theta; = 1."}]}, {"id": "ch10", "title": "Ch 10: Circles", "subtitle": "KVS SSM 2026-27 \u2022 Tangents, radius perpendicularity & equal segments", "rules": ["<strong>Theorem 10.1:</strong> Tangent is perpendicular to radius at the point of contact.", "<strong>Theorem 10.2:</strong> Tangents from an external point are equal in length."], "traps": ["<strong>Number of tangents:</strong> Infinite tangents on a circle, but at most 2 parallel to a given line."], "worked": [{"q": "1. Tangent from 13 cm away to circle r = 5 cm:", "sol": "&radic;(13<sup>2</sup> &minus; 5<sup>2</sup>) = <strong>12 cm</strong>."}], "qbank": [{"type": "3M Board", "q": "Prove tangents from external point are equal.", "a": "RHS congruence of right triangles formed with radii."}], "cards": [{"label": "90&deg;", "front": "Angle between radius and tangent at contact?", "back": "90&deg;."}], "bridge": "Equation of a circle and power-of-a-point theorems follow in higher classes.", "quiz": [{"q": "Tangent length from point 5 cm from centre of r = 3 cm circle:", "options": ["4 cm", "5 cm", "8 cm", "2 cm"], "answer": "4 cm", "exp": "Pythagorean triple 3-4-5."}]}, {"id": "ch11", "title": "Ch 11: Areas Related to Circles", "subtitle": "KVS SSM 2026-27 \u2022 Sectors, segments & arc lengths", "rules": ["<strong>Arc Length:</strong> l = (&theta;/360&deg;) &middot; 2&pi;r.", "<strong>Sector Area:</strong> (&theta;/360&deg;) &middot; &pi;r<sup>2</sup>; <strong>Segment:</strong> Sector &minus; Triangle."], "traps": ["<strong>Minor vs Major:</strong> Major area = &pi;r<sup>2</sup> &minus; Minor area."], "worked": [{"q": "1. Quadrant area of circle r = 7 cm (&pi; = 22/7):", "sol": "(1/4)(22/7)(49) = <strong>38.5 cm<sup>2</sup></strong>."}], "qbank": [{"type": "3M Board", "q": "Minute hand 14 cm sweeps in 5 minutes:", "a": "&theta; = 30&deg; &rarr; Area = <strong>154/3 cm<sup>2</sup></strong>."}], "cards": [{"label": "Clock", "front": "Angle swept by minute hand in 1 minute?", "back": "6&deg;."}], "bridge": "Radian measure and polar integration extend sector areas.", "quiz": [{"q": "Minute hand sweeps in 1 minute:", "options": ["6&deg;", "30&deg;", "1&deg;", "12&deg;"], "answer": "6&deg;", "exp": "360&deg;/60."}]}, {"id": "ch12", "title": "Ch 12: Surface Areas & Volumes", "subtitle": "KVS SSM 2026-27 \u2022 Composite solids, TSA/CSA & volume conservation", "rules": ["<strong>Volume Conservation:</strong> Melting/recasting preserves total volume (surface area changes).", "<strong>Key Formulas:</strong> Cone CSA = &pi;rl, Vol = (1/3)&pi;r<sup>2</sup>h; Sphere SA = 4&pi;r<sup>2</sup>, Vol = (4/3)&pi;r<sup>3</sup>."], "traps": ["<strong>Hidden faces:</strong> When two hemispheres join to form a sphere, interior discs are NOT on the outer surface."], "worked": [{"q": "1. Two cubes of edge 5 cm joined end-to-end; TSA of cuboid:", "sol": "2(10&middot;5 + 5&middot;5 + 5&middot;10) = <strong>250 cm<sup>2</sup></strong>."}], "qbank": [{"type": "4M Board", "q": "Toy = cone on hemisphere, r = 3.5 cm, total h = 15.5 cm:", "a": "Cone h = 12 cm, l = 12.5 cm; compute CSA cone + CSA hemisphere."}], "cards": [{"label": "Recast", "front": "Quantity preserved when reshaping a solid?", "back": "Volume."}], "bridge": "Multivariable surface integrals generalize these mensuration formulas.", "quiz": [{"q": "Volume of sphere of radius r is:", "options": ["(4/3)&pi;r<sup>3</sup>", "4&pi;r<sup>2</sup>", "(2/3)&pi;r<sup>3</sup>", "&pi;r<sup>2</sup>h"], "answer": "(4/3)&pi;r<sup>3</sup>", "exp": "Standard sphere volume."}]}, {"id": "ch13", "title": "Ch 13: Statistics", "subtitle": "KVS SSM 2026-27 \u2022 Mean, median & mode for grouped data", "rules": ["<strong>Empirical Relation:</strong> Mode = 3 Median &minus; 2 Mean.", "<strong>Median:</strong> l + [(N/2 &minus; cf) / f] &times; h."], "traps": ["<strong>Cumulative frequency:</strong> Use cf of the class <em>preceding</em> the median class."], "worked": [{"q": "1. Mean = 20, Median = 22 &rarr; Mode:", "sol": "3(22) &minus; 2(20) = <strong>26</strong>."}], "qbank": [{"type": "3M Board", "q": "Mode formula for grouped data:", "a": "l + [(f<sub>1</sub>&minus;f<sub>0</sub>)/(2f<sub>1</sub>&minus;f<sub>0</sub>&minus;f<sub>2</sub>)] &times; h."}], "cards": [{"label": "Class Mark", "front": "Midpoint of class interval [a, b]?", "back": "(a + b)/2."}], "bridge": "Variance, standard deviation, and distributions build on central tendency.", "quiz": [{"q": "Mode = 3 Median &minus; 2 Mean is:", "options": ["Empirical relation", "Exact identity", "Variance formula", "Range rule"], "answer": "Empirical relation", "exp": "Approximate for moderately skewed data."}]}, {"id": "ch14", "title": "Ch 14: Probability", "subtitle": "KVS SSM 2026-27 \u2022 Classical probability, complements & events", "rules": ["<strong>Bounds:</strong> 0 &le; P(E) &le; 1; P(E) + P(not E) = 1.", "<strong>Impossible / Sure:</strong> P = 0 and P = 1."], "traps": ["<strong>Deck count:</strong> Standard deck has 52 cards (26 red, 26 black, 12 face cards)."], "worked": [{"q": "1. P(E) = 0.05 &rarr; P(not E):", "sol": "1 &minus; 0.05 = <strong>0.95</strong>."}], "qbank": [{"type": "2M Board", "q": "Two coins tossed once; P(at least one head)?", "a": "3/4 (HH, HT, TH out of 4)."}], "cards": [{"label": "Range", "front": "Can probability be 1.5 or &minus;0.2?", "back": "No; always in [0, 1]."}], "bridge": "Conditional probability and Bayes' theorem extend classical probability.", "quiz": [{"q": "Probability of an impossible event is:", "options": ["0", "1", "1/2", "-1"], "answer": "0", "exp": "Never occurs."}]}];
+const PAPERS = [{"id": "pm_cbse", "title": "KVS SSM 2026-27 Maths Highlights", "sections": [{"name": "High-Weightage Chapters", "items": ["Algebra (Ch 2\u20135) & Geometry (Ch 6, 10) anchor 80-mark papers.", "Trigonometry (Ch 8\u20139) + Mensuration (Ch 11\u201312) reward formula accuracy."]}, {"name": "Exam Checklists", "items": ["Write units (cm, cm<sup>2</sup>, cm<sup>3</sup>) on every final answer.", "Verify discriminant/domain constraints in word problems."]}]}];
+const FINAL_TEST_POOL = [{"q": "[Ch 1] HCF(a,b)&times;LCM(a,b) equals:", "options": ["a&times;b", "a+b", "a/b", "2ab"], "answer": "a&times;b", "exp": "For two positive integers."}, {"q": "[Ch 2] Product of zeros of 3x<sup>2</sup>+5x&minus;2:", "options": ["&minus;2/3", "5/3", "&minus;5/3", "2/3"], "answer": "&minus;2/3", "exp": "c/a."}, {"q": "[Ch 3] Coincident lines have:", "options": ["Infinitely many solutions", "No solution", "Unique solution", "Zero solution"], "answer": "Infinitely many solutions", "exp": "All ratios equal."}, {"q": "[Ch 4] Discriminant of x<sup>2</sup>+4x+4=0:", "options": ["0", "16", "-16", "8"], "answer": "0", "exp": "16 - 16 = 0."}, {"q": "[Ch 5] Common difference of AP 10, 7, 4, ...:", "options": ["-3", "3", "7", "-7"], "answer": "-3", "exp": "7 - 10."}, {"q": "[Ch 6] Similar triangles have:", "options": ["Equal corresponding angles", "Equal areas always", "Equal perimeters always", "Right angles"], "answer": "Equal corresponding angles", "exp": "Definition."}, {"q": "[Ch 7] Distance of (0,0) to (3,4):", "options": ["5", "7", "1", "12"], "answer": "5", "exp": "Pythagorean triple."}, {"q": "[Ch 8] sin<sup>2</sup>&theta; + cos<sup>2</sup>&theta; equals:", "options": ["1", "0", "2", "tan&theta;"], "answer": "1", "exp": "Fundamental identity."}, {"q": "[Ch 9] Angle of elevation &theta; with tan&theta;=&radic;3:", "options": ["60&deg;", "30&deg;", "45&deg;", "90&deg;"], "answer": "60&deg;", "exp": "tan 60 = sqrt(3)."}, {"q": "[Ch 10] Max tangents parallel to a given line:", "options": ["2", "1", "0", "Infinite"], "answer": "2", "exp": "Opposite sides of circle."}, {"q": "[Ch 11] Area of circle radius r:", "options": ["&pi;r<sup>2</sup>", "2&pi;r", "&pi;d", "4&pi;r<sup>2</sup>"], "answer": "&pi;r<sup>2</sup>", "exp": "Standard area."}, {"q": "[Ch 12] Volume of cylinder:", "options": ["&pi;r<sup>2</sup>h", "2&pi;rh", "(1/3)&pi;r<sup>2</sup>h", "4&pi;r<sup>2</sup>"], "answer": "&pi;r<sup>2</sup>h", "exp": "Base area &times; height."}, {"q": "[Ch 13] 3 Median &minus; 2 Mean equals:", "options": ["Mode", "Range", "Variance", "Sum"], "answer": "Mode", "exp": "Empirical relation."}, {"q": "[Ch 14] Sum of P(E) and P(not E):", "options": ["1", "0", "2", "0.5"], "answer": "1", "exp": "Complementary events."}];
+const KEY_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function generate12CharKey() {
+  const bytes = new Uint8Array(12);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < 12; i++) bytes[i] = Math.floor(Math.random() * 256);
+  let raw = "";
+  for (let i = 0; i < 12; i++) raw += KEY_CHARS[bytes[i] % KEY_CHARS.length];
+  return raw.slice(0,4)+"-"+raw.slice(4,8)+"-"+raw.slice(8,12);
+}
+function shuffleArray(arr) {
+  const c = arr.slice();
+  for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [c[i],c[j]]=[c[j],c[i]]; }
+  return c;
+}
+let state = {
+  licenseKey: localStorage.getItem(STORAGE_PREFIX + "_key") || "",
+  theme: localStorage.getItem(STORAGE_PREFIX + "_theme") || "light",
+  completed: JSON.parse(localStorage.getItem(STORAGE_PREFIX + "_done") || "{}"),
+  unlockedIndex: Number(localStorage.getItem(STORAGE_PREFIX + "_un") || 0),
+  activeId: "ch1", activeTab: "guide", cardIdx: 0,
+  quizRun: [], quizSelections: {}, quizSubmitted: false, pendingJumpId: null
+};
+function saveState() {
+  localStorage.setItem(STORAGE_PREFIX + "_theme", state.theme);
+  localStorage.setItem(STORAGE_PREFIX + "_done", JSON.stringify(state.completed));
+  localStorage.setItem(STORAGE_PREFIX + "_un", String(state.unlockedIndex));
+}
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "Day" : "Night";
+}
+function getTestItems() { return [...CHAPTERS, { id: "final", title: "Full-Course Final Test", subtitle: "14 questions (zero reuse) &bull; double-shuffled", isFinal: true }]; }
+function getActiveChapter() { return getTestItems().find(x => x.id === state.activeId) || CHAPTERS[0]; }
+function enterApp(key) {
+  state.licenseKey = key; localStorage.setItem(STORAGE_PREFIX + "_key", key);
+  document.getElementById("licenseGate").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  const wm = document.getElementById("watermark"); wm.classList.remove("hidden"); wm.textContent = "Licensed: " + key;
+  applyTheme(); renderSidebar(); loadView(state.activeId, state.activeTab);
+}
+document.getElementById("genKeyBtn").addEventListener("click", () => { document.getElementById("licenseInput").value = generate12CharKey(); });
+document.getElementById("activateBtn").addEventListener("click", () => {
+  const c = document.getElementById("licenseInput").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (c.length !== 12) { document.getElementById("gateError").textContent = "Enter a valid 12-character alphanumeric key."; return; }
+  enterApp(c.slice(0,4)+"-"+c.slice(4,8)+"-"+c.slice(8,12));
+});
+document.getElementById("releaseBtn").addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_PREFIX + "_key"); state.licenseKey = "";
+  document.getElementById("appShell").classList.add("hidden"); document.getElementById("watermark").classList.add("hidden");
+  document.getElementById("licenseGate").classList.remove("hidden");
+});
+document.getElementById("themeBtn").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveState(); });
+function renderSidebar() {
+  const list = document.getElementById("chapterList"); list.innerHTML = "";
+  const items = getTestItems();
+  const doneCount = items.filter(it => state.completed[it.id]).length;
+  document.getElementById("progressText").textContent = doneCount + " / " + items.length;
+  document.getElementById("progressFill").style.width = Math.round((doneCount/items.length)*100) + "%";
+  const h1 = document.createElement("div"); h1.className = "nav-head"; h1.textContent = "Chapters (1-14) & Final"; list.appendChild(h1);
+  items.forEach((it, idx) => {
+    const isDone = !!state.completed[it.id];
+    const isUnlocked = idx <= state.unlockedIndex || isDone;
+    const btn = document.createElement("button"); btn.type = "button";
+    btn.className = "ch-item" + (it.id === state.activeId ? " active" : "");
+    const cls = isDone ? "st-done" : (isUnlocked ? "st-pending" : "st-locked");
+    const lbl = isDone ? "Tested" : (isUnlocked ? "Pending" : "Locked");
+    btn.innerHTML = `<span>${it.title}</span><span class="ch-status ${cls}">${lbl}</span>`;
+    btn.addEventListener("click", () => requestChapter(it.id, idx));
+    list.appendChild(btn);
+  });
+  const h2 = document.createElement("div"); h2.className = "nav-head"; h2.textContent = "SSM Notes"; list.appendChild(h2);
+  PAPERS.forEach(p => {
+    const btn = document.createElement("button"); btn.type = "button";
+    btn.className = "ch-item" + (p.id === state.activeId ? " active" : "");
+    btn.innerHTML = `<span>${p.title}</span><span class="ch-status st-done">Notes</span>`;
+    btn.addEventListener("click", () => loadPaper(p.id));
+    list.appendChild(btn);
+  });
+}
+function requestChapter(targetId, targetIdx) {
+  const items = getTestItems(); const curIdx = items.findIndex(x => x.id === state.activeId);
+  if (curIdx !== -1 && !(targetIdx <= state.unlockedIndex || state.completed[targetId]) && !state.completed[state.activeId]) {
+    state.pendingJumpId = targetId;
+    document.getElementById("overrideMsg").innerHTML = `You haven't completed <strong>${items[curIdx]?.title}</strong> yet.`;
+    document.getElementById("overrideModal").classList.remove("hidden"); return;
+  }
+  loadView(targetId, targetId === "final" ? "test" : "guide");
+}
+document.getElementById("modalTakeTestBtn").addEventListener("click", () => { document.getElementById("overrideModal").classList.add("hidden"); loadView(state.activeId, "test"); });
+document.getElementById("modalProceedBtn").addEventListener("click", () => {
+  document.getElementById("overrideModal").classList.add("hidden");
+  if (!state.pendingJumpId) return;
+  const idx = getTestItems().findIndex(x => x.id === state.pendingJumpId);
+  if (idx > state.unlockedIndex) state.unlockedIndex = idx;
+  saveState(); const id = state.pendingJumpId; state.pendingJumpId = null; loadView(id, id === "final" ? "test" : "guide");
+});
+function loadPaper(paperId) {
+  state.activeId = paperId; const p = PAPERS.find(x => x.id === paperId);
+  document.getElementById("viewTitle").textContent = p.title;
+  document.getElementById("viewSubtitle").textContent = "KVS Student Support Material";
+  document.getElementById("nextBtnWrap").innerHTML = "";
+  document.getElementById("tabsBar").classList.add("hidden");
+  ["guideView","qbankView","flashcardsView","testView"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  document.getElementById("papersView").classList.remove("hidden");
+  document.getElementById("papersContainer").innerHTML = p.sections.map(s => `<div class="section-card"><h3><span class="badge b-rules">${s.name}</span></h3><ul>${s.items.map(it=>`<li>${it}</li>`).join("")}</ul></div>`).join("");
+  renderSidebar();
+}
+function loadView(id, tab) {
+  state.activeId = id; const item = getActiveChapter(); state.activeTab = item.isFinal ? "test" : tab; state.cardIdx = 0;
+  document.getElementById("viewTitle").textContent = item.title;
+  document.getElementById("viewSubtitle").innerHTML = item.subtitle;
+  document.getElementById("tabsBar").classList.toggle("hidden", !!item.isFinal);
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === state.activeTab));
+  document.getElementById("papersView").classList.add("hidden");
+  document.getElementById("guideView").classList.toggle("hidden", state.activeTab !== "guide");
+  document.getElementById("qbankView").classList.toggle("hidden", state.activeTab !== "qbank");
+  document.getElementById("flashcardsView").classList.toggle("hidden", state.activeTab !== "flashcards");
+  document.getElementById("testView").classList.toggle("hidden", state.activeTab !== "test");
+  renderNextButton(); renderSidebar();
+  if (state.activeTab === "guide") renderGuide();
+  else if (state.activeTab === "qbank") renderQBank();
+  else if (state.activeTab === "flashcards") renderFlashcard();
+  else buildShuffledTest(item.isFinal ? FINAL_TEST_POOL : item.quiz);
+}
+function renderNextButton() {
+  const wrap = document.getElementById("nextBtnWrap"); wrap.innerHTML = "";
+  const items = getTestItems(); const idx = items.findIndex(x => x.id === state.activeId);
+  if (idx !== -1 && idx < items.length - 1) {
+    const nxt = items[idx+1]; const b = document.createElement("button"); b.type = "button"; b.className = "btn btn-secondary btn-sm";
+    b.textContent = "Next: " + nxt.title + " →"; b.addEventListener("click", () => requestChapter(nxt.id, idx+1)); wrap.appendChild(b);
+  }
+}
+document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => loadView(state.activeId, btn.dataset.tab)));
+function renderGuide() {
+  const item = getActiveChapter();
+  document.getElementById("rulesList").innerHTML = (item.rules||[]).map(r=>`<li>${r}</li>`).join("");
+  document.getElementById("trapsList").innerHTML = (item.traps||[]).map(t=>`<li>${t}</li>`).join("");
+  document.getElementById("workedList").innerHTML = (item.worked||[]).map(w=>`<div class="work-item"><div style="font-weight:600;margin-bottom:6px;">${w.q}</div><div style="font-size:14px;">${w.sol}</div></div>`).join("");
+  document.getElementById("bridgeTextGuide").innerHTML = item.bridge || "";
+}
+function renderQBank() {
+  const item = getActiveChapter();
+  document.getElementById("qbankList").innerHTML = (item.qbank||[]).map(qb=>`<details class="qb-box"><summary><strong>[${qb.type}]</strong> ${qb.q}</summary><p><strong>Answer:</strong> ${qb.a}</p></details>`).join("");
+}
+const fcEl = document.getElementById("flashcard");
+function renderFlashcard() {
+  const item = getActiveChapter(); const card = item.cards[state.cardIdx]; fcEl.classList.remove("flipped");
+  document.getElementById("cardLabelFront").textContent = card.label + " &bull; Front";
+  document.getElementById("cardLabelBack").textContent = card.label + " &bull; Answer";
+  document.getElementById("cardFrontText").innerHTML = card.front;
+  document.getElementById("cardBackText").innerHTML = card.back;
+  document.getElementById("cardCounter").textContent = (state.cardIdx+1) + " / " + item.cards.length;
+  document.getElementById("bridgeTextCards").innerHTML = item.bridge || "";
+}
+fcEl.addEventListener("click", () => fcEl.classList.toggle("flipped"));
+document.getElementById("flipBtn").addEventListener("click", () => fcEl.classList.toggle("flipped"));
+document.getElementById("prevCardBtn").addEventListener("click", () => { const c = getActiveChapter().cards; state.cardIdx = (state.cardIdx-1+c.length)%c.length; renderFlashcard(); });
+document.getElementById("nextCardBtn").addEventListener("click", () => { const c = getActiveChapter().cards; state.cardIdx = (state.cardIdx+1)%c.length; renderFlashcard(); });
+function buildShuffledTest(pool) {
+  state.quizRun = shuffleArray(pool).map((q,i)=>({uid:"q_"+i, q:q.q, answer:q.answer, exp:q.exp, options:shuffleArray(q.options)}));
+  state.quizSelections = {}; state.quizSubmitted = false;
+  document.getElementById("scoreBanner").classList.add("hidden"); document.getElementById("submitTestBtn").disabled = false; renderQuiz();
+}
+function renderQuiz() {
+  const container = document.getElementById("quizContainer"); container.innerHTML = ""; const letters = ["A","B","C","D"];
+  state.quizRun.forEach((q, qi) => {
+    const card = document.createElement("div"); card.className = "quiz-card"; card.innerHTML = `<p class="quiz-q">${qi+1}. ${q.q}</p>`;
+    const wrap = document.createElement("div"); wrap.className = "quiz-options";
+    q.options.forEach((opt, oi) => {
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "opt-btn";
+      const chosen = state.quizSelections[q.uid];
+      if (!state.quizSubmitted && chosen === opt) btn.classList.add("selected");
+      if (state.quizSubmitted) { btn.disabled = true; if (opt===q.answer) btn.classList.add("correct"); else if (chosen===opt) btn.classList.add("wrong"); }
+      btn.innerHTML = `<strong>${letters[oi]}.</strong> ${opt}`;
+      btn.addEventListener("click", () => { if (state.quizSubmitted) return; state.quizSelections[q.uid] = opt; renderQuiz(); });
+      wrap.appendChild(btn);
+    });
+    card.appendChild(wrap);
+    if (state.quizSubmitted) card.innerHTML += `<div class="opt-exp"><strong>Explanation:</strong> ${q.exp}</div>`;
+    container.appendChild(card);
+  });
+}
+document.getElementById("submitTestBtn").addEventListener("click", () => {
+  if (state.quizSubmitted) return;
+  let score = 0; state.quizRun.forEach(q => { if (state.quizSelections[q.uid] === q.answer) score++; });
+  state.quizSubmitted = true; document.getElementById("submitTestBtn").disabled = true;
+  const items = getTestItems(); const idx = items.findIndex(x => x.id === state.activeId);
+  state.completed[state.activeId] = true;
+  if (idx+1 > state.unlockedIndex && idx+1 < items.length) state.unlockedIndex = idx+1;
+  saveState();
+  const b = document.getElementById("scoreBanner"); b.classList.remove("hidden");
+  b.innerHTML = `<strong>Score: ${score} / ${state.quizRun.length} (${Math.round(score/state.quizRun.length*100)}%)</strong> &mdash; Marked Tested.`;
+  renderQuiz(); renderSidebar();
+});
+document.getElementById("retryTestBtn").addEventListener("click", () => { const it = getActiveChapter(); buildShuffledTest(it.isFinal ? FINAL_TEST_POOL : it.quiz); });
+applyTheme(); if (state.licenseKey) enterApp(state.licenseKey);
+</script>
+</body>
+</html>
